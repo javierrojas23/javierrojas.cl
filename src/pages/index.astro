@@ -1,17 +1,19 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import site from '../../content/site.json';
+
 const areas = [
-  { number: '01', title: 'Música', text: 'Creación, interpretación, dirección coral y proyectos musicales.' },
-  { number: '02', title: 'Educación', text: 'Docencia, experiencias pedagógicas y exploración de metodologías activas.' },
-  { number: '03', title: 'Creación', text: 'Ideas, recursos, tecnología y proyectos que conectan lenguajes.' }
+  { number: '01', title: 'Música', text: site.music_description },
+  { number: '02', title: 'Educación', text: site.education_description },
+  { number: '03', title: 'Creación', text: site.creation_description }
 ];
 ---
 <BaseLayout>
   <header class="site-header">
     <div class="container header-inner">
       <a class="brand" href="#inicio" aria-label="Javier Rojas, inicio">
-        <strong>Javier Rojas</strong>
-        <span>Música · Educación · Creación</span>
+        <strong>{site.brand}</strong>
+        <span>{site.tagline}</span>
       </a>
       <button class="menu-toggle" aria-expanded="false" aria-controls="main-nav">Menú</button>
       <nav class="nav" id="main-nav" aria-label="Navegación principal">
@@ -27,26 +29,26 @@ const areas = [
   <main>
     <section class="hero" id="inicio">
       <div class="container hero-content">
-        <div class="hero-kicker">Música · Educación · Creación</div>
+        <div class="hero-kicker">{site.hero_kicker}</div>
         <h1>Javier<br /><span>Rojas.</span></h1>
-        <p class="hero-intro">Un espacio para compartir procesos, ideas y proyectos que nacen del encuentro entre la música, la educación y la creación.</p>
+        <p class="hero-intro">{site.hero_intro}</p>
         <div class="hero-actions">
-          <a class="button" href="#perfil">Conoce mi trabajo <span aria-hidden="true">↗</span></a>
-          <a class="button button--light" href="#proyectos">Explorar proyectos</a>
+          <a class="button" href="#perfil">{site.hero_primary} <span aria-hidden="true">↗</span></a>
+          <a class="button button--light" href="#proyectos">{site.hero_secondary}</a>
         </div>
-        <div class="hero-note">Sitio personal · Copiapó, Chile</div>
+        <div class="hero-note">{site.location}</div>
       </div>
     </section>
 
     <section class="section" id="perfil">
       <div class="container intro-grid">
         <div>
-          <span class="eyebrow">Perfil</span>
-          <p class="intro-copy">La música como <em>lenguaje</em>, la educación como experiencia y la creación como una forma de abrir nuevos caminos.</p>
+          <span class="eyebrow">{site.profile_eyebrow}</span>
+          <p class="intro-copy">{site.profile_statement}</p>
         </div>
         <div class="intro-detail">
-          <p>Soy Javier Rojas, músico y educador. Mi trabajo reúne la enseñanza musical, la dirección coral, la creación artística y la exploración de herramientas y experiencias de aprendizaje.</p>
-          <p>Este sitio reúne una selección de mi trayectoria, proyectos y búsquedas creativas. Su contenido se irá ampliando a partir de los procesos que estoy desarrollando.</p>
+          <p>{site.profile_paragraph_1}</p>
+          <p>{site.profile_paragraph_2}</p>
           <a class="button button--light" href="#contacto">Ponerse en contacto <span aria-hidden="true">↗</span></a>
         </div>
       </div>
@@ -55,9 +57,9 @@ const areas = [
     <section class="section" id="areas" style="background: var(--ivory);">
       <div class="container">
         <div class="section-heading">
-          <span class="eyebrow">Áreas de trabajo</span>
-          <h2>Tres dimensiones,<br />un mismo impulso.</h2>
-          <p>Prácticas que se cruzan, se nutren y se proyectan más allá de sus propios límites.</p>
+          <span class="eyebrow">{site.areas_eyebrow}</span>
+          <h2>{site.areas_title}</h2>
+          <p>{site.areas_intro}</p>
         </div>
         <div class="cards">
           {areas.map((area) => (
@@ -74,19 +76,19 @@ const areas = [
     <section class="section" id="proyectos">
       <div class="container">
         <div class="section-heading">
-          <span class="eyebrow">Proyectos destacados</span>
-          <h2>Ideas que toman forma.</h2>
-          <p>Una selección de iniciativas artísticas, educativas y tecnológicas en desarrollo.</p>
+          <span class="eyebrow">{site.projects_eyebrow}</span>
+          <h2>{site.projects_title}</h2>
+          <p>{site.projects_intro}</p>
         </div>
         <article class="project-feature">
           <div class="project-art" aria-label="Composición gráfica abstracta de Beatchackma Studio">
             <span>Producción · Tecnología · Sonido</span>
           </div>
           <div class="project-copy">
-            <span class="eyebrow">Estudio creativo</span>
+            <span class="eyebrow">{site.beatchackma_label}</span>
             <h3>Beatchackma<br />Studio</h3>
-            <p>Un espacio independiente de creación y producción musical. Tecnología, exploración sonora y desarrollo de proyectos.</p>
-            <a class="button" href="https://beatchackma.com" target="_blank" rel="noreferrer">Visitar Beatchackma <span aria-hidden="true">↗</span></a>
+            <p>{site.beatchackma_description}</p>
+            <a class="button" href={site.beatchackma_url} target="_blank" rel="noreferrer">Visitar Beatchackma <span aria-hidden="true">↗</span></a>
           </div>
         </article>
       </div>
@@ -96,17 +98,17 @@ const areas = [
       <div class="container contact-inner">
         <div>
           <span class="eyebrow">Contacto</span>
-          <h2>Conversemos sobre música, educación y nuevas ideas.</h2>
+          <h2>{site.contact_title}</h2>
         </div>
-        <a class="button button--light" href="mailto:contacto@javierrojas.cl">Escríbeme <span aria-hidden="true">↗</span></a>
+        <a class="button button--light" href={`mailto:${site.contact_email}`}>Escríbeme <span aria-hidden="true">↗</span></a>
       </div>
     </section>
   </main>
 
   <footer class="site-footer">
     <div class="container footer-inner">
-      <span>© {new Date().getFullYear()} Javier Rojas</span>
-      <span>Música · Educación · Creación</span>
+      <span>© {new Date().getFullYear()} {site.brand}</span>
+      <span>{site.tagline}</span>
       <span>Copiapó, Chile</span>
     </div>
   </footer>
