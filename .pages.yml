@@ -1,0 +1,91 @@
+media:
+  input: public/uploads
+  output: /uploads
+
+content:
+  - name: homepage
+    label: Inicio
+    type: file
+    path: content/site.json
+    format: json
+    fields:
+      - name: brand
+        label: Nombre
+        type: string
+        required: true
+      - name: tagline
+        label: Identidad profesional
+        type: string
+      - name: hero_kicker
+        label: Antetítulo de portada
+        type: string
+      - name: hero_intro
+        label: Presentación principal
+        type: text
+      - name: hero_primary
+        label: Texto del botón principal
+        type: string
+      - name: hero_secondary
+        label: Texto del botón secundario
+        type: string
+      - name: location
+        label: Ubicación
+        type: string
+      - name: profile_eyebrow
+        label: Etiqueta de perfil
+        type: string
+      - name: profile_statement
+        label: Frase destacada del perfil
+        type: text
+      - name: profile_paragraph_1
+        label: Perfil — párrafo 1
+        type: text
+      - name: profile_paragraph_2
+        label: Perfil — párrafo 2
+        type: text
+      - name: areas_eyebrow
+        label: Etiqueta de áreas
+        type: string
+      - name: areas_title
+        label: Título de áreas
+        type: string
+      - name: areas_intro
+        label: Introducción de áreas
+        type: text
+      - name: music_description
+        label: Descripción — Música
+        type: text
+      - name: education_description
+        label: Descripción — Educación
+        type: text
+      - name: creation_description
+        label: Descripción — Creación
+        type: text
+      - name: projects_eyebrow
+        label: Etiqueta de proyectos
+        type: string
+      - name: projects_title
+        label: Título de proyectos
+        type: string
+      - name: projects_intro
+        label: Introducción de proyectos
+        type: text
+      - name: beatchackma_label
+        label: Etiqueta Beatchackma
+        type: string
+      - name: beatchackma_description
+        label: Descripción Beatchackma
+        type: text
+      - name: beatchackma_url
+        label: Enlace Beatchackma Studio
+        type: string
+      - name: contact_title
+        label: Texto de contacto
+        type: text
+      - name: contact_email
+        label: Correo de contacto
+        type: string
+
+settings:
+  content:
+    merge: true
