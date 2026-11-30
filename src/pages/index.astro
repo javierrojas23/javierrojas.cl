@@ -1,0 +1,128 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+const areas = [
+  { number: '01', title: 'Música', text: 'Creación, interpretación, dirección coral y proyectos musicales.' },
+  { number: '02', title: 'Educación', text: 'Docencia, experiencias pedagógicas y exploración de metodologías activas.' },
+  { number: '03', title: 'Creación', text: 'Ideas, recursos, tecnología y proyectos que conectan lenguajes.' }
+];
+---
+<BaseLayout>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#inicio" aria-label="Javier Rojas, inicio">
+        <strong>Javier Rojas</strong>
+        <span>Música · Educación · Creación</span>
+      </a>
+      <button class="menu-toggle" aria-expanded="false" aria-controls="main-nav">Menú</button>
+      <nav class="nav" id="main-nav" aria-label="Navegación principal">
+        <a href="#perfil">Perfil</a>
+        <a href="#musica">Música</a>
+        <a href="#educacion">Educación</a>
+        <a href="#proyectos">Proyectos</a>
+        <a href="#contacto">Contacto</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="inicio">
+      <div class="container hero-content">
+        <div class="hero-kicker">Música · Educación · Creación</div>
+        <h1>Javier<br /><span>Rojas.</span></h1>
+        <p class="hero-intro">Un espacio para compartir procesos, ideas y proyectos que nacen del encuentro entre la música, la educación y la creación.</p>
+        <div class="hero-actions">
+          <a class="button" href="#perfil">Conoce mi trabajo <span aria-hidden="true">↗</span></a>
+          <a class="button button--light" href="#proyectos">Explorar proyectos</a>
+        </div>
+        <div class="hero-note">Sitio personal · Copiapó, Chile</div>
+      </div>
+    </section>
+
+    <section class="section" id="perfil">
+      <div class="container intro-grid">
+        <div>
+          <span class="eyebrow">Perfil</span>
+          <p class="intro-copy">La música como <em>lenguaje</em>, la educación como experiencia y la creación como una forma de abrir nuevos caminos.</p>
+        </div>
+        <div class="intro-detail">
+          <p>Soy Javier Rojas, músico y educador. Mi trabajo reúne la enseñanza musical, la dirección coral, la creación artística y la exploración de herramientas y experiencias de aprendizaje.</p>
+          <p>Este sitio reúne una selección de mi trayectoria, proyectos y búsquedas creativas. Su contenido se irá ampliando a partir de los procesos que estoy desarrollando.</p>
+          <a class="button button--light" href="#contacto">Ponerse en contacto <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="areas" style="background: var(--ivory);">
+      <div class="container">
+        <div class="section-heading">
+          <span class="eyebrow">Áreas de trabajo</span>
+          <h2>Tres dimensiones,<br />un mismo impulso.</h2>
+          <p>Prácticas que se cruzan, se nutren y se proyectan más allá de sus propios límites.</p>
+        </div>
+        <div class="cards">
+          {areas.map((area) => (
+            <article class="area-card" id={area.title.toLowerCase()}>
+              <span class="number">{area.number}</span>
+              <h3>{area.title}</h3>
+              <p>{area.text}</p>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="proyectos">
+      <div class="container">
+        <div class="section-heading">
+          <span class="eyebrow">Proyectos destacados</span>
+          <h2>Ideas que toman forma.</h2>
+          <p>Una selección de iniciativas artísticas, educativas y tecnológicas en desarrollo.</p>
+        </div>
+        <article class="project-feature">
+          <div class="project-art" aria-label="Composición gráfica abstracta de Beatchackma Studio">
+            <span>Producción · Tecnología · Sonido</span>
+          </div>
+          <div class="project-copy">
+            <span class="eyebrow">Estudio creativo</span>
+            <h3>Beatchackma<br />Studio</h3>
+            <p>Un espacio independiente de creación y producción musical. Tecnología, exploración sonora y desarrollo de proyectos.</p>
+            <a class="button" href="https://beatchackma.com" target="_blank" rel="noreferrer">Visitar Beatchackma <span aria-hidden="true">↗</span></a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="contact-band" id="contacto">
+      <div class="container contact-inner">
+        <div>
+          <span class="eyebrow">Contacto</span>
+          <h2>Conversemos sobre música, educación y nuevas ideas.</h2>
+        </div>
+        <a class="button button--light" href="mailto:contacto@javierrojas.cl">Escríbeme <span aria-hidden="true">↗</span></a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>© {new Date().getFullYear()} Javier Rojas</span>
+      <span>Música · Educación · Creación</span>
+      <span>Copiapó, Chile</span>
+    </div>
+  </footer>
+</BaseLayout>
+
+<script>
+  const toggle = document.querySelector('.menu-toggle');
+  const nav = document.querySelector('#main-nav');
+  toggle?.addEventListener('click', () => {
+    const isOpen = nav?.classList.toggle('is-open') ?? false;
+    toggle.setAttribute('aria-expanded', String(isOpen));
+  });
+  nav?.querySelectorAll('a').forEach((link) => {
+    link.addEventListener('click', () => {
+      nav.classList.remove('is-open');
+      toggle?.setAttribute('aria-expanded', 'false');
+    });
+  });
+</script>
