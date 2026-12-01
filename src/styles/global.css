@@ -196,3 +196,15 @@ button, a { -webkit-tap-highlight-color: transparent; }
   .caracol-art { padding: 16px; }
   .caracol-copy { padding: 28px 22px; }
 }
+
+
+/* Ko-fi support section */
+.support-band { padding: clamp(64px, 9vw, 112px) 0; background: var(--ivory); color: var(--graphite); }
+.support-inner { display:flex; align-items:center; justify-content:space-between; gap:48px; }
+.support-copy { max-width:700px; }
+.support-copy h2 { max-width:640px; margin:16px 0; font:500 clamp(2.2rem,4.8vw,4rem)/1.04 var(--display); letter-spacing:-.055em; }
+.support-copy p { max-width:650px; color:var(--muted); }
+.kofi-button { display:inline-flex; flex:0 0 auto; align-items:center; justify-content:center; gap:12px; padding:17px 24px; border-radius:3px; background:#ff5e5b; color:#fff; text-decoration:none; font-weight:650; transition:transform .2s ease, background .2s ease; }
+.kofi-button:hover { transform:translateY(-3px); background:#ed514e; }
+.kofi-cup { font-size:1.3rem; }
+@media(max-width:700px) { .support-inner { align-items:flex-start; flex-direction:column; gap:24px; } .kofi-button { width:100%; } }
