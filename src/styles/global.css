@@ -398,3 +398,87 @@ button, a { -webkit-tap-highlight-color: transparent; }
   }
   .hero h1 { font-size:clamp(3.3rem,17vw,5.2rem); }
 }
+
+
+/* Portada fotográfica a sangre: sin oliva ni elementos circulares */
+.hero {
+  isolation:isolate;
+  background:#171817;
+}
+.hero::before {
+  inset:-24px;
+  background-image:url('/images/retrato-biografia.webp');
+  background-size:cover;
+  background-position:center 30%;
+  filter:blur(22px) brightness(.48);
+  transform:scale(1.06);
+  opacity:.9;
+}
+.hero::after {
+  content:'';
+  position:absolute;
+  inset:0;
+  width:auto;
+  aspect-ratio:auto;
+  right:0;
+  top:0;
+  transform:none;
+  border:0;
+  border-radius:0;
+  box-shadow:none;
+  background:linear-gradient(90deg,
+    rgba(17,19,18,.94) 0%,
+    rgba(17,19,18,.82) 38%,
+    rgba(17,19,18,.36) 68%,
+    rgba(17,19,18,.18) 100%);
+  z-index:0;
+}
+.hero-portrait {
+  z-index:1;
+  right:7%;
+  top:50%;
+  transform:translateY(-50%);
+  width:min(43vw,600px);
+  height:min(78vh,720px);
+  border-radius:0;
+  overflow:visible;
+  background:transparent;
+  box-shadow:none;
+}
+.hero-portrait img {
+  width:100%;
+  height:100%;
+  object-fit:contain;
+  object-position:center bottom;
+  filter:none;
+}
+.hero-content { z-index:2; }
+@media(max-width:900px) {
+  .hero-portrait {
+    right:2%;
+    width:45vw;
+    height:64vh;
+  }
+}
+@media(max-width:600px) {
+  .hero::before { background-position:65% center; }
+  .hero::after {
+    background:linear-gradient(180deg,
+      rgba(17,19,18,.15) 0%,
+      rgba(17,19,18,.42) 34%,
+      rgba(17,19,18,.94) 66%,
+      rgba(17,19,18,.98) 100%);
+  }
+  .hero-portrait {
+    top:7%;
+    right:50%;
+    transform:translateX(50%);
+    width:min(76vw,330px);
+    height:42vh;
+    border-radius:0;
+    opacity:1;
+  }
+}
+/* Se conservan únicamente el retrato de biografía y las imágenes pequeñas de áreas */
+.bio-portrait { display:block; }
+.photo-row { display:none !important; }
