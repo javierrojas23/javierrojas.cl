@@ -16,7 +16,7 @@
   --display: 'Manrope', sans-serif;
 }
 * { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
+html { scroll-behavior: smooth; scroll-padding-top: 100px; }
 body {
   margin: 0;
   background: var(--paper);
@@ -51,8 +51,13 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .button:hover { background: var(--ochre); border-color: var(--ochre); color: white; }
 .button--light { background: transparent; color: var(--graphite); }
 .site-header {
-  position: absolute; z-index: 5; inset: 0 0 auto; color: var(--paper);
-  border-bottom: 1px solid rgba(255,255,255,.16);
+  position: sticky; top: 0; z-index: 1000;
+  margin-bottom: -82px;
+  color: var(--paper);
+  background: rgba(17,18,18,.92);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid rgba(255,255,255,.14);
 }
 .header-inner { min-height: 82px; display: flex; align-items: center; justify-content: space-between; gap: 28px; }
 .brand { display: flex; flex-direction: column; line-height: 1.15; }
