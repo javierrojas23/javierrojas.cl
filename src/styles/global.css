@@ -267,8 +267,8 @@ button, a { -webkit-tap-highlight-color: transparent; }
   width:min(100%, 390px); margin:44px auto 12px; text-align:center;
 }
 .bio-portrait img {
-  display:block; width:100%; max-height:520px; object-fit:cover;
-  object-position:center 28%;
+  display:block; width:100%; height:auto; max-height:none;
+  object-fit:contain; object-position:center;
 }
 .bio-portrait figcaption {
   margin-top:12px; color:var(--muted); font-size:.72rem;
@@ -323,15 +323,15 @@ button, a { -webkit-tap-highlight-color: transparent; }
 /* Fotografías del collage en las cuatro tarjetas de áreas de trabajo */
 .area-card { padding:0 0 30px; overflow:hidden; position:relative; }
 .area-card-image {
-  display:block; width:100%; height:clamp(150px,17vw,230px);
-  object-fit:cover; object-position:center 28%; margin-bottom:24px;
-  filter:saturate(.9);
+  display:block; width:100%; height:auto; max-height:none;
+  object-fit:contain; object-position:center; margin-bottom:24px;
+  background:var(--stone); filter:saturate(.9);
 }
 .area-card .number,.area-card h3,.area-card p { margin-left:30px; margin-right:30px; }
 .area-card h3 { margin-top:0; }
 .area-card .card-arrow { right:30px; bottom:22px; }
 @media(max-width:700px) {
-  .area-card-image { height:220px; }
+  .area-card-image { height:auto; max-height:none; }
 }
 
 /* Evitar recortes en fotografías individuales de las secciones */
