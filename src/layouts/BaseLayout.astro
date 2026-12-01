@@ -7,17 +7,44 @@ interface Props {
 }
 const {
   title = 'Javier Rojas — Música · Educación · Creación',
-  description = 'Sitio personal de Javier Rojas: música, educación y creación.'
+  description = 'Sitio personal de Javier Andrés Rojas Rojas: músico, educador, director coral y creador de proyectos culturales en Copiapó, Chile.'
 } = Astro.props;
+
+const canonicalURL = new URL(Astro.url.pathname, Astro.site);
+const personSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: 'Javier Andrés Rojas Rojas',
+  url: 'https://javierrojas.cl/',
+  jobTitle: ['Músico', 'Educador', 'Director coral'],
+  address: {
+    '@type': 'PostalAddress',
+    addressLocality: 'Copiapó',
+    addressRegion: 'Atacama',
+    addressCountry: 'CL'
+  }
+};
 ---
 <!doctype html>
-<html lang="es">
+<html lang="es-CL">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
     <meta name="theme-color" content="#252724" />
+    <link rel="canonical" href={canonicalURL} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="es_CL" />
+    <meta property="og:site_name" content="Javier Rojas" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalURL} />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <script type="application/ld+json" set:html={JSON.stringify(personSchema)} />
     <title>{title}</title>
   </head>
   <body>
