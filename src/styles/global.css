@@ -342,3 +342,59 @@ button, a { -webkit-tap-highlight-color: transparent; }
   width:100%; height:auto; max-height:none;
   object-fit:contain; object-position:center;
 }
+
+
+/* Ajustes de composición tipográfica y márgenes de la portada */
+.hero { align-items:center; }
+.hero-content {
+  width:min(1160px, calc(100% - 80px));
+  margin-inline:auto;
+  padding:170px 0 86px;
+}
+.hero-content > * { max-width: min(100%, 620px); }
+.hero h1 {
+  font-family:var(--display);
+  font-style:normal;
+  font-weight:500;
+  letter-spacing:-.075em;
+}
+.hero h1 span {
+  display:block;
+  color:#d9c6a4;
+  font-family:var(--display);
+  font-style:normal;
+  font-weight:500;
+  font-size:1em;
+  line-height:.98;
+  letter-spacing:-.075em;
+}
+.hero-portrait {
+  right:max(6%, calc((100vw - 1160px) / 2 + 18px));
+  top:50%;
+  transform:translateY(-50%);
+  width:min(35vw, 440px);
+  height:min(68vh, 570px);
+  border-radius:48% 48% 3px 3px;
+}
+.hero::after {
+  right:max(3%, calc((100vw - 1280px) / 2));
+  top:50%;
+  transform:translateY(-50%);
+}
+@media(max-width:900px) {
+  .hero-content { width:calc(100% - 56px); padding:150px 0 70px; }
+  .hero-portrait {
+    right:4%; top:46%; width:min(40vw,330px);
+    height:min(54vh,440px); transform:translateY(-50%);
+  }
+}
+@media(max-width:600px) {
+  .hero { align-items:flex-end; }
+  .hero-content { width:calc(100% - 40px); padding:300px 0 54px; }
+  .hero-portrait {
+    top:8%; right:50%; transform:translateX(50%);
+    width:min(58vw,260px); height:260px; opacity:.95;
+    border-radius:50%;
+  }
+  .hero h1 { font-size:clamp(3.3rem,17vw,5.2rem); }
+}
