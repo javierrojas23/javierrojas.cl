@@ -290,3 +290,32 @@ button, a { -webkit-tap-highlight-color: transparent; }
   .photo-row img { height:auto; max-height:440px; }
   .bio-portrait { width:min(100%,320px); }
 }
+
+/* Retrato principal en la portada */
+.hero::after { z-index: 1; pointer-events:none; }
+.hero-portrait {
+  position:absolute; z-index:1; right:9%; top:13%;
+  width:min(38vw, 500px); height:min(74vh, 650px);
+  overflow:hidden; border-radius:48% 48% 3px 3px;
+  box-shadow:0 28px 90px rgba(0,0,0,.24);
+  background:#252821;
+}
+.hero-portrait img {
+  display:block; width:100%; height:100%; object-fit:cover;
+  object-position:center 24%;
+}
+.hero-content { z-index:2; }
+@media(max-width:900px) {
+  .hero-portrait {
+    right:5%; top:15%; width:min(42vw,330px);
+    height:min(56vh,450px); opacity:.88;
+  }
+}
+@media(max-width:600px) {
+  .hero { align-items:flex-end; }
+  .hero-portrait {
+    top:13%; right:5%; width:48vw; height:38vh;
+    opacity:.55; border-radius:48% 48% 2px 2px;
+  }
+  .hero-content { padding-top:250px; }
+}
