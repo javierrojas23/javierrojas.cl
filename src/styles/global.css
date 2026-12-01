@@ -208,3 +208,34 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .kofi-button:hover { transform:translateY(-3px); background:#ed514e; }
 .kofi-cup { font-size:1.3rem; }
 @media(max-width:700px) { .support-inner { align-items:flex-start; flex-direction:column; gap:24px; } .kofi-button { width:100%; } }
+
+
+/* EP Ama Sisiyi: Alma Sanadora */
+.ep-feature {
+  display:grid; grid-template-columns:.9fr 1.1fr; gap:0;
+  margin:28px 0 56px; background:#292d29; color:var(--paper);
+  border:1px solid rgba(244,241,233,.14);
+}
+.ep-art {
+  min-height:340px; padding:36px; display:flex; flex-direction:column;
+  justify-content:center; align-items:center; text-align:center;
+  position:relative; overflow:hidden; isolation:isolate;
+  background:radial-gradient(ellipse at 50% 42%, rgba(184,137,69,.42), transparent 55%),
+    linear-gradient(145deg,#42473b,#20251f 72%);
+}
+.ep-art::before,.ep-art::after {
+  content:''; position:absolute; z-index:-1; border:1px solid rgba(232,213,174,.35);
+  border-radius:50%; aspect-ratio:1;
+}
+.ep-art::before { width:76%; }
+.ep-art::after { width:58%; border-color:rgba(232,213,174,.2); }
+.ep-overline { color:#e3cfaa; font-size:.68rem; letter-spacing:.16em; text-transform:uppercase; }
+.ep-art strong { margin-top:24px; color:#f4ead6; font:500 clamp(2.4rem,5vw,4.5rem)/.98 var(--serif); letter-spacing:-.045em; }
+.ep-art em { margin-top:10px; color:#d9c6a4; font:italic 1.3rem var(--serif); }
+.ep-copy { padding:clamp(30px,5vw,64px); display:flex; flex-direction:column; align-items:start; justify-content:center; }
+.ep-copy h3 { margin:16px 0 12px; font:500 clamp(2rem,4vw,3.5rem)/1.05 var(--display); letter-spacing:-.06em; }
+.ep-copy h3 em { font:italic 500 .8em var(--serif); color:#d9c6a4; }
+.ep-copy p { max-width:570px; color:rgba(244,241,233,.72); }
+.ep-copy .button { margin-top:12px; border-color:var(--ivory); background:var(--ivory); color:var(--graphite); }
+.ep-copy .button:hover { background:var(--ochre); border-color:var(--ochre); color:white; }
+@media(max-width:800px) { .ep-feature { grid-template-columns:1fr; } .ep-art { min-height:260px; } }
