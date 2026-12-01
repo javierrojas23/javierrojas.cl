@@ -496,3 +496,19 @@ button, a { -webkit-tap-highlight-color: transparent; }
   background:radial-gradient(ellipse at 50% 42%, rgba(184,137,69,.22), transparent 55%),
     linear-gradient(145deg,#303132,#171819 72%);
 }
+
+
+/* Corrección de contraste en Beatchackma y contacto */
+.project-copy h3 {
+  color: var(--graphite);
+}
+.contact-band .button--light {
+  color: var(--paper);
+  border-color: rgba(244,241,233,.82);
+  background: transparent;
+}
+.contact-band .button--light:hover {
+  color: #171819;
+  border-color: var(--paper);
+  background: var(--paper);
+}
