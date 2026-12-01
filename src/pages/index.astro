@@ -1,130 +1,48 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import site from '../../content/site.json';
-
 const areas = [
-  { number: '01', title: 'Música', text: site.music_description },
-  { number: '02', title: 'Educación', text: site.education_description },
-  { number: '03', title: 'Creación', text: site.creation_description }
+  { n:'01', title:'Pensamiento y docencia', id:'pensamiento', desc:'Reflexiones, metodologías y experiencias que dan sentido al aprendizaje musical.' },
+  { n:'02', title:'Música', id:'musica', desc:'Dirección coral, interpretación, formación musical y proyectos artísticos.' },
+  { n:'03', title:'Educación', id:'educacion', desc:'Docencia, materiales pedagógicos y recursos para aprender música.' },
+  { n:'04', title:'Creación y proyectos', id:'creacion', desc:'Iniciativas culturales y herramientas que conectan arte, educación y tecnología.' }
 ];
 ---
-<BaseLayout>
-  <header class="site-header">
-    <div class="container header-inner">
-      <a class="brand" href="#inicio" aria-label="Javier Rojas, inicio">
-        <strong>{site.brand}</strong>
-        <span>{site.tagline}</span>
-      </a>
-      <button class="menu-toggle" aria-expanded="false" aria-controls="main-nav">Menú</button>
-      <nav class="nav" id="main-nav" aria-label="Navegación principal">
-        <a href="#perfil">Perfil</a>
-        <a href="#musica">Música</a>
-        <a href="#educacion">Educación</a>
-        <a href="#proyectos">Proyectos</a>
-        <a href="#contacto">Contacto</a>
-      </nav>
-    </div>
-  </header>
-
-  <main>
-    <section class="hero" id="inicio">
-      <div class="container hero-content">
-        <div class="hero-kicker">{site.hero_kicker}</div>
-        <h1>Javier<br /><span>Rojas.</span></h1>
-        <p class="hero-intro">{site.hero_intro}</p>
-        <div class="hero-actions">
-          <a class="button" href="#perfil">{site.hero_primary} <span aria-hidden="true">↗</span></a>
-          <a class="button button--light" href="#proyectos">{site.hero_secondary}</a>
-        </div>
-        <div class="hero-note">{site.location}</div>
-      </div>
-    </section>
-
-    <section class="section" id="perfil">
-      <div class="container intro-grid">
-        <div>
-          <span class="eyebrow">{site.profile_eyebrow}</span>
-          <p class="intro-copy">{site.profile_statement}</p>
-        </div>
-        <div class="intro-detail">
-          <p>{site.profile_paragraph_1}</p>
-          <p>{site.profile_paragraph_2}</p>
-          <a class="button button--light" href="#contacto">Ponerse en contacto <span aria-hidden="true">↗</span></a>
-        </div>
-      </div>
-    </section>
-
-    <section class="section" id="areas" style="background: var(--ivory);">
-      <div class="container">
-        <div class="section-heading">
-          <span class="eyebrow">{site.areas_eyebrow}</span>
-          <h2>{site.areas_title}</h2>
-          <p>{site.areas_intro}</p>
-        </div>
-        <div class="cards">
-          {areas.map((area) => (
-            <article class="area-card" id={area.title.toLowerCase()}>
-              <span class="number">{area.number}</span>
-              <h3>{area.title}</h3>
-              <p>{area.text}</p>
-            </article>
-          ))}
-        </div>
-      </div>
-    </section>
-
-    <section class="section" id="proyectos">
-      <div class="container">
-        <div class="section-heading">
-          <span class="eyebrow">{site.projects_eyebrow}</span>
-          <h2>{site.projects_title}</h2>
-          <p>{site.projects_intro}</p>
-        </div>
-        <article class="project-feature">
-          <div class="project-art" aria-label="Composición gráfica abstracta de Beatchackma Studio">
-            <span>Producción · Tecnología · Sonido</span>
-          </div>
-          <div class="project-copy">
-            <span class="eyebrow">{site.beatchackma_label}</span>
-            <h3>Beatchackma<br />Studio</h3>
-            <p>{site.beatchackma_description}</p>
-            <a class="button" href={site.beatchackma_url} target="_blank" rel="noreferrer">Visitar Beatchackma <span aria-hidden="true">↗</span></a>
-          </div>
-        </article>
-      </div>
-    </section>
-
-    <section class="contact-band" id="contacto">
-      <div class="container contact-inner">
-        <div>
-          <span class="eyebrow">Contacto</span>
-          <h2>{site.contact_title}</h2>
-        </div>
-        <a class="button button--light" href={`mailto:${site.contact_email}`}>Escríbeme <span aria-hidden="true">↗</span></a>
-      </div>
-    </section>
-  </main>
-
-  <footer class="site-footer">
-    <div class="container footer-inner">
-      <span>© {new Date().getFullYear()} {site.brand}</span>
-      <span>{site.tagline}</span>
-      <span>Copiapó, Chile</span>
-    </div>
-  </footer>
+<BaseLayout title="Javier Rojas — Música, educación y creación" description="Sitio personal de Javier Andrés Rojas Rojas: músico, educador, director coral y creador de proyectos culturales en Copiapó, Chile.">
+<header class="site-header"><div class="container header-inner">
+<a class="brand" href="#inicio"><strong>JAVIER ROJAS</strong><span>Música · Educación · Creación</span></a>
+<button class="menu-toggle" aria-expanded="false" aria-controls="main-nav">Menú</button>
+<nav class="nav" id="main-nav" aria-label="Navegación principal"><a href="#perfil">Perfil</a><a href="#pensamiento">Pensamiento</a><a href="#musica">Música</a><a href="#educacion">Educación</a><a href="#creacion">Proyectos</a></nav>
+</div></header>
+<main>
+<section class="hero" id="inicio"><div class="container hero-content">
+<div class="hero-kicker">Músico · Educador · Creador</div><h1>Javier<br/><span>Rojas.</span></h1>
+<p class="hero-intro">La música como lenguaje, la educación como experiencia y la creación como una forma de abrir nuevos caminos.</p>
+<div class="hero-actions"><a class="button" href="#perfil">Conoce mi trayectoria <span aria-hidden="true">↗</span></a><a class="button button--light" href="#creacion">Explorar proyectos</a></div><div class="hero-note">Copiapó · Chile</div>
+</div></section>
+<section class="section" id="perfil"><div class="container">
+<div class="intro-grid"><div><span class="eyebrow">Perfil y biografía</span><p class="intro-copy">Una trayectoria construida entre la <em>música</em>, la educación artística y la gestión de proyectos culturales.</p></div>
+<div class="intro-detail">
+<p>Javier Andrés Rojas Rojas es Licenciado en Artes con mención en Teoría de la Música por la Universidad de Chile. Egresó del Liceo de Música de Copiapó como el mejor alumno de su promoción y complementó su formación con estudios de Dirección Coral en la Facultad de Artes de la Universidad de Chile y en el Departamento de Artes Musicales y Sonoras «Carlos López Buchardo», en Buenos Aires, Argentina.</p>
+<p>Su trayectoria reúne experiencias de dirección coral, docencia musical, creación y gestión cultural. Actualmente se desempeña como docente en el Liceo Bicentenario de Música de Copiapó «Hugo Garrido Gaete», donde también desarrolla proyectos culturales y de extensión.</p></div></div>
+<div class="bio-details"><article><span class="eyebrow">Dirección coral</span>
+<p>Fue asistente de dirección del Coro Sinfónico junto a la Orquesta Sinfónica de la Ilustre Municipalidad de Copiapó. Como presidente y asistente de dirección del Coro de Cámara de Copiapó impulsó siete proyectos artísticos, entre ellos giras nacionales e internacionales, la grabación de un disco y dos instancias de perfeccionamiento coral con un maestro internacional invitado, mediante la adjudicación de fondos concursables.</p>
+<p>Entre 2011 y 2018 dirigió el Coro Polifónico de Profesores de Copiapó, representando a la comuna y la región en encuentros regionales y nacionales organizados por la Sociedad Coral de Profesores de Chile (SOCOPROCH).</p></article>
+<article><span class="eyebrow">Docencia y gestión cultural</span>
+<p>En el Liceo Bicentenario de Música de Copiapó imparte Teoría Musical, Análisis y Apreciación Musical, Informática Musical, Expresión Corporal, Artes Visuales y Multimediales, Canto y Coro. Junto con su labor pedagógica, es responsable de la elaboración y ejecución de proyectos culturales y de extensión.</p></article></div>
+</div></section>
+<section class="section areas-section"><div class="container"><div class="section-heading"><span class="eyebrow">Áreas de trabajo</span><h2>Distintas dimensiones.<br/><em>Un mismo impulso.</em></h2><p>Un espacio para compartir procesos, ideas y proyectos que nacen del encuentro entre la música, la educación y la creación.</p></div>
+<div class="cards">{areas.map(a=><a class="area-card" href={`#${a.id}`}><span class="number">{a.n}</span><h3>{a.title}</h3><p>{a.desc}</p><span class="card-arrow" aria-hidden="true">↗</span></a>)}</div></div></section>
+<section class="topic-section" id="pensamiento"><div class="container topic-grid"><div><span class="eyebrow">01 · Pensamiento y docencia</span><h2>Aprender música es también aprender a escuchar, explorar y descubrir.</h2></div><div><p>Este espacio reunirá tus reflexiones sobre educación musical, metodologías, experiencias de aula y las ideas que orientan tu práctica pedagógica.</p><span class="coming-soon">Contenido en preparación</span></div></div></section>
+<section class="topic-section topic-section--light" id="musica"><div class="container topic-grid"><div><span class="eyebrow">02 · Música</span><h2>La práctica musical como encuentro y experiencia compartida.</h2></div><div><p>Un recorrido por la dirección coral, la interpretación, la formación musical y los proyectos artísticos desarrollados a lo largo de tu trayectoria.</p><span class="coming-soon">Contenido en preparación</span></div></div></section>
+<section class="topic-section" id="educacion"><div class="container topic-grid"><div><span class="eyebrow">03 · Educación</span><h2>Experiencias y recursos para hacer de la música un aprendizaje vivo.</h2></div><div><p>Este apartado dará cabida a materiales pedagógicos, actividades, recursos didácticos y propuestas para docentes y estudiantes.</p><span class="coming-soon">Contenido en preparación</span></div></div></section>
+<section class="section projects-section" id="creacion"><div class="container"><div class="section-heading"><span class="eyebrow">04 · Creación y proyectos</span><h2>Ideas que se convierten en experiencias.</h2><p>Proyectos culturales y creativos que vinculan música, tecnología, educación y territorio.</p></div>
+<article class="project-feature"><div class="project-art" aria-label="Composición gráfica abstracta que representa sonido y tecnología"><span>Producción · Cultura · Territorio</span></div><div class="project-copy"><span class="eyebrow">Proyecto destacado · Desde 2021</span><h3>Beatchackma<br/>Studio</h3><p>Estudio móvil para la grabación de obras culturales con derecho de autor y marca país. Diseñado para acercar herramientas de registro, producción y difusión musical a artistas y compositores de sectores urbanos y rurales, especialmente a quienes se encuentran alejados de los principales centros de capacitación y grabación.</p><a class="button" href="https://beatchackma.com" target="_blank" rel="noreferrer">Conocer Beatchackma <span aria-hidden="true">↗</span></a></div></article></div></section>
+<section class="contact-band" id="contacto"><div class="container contact-inner"><div><span class="eyebrow">Contacto y colaboración</span><h2>Las buenas ideas también comienzan con una conversación.</h2></div><a class="button button--light" href="https://beatchackma.com" target="_blank" rel="noreferrer">Beatchackma Studio <span aria-hidden="true">↗</span></a></div></section>
+</main>
+<footer class="site-footer"><div class="container footer-inner"><span>© {new Date().getFullYear()} Javier Rojas</span><span>Música · Educación · Creación</span><span>Copiapó, Chile</span></div></footer>
 </BaseLayout>
-
 <script>
-  const toggle = document.querySelector('.menu-toggle');
-  const nav = document.querySelector('#main-nav');
-  toggle?.addEventListener('click', () => {
-    const isOpen = nav?.classList.toggle('is-open') ?? false;
-    toggle.setAttribute('aria-expanded', String(isOpen));
-  });
-  nav?.querySelectorAll('a').forEach((link) => {
-    link.addEventListener('click', () => {
-      nav.classList.remove('is-open');
-      toggle?.setAttribute('aria-expanded', 'false');
-    });
-  });
+const toggle=document.querySelector('.menu-toggle');const nav=document.querySelector('#main-nav');
+toggle?.addEventListener('click',()=>{const open=nav?.classList.toggle('is-open')??false;toggle.setAttribute('aria-expanded',String(open));});
+nav?.querySelectorAll('a').forEach(link=>link.addEventListener('click',()=>{nav.classList.remove('is-open');toggle?.setAttribute('aria-expanded','false');}));
 </script>
