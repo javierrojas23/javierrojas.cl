@@ -333,3 +333,12 @@ button, a { -webkit-tap-highlight-color: transparent; }
 @media(max-width:700px) {
   .area-card-image { height:220px; }
 }
+
+/* Evitar recortes en fotografías individuales de las secciones */
+.photo-row:not(.photo-row--two) {
+  max-width:820px;
+}
+.photo-row:not(.photo-row--two) img {
+  width:100%; height:auto; max-height:none;
+  object-fit:contain; object-position:center;
+}
