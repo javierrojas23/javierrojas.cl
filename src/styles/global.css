@@ -7,7 +7,7 @@
   --ivory: #f4f1e9;
   --paper: #fbfaf6;
   --ochre: #b88945;
-  --sage: #899582;
+  --sage: #171817;
   --stone: #d8d4ca;
   --muted: #77786f;
   --line: rgba(37, 39, 36, .16);
@@ -68,9 +68,9 @@ button, a { -webkit-tap-highlight-color: transparent; }
 }
 .hero::before {
   content: ''; position: absolute; inset: 0;
-  background: radial-gradient(ellipse at 76% 42%, rgba(137,149,130,.36), transparent 35%),
+  background: radial-gradient(ellipse at 76% 42%, rgba(110,110,110,.22), transparent 35%),
     radial-gradient(ellipse at 16% 88%, rgba(184,137,69,.22), transparent 38%),
-    linear-gradient(115deg, #20231f 0%, #30342e 58%, #242722 100%);
+    linear-gradient(115deg, #111212 0%, #242526 58%, #151616 100%);
 }
 .hero::after {
   content: ''; position: absolute; width: min(54vw, 720px); aspect-ratio: 1;
@@ -101,7 +101,7 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .area-card h3 { margin: 42px 0 10px; font: 600 1.45rem var(--display); letter-spacing: -.04em; }
 .area-card p { margin: 0; color: var(--muted); font-size: .9rem; }
 .project-feature { display: grid; grid-template-columns: 1fr 1fr; min-height: 420px; background: var(--ivory); }
-.project-art { min-height: 320px; position: relative; overflow: hidden; background: #30352e; }
+.project-art { min-height: 320px; position: relative; overflow: hidden; background: #171817; }
 .project-art::before, .project-art::after { content: ''; position: absolute; border: 1px solid rgba(244,241,233,.28); border-radius: 50%; }
 .project-art::before { width: 65%; aspect-ratio: 1; left: 18%; top: 16%; }
 .project-art::after { width: 44%; aspect-ratio: 1; left: 28%; top: 27%; border-color: rgba(184,137,69,.8); }
@@ -109,7 +109,7 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .project-copy { padding: clamp(32px, 6vw, 76px); display: flex; flex-direction: column; justify-content: center; align-items: start; }
 .project-copy h3 { margin: 18px 0; font: 500 clamp(2.2rem, 4vw, 3.8rem)/1 var(--display); letter-spacing: -.06em; }
 .project-copy p { color: var(--muted); max-width: 450px; }
-.contact-band { background: var(--sage); color: #20251f; padding: 76px 0; }
+.contact-band { background: #202122; color: var(--paper); padding: 76px 0; }
 .contact-inner { display: flex; justify-content: space-between; align-items: center; gap: 32px; }
 .contact-inner h2 { max-width: 650px; margin: 14px 0 0; font: 500 clamp(2.2rem, 4.8vw, 4.5rem)/1.02 var(--display); letter-spacing: -.06em; }
 .site-footer { padding: 30px 0; background: var(--graphite); color: rgba(244,241,233,.72); font-size: .78rem; }
@@ -213,7 +213,7 @@ button, a { -webkit-tap-highlight-color: transparent; }
 /* EP Ama Sisiyi: Alma Sanadora */
 .ep-feature {
   display:grid; grid-template-columns:.9fr 1.1fr; gap:0;
-  margin:28px 0 56px; background:#292d29; color:var(--paper);
+  margin:28px 0 56px; background:#202122; color:var(--paper);
   border:1px solid rgba(244,241,233,.14);
 }
 .ep-art {
@@ -221,7 +221,7 @@ button, a { -webkit-tap-highlight-color: transparent; }
   justify-content:center; align-items:center; text-align:center;
   position:relative; overflow:hidden; isolation:isolate;
   background:radial-gradient(ellipse at 50% 42%, rgba(184,137,69,.42), transparent 55%),
-    linear-gradient(145deg,#42473b,#20251f 72%);
+    linear-gradient(145deg,#303132,#171819 72%);
 }
 .ep-art::before,.ep-art::after {
   content:''; position:absolute; z-index:-1; border:1px solid rgba(232,213,174,.35);
@@ -244,7 +244,7 @@ button, a { -webkit-tap-highlight-color: transparent; }
 /* Identidad visual oficial de Beatchackma y Ama Sisiyi */
 .project-art-logo {
   display:flex; align-items:center; justify-content:center;
-  padding:clamp(28px,5vw,60px); background:#17171b;
+  padding:clamp(28px,5vw,60px); background:#111213;
 }
 .project-art-logo::before,.project-art-logo::after { display:none; }
 .project-art-logo img {
@@ -482,3 +482,17 @@ button, a { -webkit-tap-highlight-color: transparent; }
 /* Se conservan únicamente el retrato de biografía y las imágenes pequeñas de áreas */
 .bio-portrait { display:block; }
 .photo-row { display:none !important; }
+
+
+/* Ajuste de contraste: verdes sustituidos por negros y grises */
+.contact-band { background:#202122; color:var(--paper); }
+.contact-band .eyebrow { color:rgba(244,241,233,.68); }
+.contact-band .contact-inner h2 { color:var(--paper); }
+.project-art { background:#171819; }
+.project-art-logo { background:#111213; color:var(--paper); }
+.project-art-logo img { background:transparent; }
+.ep-feature { background:#202122; }
+.ep-art {
+  background:radial-gradient(ellipse at 50% 42%, rgba(184,137,69,.22), transparent 55%),
+    linear-gradient(145deg,#303132,#171819 72%);
+}
