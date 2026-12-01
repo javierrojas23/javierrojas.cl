@@ -2,10 +2,10 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 
 const areas = [
-  { n:'01', title:'Pensamiento pedagógico', id:'pensamiento', desc:'Una mirada a la enseñanza musical, sus metodologías y experiencias de aprendizaje.' },
-  { n:'02', title:'Creación musical', id:'creacion', desc:'Composición, repertorio didáctico, arreglos y exploración sonora.' },
-  { n:'03', title:'Proyectos tecnológicos', id:'proyectos', desc:'Herramientas, plataformas e infraestructura para crear y aprender.' },
-  { n:'04', title:'Visión artística', id:'vision', desc:'Arte, comunidad, territorio y gestión cultural.' }
+  { n:'01', title:'Pensamiento pedagógico', id:'pensamiento', desc:'Una mirada a la enseñanza musical, sus metodologías y experiencias de aprendizaje.', image:'retrato-explicando.webp', alt:'Javier Rojas explicando una idea musical' },
+  { n:'02', title:'Creación musical', id:'creacion', desc:'Composición, repertorio didáctico, arreglos y exploración sonora.', image:'retrato-junto-al-piano.webp', alt:'Javier Rojas junto al piano' },
+  { n:'03', title:'Proyectos tecnológicos', id:'proyectos', desc:'Herramientas, plataformas e infraestructura para crear y aprender.', image:'retrato-en-estudio.webp', alt:'Javier Rojas en el estudio de grabación' },
+  { n:'04', title:'Visión artística', id:'vision', desc:'Arte, comunidad, territorio y gestión cultural.', image:'retrato-mirada-lateral.webp', alt:'Retrato de Javier Rojas mirando hacia un costado' }
 ];
 ---
 <BaseLayout title="Javier Rojas — Música, educación y creación" description="Sitio personal de Javier Andrés Rojas Rojas: músico, educador, director coral y creador de proyectos culturales en Copiapó, Chile.">
@@ -37,7 +37,7 @@ const areas = [
 </div></section>
 
 <section class="section areas-section"><div class="container"><div class="section-heading"><span class="eyebrow">Áreas de trabajo</span><h2>Distintas dimensiones.<br/><em>Un mismo impulso.</em></h2><p>Cuatro ámbitos que reúnen mi práctica pedagógica, mi creación artística y el desarrollo de iniciativas culturales y tecnológicas.</p></div>
-<div class="cards">{areas.map(a=><a class="area-card" href={`#${a.id}`}><span class="number">{a.n}</span><h3>{a.title}</h3><p>{a.desc}</p><span class="card-arrow" aria-hidden="true">↗</span></a>)}</div></div></section>
+<div class="cards">{areas.map(a=><a class="area-card" href={`#${a.id}`}><img class="area-card-image" src={`/images/${a.image}`} alt={a.alt} loading="lazy"/><span class="number">{a.n}</span><h3>{a.title}</h3><p>{a.desc}</p><span class="card-arrow" aria-hidden="true">↗</span></a>)}</div></div></section>
 
 <section class="topic-section" id="pensamiento"><div class="container topic-grid"><div><span class="eyebrow">01 · Pensamiento pedagógico</span><h2>Aprender música es también aprender a escuchar, explorar y descubrir.</h2></div><div class="topic-copy">
 <p>Entiendo la educación artística como una oportunidad para formar personas sensibles, creativas y capaces de expresarse a través de distintos lenguajes. Mi convicción pedagógica se ha construido a partir de una trayectoria vinculada tempranamente con la enseñanza, la música y el trabajo colectivo.</p>
