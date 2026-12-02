@@ -330,6 +330,8 @@ body.gameStarted .top{display:none}
  z-index:3100!important;box-sizing:border-box;
 }
 #feedbackOverlay:not(.show){display:none!important}
+/* Ocultación prioritaria: los estilos flex de successTip/helpTip no deben reabrir el mensaje */
+#feedbackOverlay:not(.show).successTip,#feedbackOverlay:not(.show).helpTip{display:none!important}
 /* Mensaje y acciones finales: un solo bloque centrado respecto de la ventana */
 #completionOverlay{
  position:fixed;inset:0;z-index:3200;display:none;
@@ -630,7 +632,7 @@ document.getElementById('beginLevel').addEventListener('click',()=>{
  centerActivityView();
 });
 function makeLevels(){levels.innerHTML='';for(let i=0;i<5;i++){let b=document.createElement('button');b.className='lv'+(i===level?' active':'')+(i<unlocked?' done':'');b.textContent=i+1;b.disabled=i>unlocked;b.onclick=()=>showLevelIntro(i);levels.appendChild(b)}}
-function loadLevel(n){document.getElementById('feedbackOverlay').classList.remove('show','helpTip','successTip','success');document.getElementById('fitPlus').classList.remove('zoomNudge');document.getElementById('completionOverlay').classList.remove('show');document.getElementById('finalActions').classList.remove('show');level=n;done=false;points=[];document.getElementById('startPulseGroup').style.display='block';document.getElementById('startPulseGroup').style.visibility='visible';ctx.clearRect(0,0,650,1934);tasks.textContent=(n+1)+". "+names[n];instruction.textContent=desc[n];document.getElementById('leveltag').textContent='Nivel '+(n+1)+' de 5';document.getElementById('dockLevel').textContent='Nivel '+(n+1)+' de 5';syncProgressHud();document.getElementById('message').textContent='Comienza en el punto negro y sigue la guía.';document.getElementById('fill').style.width='0%';document.getElementById('dockFill').style.width='0%';document.getElementById('dockProgress').textContent='0%';document.getElementById('progress').textContent='Trazado cubierto: 0%';document.getElementById('precision').textContent='Precisión: pendiente';document.getElementById('next').disabled=true;document.getElementById('dockNext').disabled=true;guidePixels=null;guidePoints=[];
+function loadLevel(n){const feedbackBox=document.getElementById('feedbackOverlay');feedbackBox.classList.remove('show','helpTip','successTip','success');feedbackBox.style.setProperty('display','none','important');feedbackBox.innerHTML='';document.getElementById('fitPlus').classList.remove('zoomNudge');document.getElementById('completionOverlay').classList.remove('show');document.getElementById('finalActions').classList.remove('show');level=n;done=false;points=[];document.getElementById('startPulseGroup').style.display='block';document.getElementById('startPulseGroup').style.visibility='visible';ctx.clearRect(0,0,650,1934);tasks.textContent=(n+1)+". "+names[n];instruction.textContent=desc[n];document.getElementById('leveltag').textContent='Nivel '+(n+1)+' de 5';document.getElementById('dockLevel').textContent='Nivel '+(n+1)+' de 5';syncProgressHud();document.getElementById('message').textContent='Comienza en el punto negro y sigue la guía.';document.getElementById('fill').style.width='0%';document.getElementById('dockFill').style.width='0%';document.getElementById('dockProgress').textContent='0%';document.getElementById('progress').textContent='Trazado cubierto: 0%';document.getElementById('precision').textContent='Precisión: pendiente';document.getElementById('next').disabled=true;document.getElementById('dockNext').disabled=true;guidePixels=null;guidePoints=[];
 const dataUrl='data:image/png;base64,'+guideData[n];
 img.onload=()=>{
   const off=document.createElement('canvas');off.width=650;off.height=1934;
@@ -712,6 +714,7 @@ function calculateCoverage(){
 }
 function showFeedback(message,success=false){
  const box=document.getElementById('feedbackOverlay');
+ box.style.removeProperty('display');
  const completion=document.getElementById('completionOverlay');
  document.getElementById('message').textContent=message;
  if(success && level===4){
@@ -837,7 +840,7 @@ function evaluate(){
  }
 }
 document.getElementById('check').onclick=evaluate;
-document.getElementById('clear').onclick=()=>{document.getElementById('fitPlus').classList.remove('zoomNudge');document.getElementById('feedbackOverlay').classList.remove('show','helpTip','successTip','success');document.getElementById('finalActions').classList.remove('show');points=[];drawing=false;stopPencilAudio();document.getElementById('startPulseGroup').style.display='block';document.getElementById('startPulseGroup').style.visibility='visible';ctx.clearRect(0,0,650,1934);done=false;document.getElementById('fill').style.width='0%';document.getElementById('dockFill').style.width='0%';document.getElementById('dockProgress').textContent='0%';document.getElementById('progress').textContent='Trazado cubierto: 0%';document.getElementById('precision').textContent='Precisión: pendiente';document.getElementById('message').textContent='Inténtalo otra vez. Comienza en el punto negro.';document.getElementById('next').disabled=true};
+document.getElementById('clear').onclick=()=>{document.getElementById('fitPlus').classList.remove('zoomNudge');const feedbackBox=document.getElementById('feedbackOverlay');feedbackBox.classList.remove('show','helpTip','successTip','success');feedbackBox.style.setProperty('display','none','important');feedbackBox.innerHTML='';document.getElementById('finalActions').classList.remove('show');points=[];drawing=false;stopPencilAudio();document.getElementById('startPulseGroup').style.display='block';document.getElementById('startPulseGroup').style.visibility='visible';ctx.clearRect(0,0,650,1934);done=false;document.getElementById('fill').style.width='0%';document.getElementById('dockFill').style.width='0%';document.getElementById('dockProgress').textContent='0%';document.getElementById('progress').textContent='Trazado cubierto: 0%';document.getElementById('precision').textContent='Precisión: pendiente';document.getElementById('message').textContent='Inténtalo otra vez. Comienza en el punto negro.';document.getElementById('next').disabled=true};
 document.getElementById('next').onclick=()=>{if(level<4&&level<unlocked)showLevelIntro(level+1);else if(level===4&&done)document.getElementById('message').textContent='¡Misión cumplida! Has construido la llave de sol.'};
 
 
