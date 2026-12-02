@@ -822,7 +822,7 @@ function evaluate(){
    document.getElementById('dockNext').disabled=true;
    showFeedback('Has alcanzado un '+pct+'%. Necesitas alcanzar al menos el 80% del trazado para avanzar. ¡Inténtalo nuevamente!',false);
    const helpBox=document.getElementById('feedbackOverlay');helpBox.classList.add('helpTip');
-   helpBox.innerHTML='<img src="https://i.postimg.cc/503Ntbwc/caracol-oton-al.png" alt="Caracol guía"><div class="helpCopy">¿Te está costando un poco? ¡No te preocupes! Intenta hacer zoom al ejercicio para realizar el trazo con mayor precisión.</div>';
+   helpBox.innerHTML='<img src="https://i.postimg.cc/503Ntbwc/caracol-oton-al.png" alt="Caracol guía"><div class="helpCopy">¿Te está costando un poco? ¡No te preocupes! Intenta hacer zoom al ejercicio para realizar el trazo con mayor precisión.<br><br>Presiona el botón de borrar y vuelve a intentarlo. Recuerda que debes cumplir con un 80% de precisión en el trazo para avanzar al siguiente nivel.</div>';
    document.getElementById('fitPlus').classList.add('zoomNudge');
  }
 }
