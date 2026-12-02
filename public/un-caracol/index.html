@@ -373,6 +373,25 @@ body.gameStarted .top{display:none}
 }
 
 
+/* Felicitación final con la misma identidad visual del consejo del caracol */
+#completionMessage{
+ display:flex;align-items:center;gap:12px;text-align:left;
+ background:#eff8fd!important;color:#234d66!important;
+ border:2px solid #9ac9dc;box-shadow:0 8px 28px rgba(0,0,0,.22);
+}
+#completionMessage img{
+ width:76px;height:72px;object-fit:contain;flex:0 0 auto;
+ transform:scaleX(-1);
+}
+#completionMessage .completionCopy{
+ font-size:clamp(.9rem,2vw,1.05rem);font-weight:850;line-height:1.4;
+}
+@media(max-width:600px){
+ #completionMessage{gap:8px;padding:13px!important;font-size:.9rem}
+ #completionMessage img{width:58px;height:58px}
+ #completionMessage .completionCopy{font-size:.9rem}
+}
+
 /* Ayuda amable cuando el estudiante aún no alcanza el 80% */
 #feedbackOverlay.helpTip{display:flex!important;align-items:center;gap:12px;text-align:left;background:#eff8fd;color:#234d66;border:2px solid #9ac9dc;box-shadow:0 8px 28px rgba(0,0,0,.22)}
 #feedbackOverlay.helpTip img{width:76px;height:72px;object-fit:contain;flex:0 0 auto;transform:scaleX(-1)}
@@ -719,7 +738,7 @@ function showFeedback(message,success=false){
  document.getElementById('message').textContent=message;
  if(success && level===4){
   box.classList.remove('show');
-  document.getElementById('completionMessage').textContent=message;
+  document.getElementById('completionMessage').innerHTML='<img src="https://i.postimg.cc/503Ntbwc/caracol-oton-al.png" alt="Caracol guía"><div class="completionCopy">'+message+'</div>';
   completion.classList.add('show');
  }else{
   completion.classList.remove('show');
