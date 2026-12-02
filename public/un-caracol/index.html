@@ -157,7 +157,8 @@ body{padding-bottom:170px}
 @media(max-width:600px){
  #desktopDock .fitTools{display:flex!important;justify-content:center;align-items:center;gap:8px;margin:0 auto 5px}
 }
-\n
+
+
 /* Ventana de orientación previa a cada nivel */
 #levelIntro{position:fixed;inset:0;z-index:2900;display:none;align-items:center;justify-content:center;padding:18px;background:rgba(12,35,52,.78);backdrop-filter:blur(8px)}
 #levelIntro.show{display:flex}
@@ -410,7 +411,9 @@ body.gameStarted .top{display:none}
 @media(max-width:600px){#feedbackOverlay.helpTip{gap:8px;padding:10px!important}#feedbackOverlay.helpTip img{width:58px;height:58px}}
 
 /* Glow del botón Siguiente al completar correctamente los niveles 1 al 4 */
-#next.nextGlow,#dockNext.nextGlow{animation:nextGlowPulse 1.15s ease-in-out infinite;box-shadow:0 0 0 2px rgba(66,167,124,.22),0 0 10px 3px rgba(66,167,124,.58),0 0 20px 7px rgba(66,167,124,.32)!important;filter:brightness(1.08)}\n@keyframes nextGlowPulse{0%,100%{box-shadow:0 0 0 2px rgba(66,167,124,.22),0 0 10px 3px rgba(66,167,124,.58),0 0 20px 7px rgba(66,167,124,.32)!important;filter:brightness(1.04)}50%{box-shadow:0 0 0 5px rgba(66,167,124,.34),0 0 19px 8px rgba(66,167,124,.92),0 0 30px 12px rgba(66,167,124,.48)!important;filter:brightness(1.18)}}\n</style></head><body><main>
+#next.nextGlow,#dockNext.nextGlow{animation:nextGlowPulse 1.15s ease-in-out infinite;box-shadow:0 0 0 2px rgba(66,167,124,.22),0 0 10px 3px rgba(66,167,124,.58),0 0 20px 7px rgba(66,167,124,.32)!important;filter:brightness(1.08)}
+@keyframes nextGlowPulse{0%,100%{box-shadow:0 0 0 2px rgba(66,167,124,.22),0 0 10px 3px rgba(66,167,124,.58),0 0 20px 7px rgba(66,167,124,.32)!important;filter:brightness(1.04)}50%{box-shadow:0 0 0 5px rgba(66,167,124,.34),0 0 19px 8px rgba(66,167,124,.92),0 0 30px 12px rgba(66,167,124,.48)!important;filter:brightness(1.18)}}
+</style></head><body><main>
 <header><h1>Un Caracol</h1><p>Aprendamos a dibujar la llave de sol · Cinco niveles</p></header>
 <section class="panel"><div class="mascot">
 <img src="https://i.postimg.cc/503Ntbwc/caracol-oton-al.png" alt="Caracol guía" onerror="this.style.visibility='hidden'">
