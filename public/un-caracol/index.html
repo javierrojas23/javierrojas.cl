@@ -375,6 +375,11 @@ body.gameStarted .top{display:none}
 #feedbackOverlay.helpTip{display:flex!important;align-items:center;gap:12px;text-align:left;background:#eff8fd;color:#234d66;border:2px solid #9ac9dc;box-shadow:0 8px 28px rgba(0,0,0,.22)}
 #feedbackOverlay.helpTip img{width:76px;height:72px;object-fit:contain;flex:0 0 auto;transform:scaleX(-1)}
 #feedbackOverlay.helpTip .helpCopy{font-size:clamp(.82rem,2vw,1rem);font-weight:800;line-height:1.4}
+/* Felicitación con la misma identidad visual del consejo del caracol */
+#feedbackOverlay.successTip{display:flex!important;align-items:center;gap:12px;text-align:left;background:#eff8fd;color:#234d66;border:2px solid #9ac9dc;box-shadow:0 8px 28px rgba(0,0,0,.22)}
+#feedbackOverlay.successTip img{width:76px;height:72px;object-fit:contain;flex:0 0 auto;transform:scaleX(-1)}
+#feedbackOverlay.successTip .successCopy{font-size:clamp(.9rem,2vw,1.05rem);font-weight:850;line-height:1.4}
+@media(max-width:600px){#feedbackOverlay.successTip{gap:8px;padding:10px!important}#feedbackOverlay.successTip img{width:58px;height:58px}}
 #fitPlus.zoomNudge{animation:zoomNudgeBeat 1.15s ease-in-out infinite;border-color:#e5a92f!important;background:#fff3d5!important;color:#8b5b00!important}
 @keyframes zoomNudgeBeat{0%,100%{transform:scale(1);box-shadow:0 0 0 2px rgba(243,191,88,.2),0 0 8px 2px rgba(243,191,88,.5)}50%{transform:scale(1.16);box-shadow:0 0 0 5px rgba(243,191,88,.36),0 0 20px 9px rgba(243,191,88,.95)}}
 @media(max-width:600px){#feedbackOverlay.helpTip{gap:8px;padding:10px!important}#feedbackOverlay.helpTip img{width:58px;height:58px}}
@@ -715,8 +720,13 @@ function showFeedback(message,success=false){
   completion.classList.add('show');
  }else{
   completion.classList.remove('show');
-  box.classList.remove('helpTip');
-  box.textContent=message;
+  box.classList.remove('helpTip','successTip');
+  if(success){
+   box.innerHTML='<img src="https://i.postimg.cc/503Ntbwc/caracol-oton-al.png" alt="Caracol guía"><div class="successCopy">'+message+'</div>';
+   box.classList.add('successTip');
+  }else{
+   box.textContent=message;
+  }
   box.classList.add('show');
   box.classList.toggle('success',success);
  }
