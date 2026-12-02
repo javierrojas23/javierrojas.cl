@@ -417,6 +417,18 @@ body.gameStarted .top{display:none}
 /* Glow dinámico del botón Revisar: mismo pulso y movimiento que los controles celestes */
 #check.checkGlow,#dockCheck.checkGlow{animation:checkGlowPulse 1.15s ease-in-out infinite;box-shadow:0 0 0 2px rgba(66,167,124,.22),0 0 10px 3px rgba(66,167,124,.58),0 0 20px 7px rgba(66,167,124,.32)!important;filter:brightness(1.08)}
 @keyframes checkGlowPulse{0%,100%{transform:scale(1);box-shadow:0 0 0 2px rgba(66,167,124,.22),0 0 10px 3px rgba(66,167,124,.58),0 0 20px 7px rgba(66,167,124,.32)!important;filter:brightness(1.04)}50%{transform:scale(1.16);box-shadow:0 0 0 5px rgba(66,167,124,.34),0 0 19px 8px rgba(66,167,124,.92),0 0 30px 12px rgba(66,167,124,.48)!important;filter:brightness(1.18)}}
+
+/* Pulso y glow de felicitación final: mismo movimiento de los botones */
+#completionMessage.completionGlow{
+ animation:completionGlowPulse 1.15s ease-in-out infinite;
+ box-shadow:0 0 0 2px rgba(66,167,124,.22),0 0 10px 3px rgba(66,167,124,.58),0 0 20px 7px rgba(66,167,124,.32)!important;
+ filter:brightness(1.08);
+}
+@keyframes completionGlowPulse{
+ 0%,100%{transform:scale(1);box-shadow:0 0 0 2px rgba(66,167,124,.22),0 0 10px 3px rgba(66,167,124,.58),0 0 20px 7px rgba(66,167,124,.32)!important;filter:brightness(1.04)}
+ 50%{transform:scale(1.16);box-shadow:0 0 0 5px rgba(66,167,124,.34),0 0 19px 8px rgba(66,167,124,.92),0 0 30px 12px rgba(66,167,124,.48)!important;filter:brightness(1.18)}
+}
+
 </style></head><body><main>
 <header><h1>Un Caracol</h1><p>Aprendamos a dibujar la llave de sol · Cinco niveles</p></header>
 <section class="panel"><div class="mascot">
