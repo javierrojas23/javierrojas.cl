@@ -410,13 +410,13 @@ body.gameStarted .top{display:none}
 @keyframes zoomNudgeBeat{0%,100%{transform:scale(1);box-shadow:0 0 0 2px rgba(243,191,88,.2),0 0 8px 2px rgba(243,191,88,.5)}50%{transform:scale(1.16);box-shadow:0 0 0 5px rgba(243,191,88,.36),0 0 20px 9px rgba(243,191,88,.95)}}
 @media(max-width:600px){#feedbackOverlay.helpTip{gap:8px;padding:10px!important}#feedbackOverlay.helpTip img{width:58px;height:58px}}
 
-/* Glow del botón Siguiente al completar correctamente los niveles 1 al 4 */
+/* Glow dinámico del botón Siguiente: mismo pulso y movimiento que los controles celestes */
 #next.nextGlow,#dockNext.nextGlow{animation:nextGlowPulse 1.15s ease-in-out infinite;box-shadow:0 0 0 2px rgba(66,167,124,.22),0 0 10px 3px rgba(66,167,124,.58),0 0 20px 7px rgba(66,167,124,.32)!important;filter:brightness(1.08)}
-@keyframes nextGlowPulse{0%,100%{box-shadow:0 0 0 2px rgba(66,167,124,.22),0 0 10px 3px rgba(66,167,124,.58),0 0 20px 7px rgba(66,167,124,.32)!important;filter:brightness(1.04)}50%{box-shadow:0 0 0 5px rgba(66,167,124,.34),0 0 19px 8px rgba(66,167,124,.92),0 0 30px 12px rgba(66,167,124,.48)!important;filter:brightness(1.18)}}
+@keyframes nextGlowPulse{0%,100%{transform:scale(1);box-shadow:0 0 0 2px rgba(66,167,124,.22),0 0 10px 3px rgba(66,167,124,.58),0 0 20px 7px rgba(66,167,124,.32)!important;filter:brightness(1.04)}50%{transform:scale(1.16);box-shadow:0 0 0 5px rgba(66,167,124,.34),0 0 19px 8px rgba(66,167,124,.92),0 0 30px 12px rgba(66,167,124,.48)!important;filter:brightness(1.18)}}
 
-/* Glow del botón Revisar al completar correctamente el trazado del nivel 5 */
+/* Glow dinámico del botón Revisar: mismo pulso y movimiento que los controles celestes */
 #check.checkGlow,#dockCheck.checkGlow{animation:checkGlowPulse 1.15s ease-in-out infinite;box-shadow:0 0 0 2px rgba(66,167,124,.22),0 0 10px 3px rgba(66,167,124,.58),0 0 20px 7px rgba(66,167,124,.32)!important;filter:brightness(1.08)}
-@keyframes checkGlowPulse{0%,100%{box-shadow:0 0 0 2px rgba(66,167,124,.22),0 0 10px 3px rgba(66,167,124,.58),0 0 20px 7px rgba(66,167,124,.32)!important;filter:brightness(1.04)}50%{box-shadow:0 0 0 5px rgba(66,167,124,.34),0 0 19px 8px rgba(66,167,124,.92),0 0 30px 12px rgba(66,167,124,.48)!important;filter:brightness(1.18)}}
+@keyframes checkGlowPulse{0%,100%{transform:scale(1);box-shadow:0 0 0 2px rgba(66,167,124,.22),0 0 10px 3px rgba(66,167,124,.58),0 0 20px 7px rgba(66,167,124,.32)!important;filter:brightness(1.04)}50%{transform:scale(1.16);box-shadow:0 0 0 5px rgba(66,167,124,.34),0 0 19px 8px rgba(66,167,124,.92),0 0 30px 12px rgba(66,167,124,.48)!important;filter:brightness(1.18)}}
 </style></head><body><main>
 <header><h1>Un Caracol</h1><p>Aprendamos a dibujar la llave de sol · Cinco niveles</p></header>
 <section class="panel"><div class="mascot">
