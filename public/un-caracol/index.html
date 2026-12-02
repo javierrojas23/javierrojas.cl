@@ -766,7 +766,7 @@ function showFeedback(message,success=false){
  if(success && level===4){
   box.classList.remove('show');
   document.getElementById('completionMessage').innerHTML='<img src="https://i.postimg.cc/503Ntbwc/caracol-oton-al.png" alt="Caracol guía"><div class="completionCopy">'+message+'</div>';
-  completion.classList.add('show');
+  completion.classList.add('show');document.getElementById('completionMessage').classList.add('completionGlow');
  }else{
   completion.classList.remove('show');
   box.classList.remove('helpTip','successTip');
