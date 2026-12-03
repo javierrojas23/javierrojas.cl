@@ -1021,17 +1021,97 @@ pencilAudio.volume=0.22;
 celebrationAudio.volume=0.42;
 function startGameAudio(){
  if(!audioStarted){audioStarted=true;}
+ preparePencilAudio();
+ if(pencilAudioContext&&pencilAudioContext.state==='suspended')pencilAudioContext.resume().catch(()=>{});
  if(musicEnabled){bgMusic.play().catch(()=>{});}
 }
+let pencilAudioContext=null,pencilAudioBuffer=null,pencilAudioLoadPromise=null,pencilSource=null,pencilGain=null;
+function preparePencilAudio(){
+ if(pencilAudioBuffer)return Promise.resolve(true);
+ if(pencilAudioLoadPromise)return pencilAudioLoadPromise;
+ const AudioContextClass=window.AudioContext||window.webkitAudioContext;
+ if(!AudioContextClass)return Promise.resolve(false);
+ try{
+  pencilAudioContext=pencilAudioContext||new AudioContextClass();
+  pencilGain=pencilGain||pencilAudioContext.createGain();
+  pencilGain.gain.value=0.22;
+  if(!pencilGain._connected){pencilGain.connect(pencilAudioContext.destination);pencilGain._connected=true;}
+  pencilAudioLoadPromise=(async()=>{
+   const response=await fetch(pencilAudio.src);
+   if(!response.ok)throw new Error('No se pudo cargar el efecto del lápiz');
+   const encodedAudio=await response.arrayBuffer();
+   const decoded=await pencilAudioContext.decodeAudioData(encodedAudio);
+   // Elimina únicamente el silencio digital de los extremos del MP3.
+   // Así el punto de repetición queda dentro del sonido y no en el padding del archivo.
+   let peak=0;
+   for(let ch=0;ch<decoded.numberOfChannels;ch++){
+    const data=decoded.getChannelData(ch);
+    for(let i=0;i<data.length;i++)peak=Math.max(peak,Math.abs(data[i]));
+   }
+   const threshold=Math.max(0.0003,peak*0.001);
+   let first=decoded.length,last=0;
+   for(let ch=0;ch<decoded.numberOfChannels;ch++){
+    const data=decoded.getChannelData(ch);
+    for(let i=0;i<data.length;i++){
+     if(Math.abs(data[i])>threshold){if(i<first)first=i;if(i>last)last=i;}
+    }
+   }
+   const startFrame=first===decoded.length?0:first;
+   const endFrame=last===0?decoded.length:last+1;
+   if(startFrame===0&&endFrame===decoded.length){
+    pencilAudioBuffer=decoded;
+   }else{
+    const frameCount=Math.max(1,endFrame-startFrame);
+    const trimmed=pencilAudioContext.createBuffer(decoded.numberOfChannels,frameCount,decoded.sampleRate);
+    for(let ch=0;ch<decoded.numberOfChannels;ch++){
+     trimmed.copyToChannel(decoded.getChannelData(ch).subarray(startFrame,endFrame),ch);
+    }
+    pencilAudioBuffer=trimmed;
+   }
+   return true;
+  })().catch(error=>{
+   console.warn('Se utilizará la reproducción de audio alternativa para el lápiz.',error);
+   return false;
+  });
+  return pencilAudioLoadPromise;
+ }catch(error){
+  console.warn('Web Audio API no está disponible para el efecto del lápiz.',error);
+  return Promise.resolve(false);
+ }
+}
 function startPencilAudio(){
- if(fxEnabled){pencilAudio.currentTime=0;pencilAudio.play().catch(()=>{});}
+ if(!fxEnabled)return;
+ if(pencilSource)return;
+ if(pencilAudioContext&&pencilAudioBuffer){
+  if(pencilAudioContext.state==='suspended')pencilAudioContext.resume().catch(()=>{});
+  pencilSource=pencilAudioContext.createBufferSource();
+  pencilSource.buffer=pencilAudioBuffer;
+  pencilSource.loop=true;
+  pencilSource.loopStart=0;
+  pencilSource.loopEnd=pencilAudioBuffer.duration;
+  pencilSource.connect(pencilGain);
+  pencilSource.onended=()=>{if(pencilSource){pencilSource.disconnect();pencilSource=null;}};
+  pencilSource.start(0);
+ }else{
+  // Respaldo para navegadores sin Web Audio API o si la decodificación falla.
+  pencilAudio.currentTime=0;
+  pencilAudio.play().catch(()=>{});
+ }
 }
 function stopPencilAudio(){
- pencilAudio.pause();pencilAudio.currentTime=0;
+ if(pencilSource){
+  const source=pencilSource;
+  pencilSource=null;
+  source.onended=null;
+  try{source.stop(0);}catch(error){}
+  try{source.disconnect();}catch(error){}
+ }
+ pencilAudio.pause();
+ pencilAudio.currentTime=0;
 }
 function stopAllGameAudio(){
  bgMusic.pause();
- pencilAudio.pause();pencilAudio.currentTime=0;
+ stopPencilAudio();
  celebrationAudio.pause();celebrationAudio.currentTime=0;
  drawing=false;
 }
