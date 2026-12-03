@@ -478,7 +478,7 @@ body.gameStarted .top{display:none}
  <div class="completionCard">
   <div id="completionMessage"></div>
   <div id="completionActions">
-   <button type="button" id="restartActivity">Realizar la actividad nuevamente</button>
+   <button type="button" id="restartActivity">Volver al inicio</button>
    <button type="button" id="watchSong"><svg class="youtubeLogo" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#FF0033" d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8Z"/><path fill="#fff" d="m9.6 15.9 6.3-3.9-6.3-3.9z"/></svg><span>Ver video de la canción "Un Caracol"</span></button>
   </div>
  </div>
@@ -589,14 +589,7 @@ body.gameStarted .top{display:none}
 
 // Presentación inicial y controles flotantes para pantallas grandes.
 
-document.getElementById('restartActivity').addEventListener('click',()=>{
- document.getElementById('finalActions').classList.remove('show');
- unlocked=0;score=0;tries=0;
- document.getElementById('score').textContent=score;
- document.getElementById('tries').textContent=tries;
- makeLevels();
- showLevelIntro(0);
-});
+document.getElementById('restartActivity').addEventListener('click',returnToHome);
 document.getElementById('watchSong').addEventListener('click',()=>{
  window.open('https://youtu.be/74WnIgLEBK0?si=RT9btD32zHzlXn2q','_blank','noopener');
 });
