@@ -457,6 +457,25 @@ body.gameStarted .top{display:none}
  }
 }
 
+
+/* Aviso de derechos y apoyo: solo en la pantalla de bienvenida */
+.startLegalFooter{
+  max-width:500px;margin:15px auto 0;padding-top:10px;
+  border-top:1px solid #e3edf2;color:#647b89;
+  font-size:.68rem;line-height:1.45;text-align:center;
+}
+.startLegalFooter p{margin:4px 0;font-size:inherit;line-height:inherit}
+.startLegalFooter a{color:#286b91;font-weight:750;text-decoration:underline;text-underline-offset:2px}
+.startCard{max-height:94vh;max-height:94dvh;padding:clamp(18px,4vw,30px)}
+.startArtwork{max-width:min(200px,54vw);max-height:25vh}
+@media(max-width:600px){
+ .startLegalFooter{font-size:.61rem;line-height:1.4;margin-top:11px;padding-top:8px}
+ .startCard{padding:16px 15px}
+ .startArtwork{max-width:min(170px,48vw);max-height:21vh;margin-bottom:7px}
+ .startCard h2{margin-bottom:12px}
+ .startCard p{font-size:.92rem;line-height:1.42}
+}
+
 </style></head><body><main>
 <header><h1>Un Caracol</h1><p>Aprendamos a dibujar la llave de sol · Cinco niveles</p></header>
 <section class="panel"><div class="mascot">
@@ -514,6 +533,12 @@ body.gameStarted .top{display:none}
     <div class="startActions">
       <button type="button" id="viewTutorialButton">Cómo usar los controles</button>
       <button type="button" id="startButton">Iniciar actividad</button>
+    </div>
+
+    <div class="startLegalFooter" aria-label="Información legal y apoyo al proyecto">
+      <p>© 2026 Javier Andrés Rojas Rojas. Todos los derechos reservados.</p>
+      <p>Uso libre y gratuito exclusivamente a través de <a href="https://javierrojas.cl" target="_blank" rel="noopener noreferrer">javierrojas.cl</a>. Protegido por la Ley N° 17.336 sobre Propiedad Intelectual de Chile; prohibida su copia, descarga o alojamiento en sitios de terceros.</p>
+      <p>¿Te resultó útil esta actividad? Apoya este proyecto con una donación en <a href="https://ko-fi.com/javierrojas23" target="_blank" rel="noopener noreferrer">Ko-fi</a>.</p>
     </div>
   </div>
 </div>
