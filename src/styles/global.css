@@ -517,3 +517,9 @@ button, a { -webkit-tap-highlight-color: transparent; }
   border-color: var(--paper);
   background: var(--paper);
 }
+
+
+/* Contraste entre Visión artística y Apoya mi trabajo */
+#vision {
+  background: #FBFAF6;
+}
