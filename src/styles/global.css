@@ -772,3 +772,50 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .resource-description p:last-child {
   margin-bottom:0;
 }
+
+
+/* Portada de Nuevos Cantos para Atacama: tamaño controlado */
+.choral-panel {
+  grid-template-columns: minmax(0, 1fr) minmax(220px, .58fr);
+  align-items: start;
+}
+.choral-panel > div:first-child { grid-column: 1; grid-row: 1; }
+.choral-panel .choral-description { grid-column: 1; grid-row: 2; }
+.choral-cover {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  width: min(100%, 300px);
+  max-width: 300px;
+  margin: 0 auto;
+  align-self: center;
+}
+.choral-cover img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 430px;
+  object-fit: contain;
+}
+.choral-panel > .book-actions {
+  grid-column: 2;
+  grid-row: 3;
+  justify-self: center;
+  width: 100%;
+  text-align: center;
+}
+@media (max-width: 800px) {
+  .choral-panel { grid-template-columns: minmax(0, 1fr) minmax(190px, .7fr); }
+  .choral-cover { width: min(100%, 260px); max-width: 260px; }
+}
+@media (max-width: 560px) {
+  .choral-panel { grid-template-columns: 1fr; }
+  .choral-panel > div:first-child,
+  .choral-panel .choral-description,
+  .choral-cover,
+  .choral-panel > .book-actions {
+    grid-column: 1;
+    grid-row: auto;
+  }
+  .choral-cover { width: min(72%, 240px); max-width: 240px; }
+  .choral-panel > .book-actions { justify-self: stretch; }
+}
