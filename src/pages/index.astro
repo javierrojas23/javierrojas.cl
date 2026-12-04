@@ -13,7 +13,7 @@ const areas = [
 <a class="brand" href="#inicio"><strong>JAVIER ROJAS</strong><span>Música · Educación · Creación</span></a>
 <button class="menu-toggle" aria-expanded="false" aria-controls="main-nav">Menú</button>
 <nav class="nav" id="main-nav" aria-label="Navegación principal">
-<a href="#perfil">Perfil</a><a href="#pensamiento">Pensamiento</a><a href="#recursos">Recursos pedagógicos</a><a href="#creacion">Creación musical</a><a href="#proyectos">Proyectos tecnológicos</a><a href="#vision">Visión artística</a><a href="#apoyar">Apoyar</a><a href="#contacto">Contacto</a>
+<a href="#perfil">Perfil</a><a href="#pensamiento">Pensamiento</a><a href="/recursos/">Recursos pedagógicos</a><a href="#creacion">Creación musical</a><a href="#proyectos">Proyectos tecnológicos</a><a href="#vision">Visión artística</a><a href="#apoyar">Apoyar</a><a href="#contacto">Contacto</a>
 </nav>
 </div></header>
 <main>
@@ -45,132 +45,21 @@ const areas = [
 <p>Esta perspectiva también se refleja en la creación de recursos y metodologías que responden a las distintas formas de aprender. He desarrollado mis Libros de Enseñanza Musical, concebidos especialmente para estudiantes de 1° y 2° básico, en concordancia con el proyecto educativo institucional del Liceo de Música de Copiapó. Asimismo, participo en iniciativas de la Red Maestros de Maestros, compartiendo experiencias y metodologías orientadas a favorecer la lectura, la escritura y la comprensión musical desde edades tempranas.</p>
 </div></div></section>
 
-<section class="resource-section" id="recursos">
+<section class="resource-preview-section" id="recursos">
   <div class="container">
-    <div class="section-heading resource-heading">
-      <span class="eyebrow">Recursos pedagógicos para el aula</span>
-      <h2>Materiales para aprender y enseñar música.</h2>
-
-    </div>
-
-    <nav class="resource-subnav" aria-label="Categorías de recursos pedagógicos">
-      <span>Explorar por categoría</span>
-      <a href="#libros">Libros <span aria-hidden="true">↗︎</span></a>
-      <a href="#arreglos-corales">Arreglos corales <span aria-hidden="true">↗︎</span></a>
-      <a href="#material-pedagogico">Material pedagógico <span aria-hidden="true">↗︎</span></a>
-    </nav>
-
-    <section class="resource-subsection" id="libros" aria-labelledby="libros-title">
-      <div class="resource-subsection-heading">
+    <div class="resource-preview-heading">
+      <div>
         <span class="eyebrow">Biblioteca de aula</span>
-        <h3 id="libros-title">Libros</h3>
+        <h2>Recursos para aprender y enseñar música.</h2>
+        <p>Libros, publicaciones corales y materiales pedagógicos para explorar, consultar y utilizar en distintos contextos educativos.</p>
       </div>
-      <div class="book-grid">
-      <article class="book-card">
-        <div class="book-cover"><img src="/images/portada-primero-basico.jpg" alt="Portada del Libro de Enseñanza Musical de Primero Básico" loading="lazy"/></div>
-        <div class="book-content">
-          <span class="eyebrow">1.º básico · Segunda edición</span>
-          <h3>Libro de Enseñanza Musical</h3>
-          <p>Material de apoyo para el aprendizaje musical durante el primer año de enseñanza básica.</p>
-          <div class="book-actions">
-            <a class="button" href="https://recursos.javierrojas.cl/libros/Libro%20de%20Ensen%CC%83anza%20Musical%20Primero%20Ba%CC%81sico%202026.pdf" target="_blank" rel="noopener noreferrer">Explorar recurso <span aria-hidden="true">↗︎</span></a>
-          </div>
-        </div>
-      </article>
-
-      <article class="book-card">
-        <div class="book-cover"><img src="/images/portada-segundo-basico.jpg" alt="Portada del Libro de Enseñanza Musical de Segundo Básico" loading="lazy"/></div>
-        <div class="book-content">
-          <span class="eyebrow">2.º básico</span>
-          <h3>Libro de Enseñanza Musical</h3>
-          <p>Material de apoyo para el aprendizaje musical durante el segundo año de enseñanza básica.</p>
-          <div class="book-actions">
-            <a class="button" href="https://recursos.javierrojas.cl/libros/Libro%20de%20Ensen%CC%83anza%20Musical%20Segundo%20Ba%CC%81sico%202026.pdf" target="_blank" rel="noopener noreferrer">Explorar recurso <span aria-hidden="true">↗︎</span></a>
-          </div>
-        </div>
-      </article>
-      </div>
-      <div class="resource-description">
-        <p>Material pedagógico destinado a apoyar la enseñanza musical en 1.º y 2.º básico, desarrollado en concordancia con los lineamientos del Proyecto Educativo Institucional del Liceo Bicentenario de Música Hugo Garrido Gaete de Copiapó.</p>
-        <p>Estos libros reúnen repertorio musical original de mi autoría y ejercicios y propuestas didácticas facilitadas por diversos autores, organizados para favorecer el desarrollo progresivo de habilidades musicales durante los primeros años de formación.</p>
-        <p>Los materiales incluyen actividades y recursos para abordar el lenguaje musical, la percepción auditiva, el ritmo, la interpretación y la expresión musical, promoviendo experiencias de aprendizaje significativas y acordes con las características de cada nivel.</p>
-      </div>
-      <p class="resource-author"><strong>Autor y recopilador:</strong> Javier Andrés Rojas Rojas.</p>
-    </section>
-
-    <section class="resource-subsection" id="arreglos-corales" aria-labelledby="arreglos-title">
-      <article class="choral-panel">
-        <div>
-          <span class="eyebrow">Publicación · Repertorio y partituras</span>
-          <h3 id="arreglos-title">Nuevos Cantos para Atacama: Libro de Arreglos Corales</h3>
-        </div>
-        <div class="choral-description">
-          <p><em>Nuevos Cantos para Atacama</em> es una publicación desarrollada en el contexto del trabajo del Coro de Cámara de Copiapó y financiada por el Fondo Nacional de Desarrollo Regional (FNDR) del Gobierno Regional de Atacama, en 2017. Reúne arreglos corales de músicos de la región y contó con la colaboración del maestro argentino Néstor Zadoff, profesor de Dirección Coral, Morfología Coral y Arreglos Corales de la Universidad Nacional de las Artes.</p>
-          <p>Mi participación en este proyecto contempló la coordinación e impulso de la iniciativa, además de la creación de cuatro arreglos incluidos en el libro: <em>Soy un Coya Chiquitito</em>, <em>Run Run se fue pa’l Norte</em>, <em>Niño Lindo</em> y <em>Estrella de Belén</em>. Estas versiones contaron con la revisión y los aportes del maestro Néstor Zadoff, quien también enriqueció otros arreglos de la publicación.</p>
-          <p>La elaboración del libro convocó a músicos copiapinos como Álvaro González, Gabriel Zepeda y Rodrigo Tapia Salfate, junto al maestro Néstor Zadoff. La colección incluye obras chilenas, latinoamericanas e internacionales, con arreglos de distinta complejidad, destinados a coros escolares, comunitarios y agrupaciones vocacionales.</p>
-          <p>La publicación constituye un aporte al repertorio coral y a la actividad musical de Atacama, y representa una experiencia significativa de creación, formación y colaboración artística.</p>
-        </div>
-        <figure class="choral-cover">
-          <img src="https://recursos.javierrojas.cl/arreglos-corales/nuevos-cantos-portada.png" alt="Portada del libro Nuevos Cantos para Atacama: Libro de Arreglos Corales" loading="lazy" />
-        </figure>
-        <div class="book-actions">
-          <a class="button" href="https://recursos.javierrojas.cl/arreglos-corales/nuevos_cantos_para_atacama.pdf" target="_blank" rel="noopener noreferrer">Consultar el libro en PDF <span aria-hidden="true">↗︎</span></a>
-        </div>
-      </article>
-    </section>
-
-    <section class="resource-subsection" id="material-pedagogico" aria-labelledby="material-title">
-      <article class="desert-resource">
-        <div class="desert-resource-heading">
-          <span class="eyebrow">Actividades y apoyo para el aula</span>
-          <h3 id="material-title">La vaquita del desierto</h3>
-          <p>Una cueca para descubrir, cantar y aprender desde el territorio. Este recurso interdisciplinario vincula música, lenguaje, ciencias naturales, artes visuales y patrimonio de la Región de Atacama.</p>
-          <a class="button" href="https://recursos.javierrojas.cl/material-pedag%C3%B3gico/la-vaquita-del-desierto/La_vaquita_del_desierto_material_pedagogico_v5.pdf" target="_blank" rel="noopener noreferrer">Consultar material pedagógico en PDF <span aria-hidden="true">↗︎</span></a>
-        </div>
-        <div class="desert-gallery-heading">
-          <span class="eyebrow">Registros audiovisuales</span>
-          <h4>La vaquita en su entorno natural</h4>
-          <p>Observa distintos registros de la vaquita del desierto y explora el paisaje que inspira esta creación musical.</p>
-        </div>
-        <div class="desert-video-grid">
-          <article class="desert-video-card">
-            <h5>Video 1</h5>
-            <video controls preload="metadata" playsinline aria-label="Video 1: La vaquita del desierto">
-              <source src="https://recursos.javierrojas.cl/material-pedag%C3%B3gico/la-vaquita-del-desierto/videos/video-01.mp4" type="video/mp4"/>
-              Tu navegador no permite reproducir este video.
-            </video>
-          </article>
-          <article class="desert-video-card">
-            <h5>Video 2</h5>
-            <video controls preload="metadata" playsinline aria-label="Video 2: La vaquita del desierto">
-              <source src="https://recursos.javierrojas.cl/material-pedag%C3%B3gico/la-vaquita-del-desierto/videos/video-02.mp4" type="video/mp4"/>
-              Tu navegador no permite reproducir este video.
-            </video>
-          </article>
-          <article class="desert-video-card">
-            <h5>Video 3</h5>
-            <video controls preload="metadata" playsinline aria-label="Video 3: La vaquita del desierto">
-              <source src="https://recursos.javierrojas.cl/material-pedag%C3%B3gico/la-vaquita-del-desierto/videos/video-03.mp4" type="video/mp4"/>
-              Tu navegador no permite reproducir este video.
-            </video>
-          </article>
-          <article class="desert-video-card">
-            <h5>Video 4</h5>
-            <video controls preload="metadata" playsinline aria-label="Video 4: La vaquita del desierto">
-              <source src="https://recursos.javierrojas.cl/material-pedag%C3%B3gico/la-vaquita-del-desierto/videos/video-04.mp4" type="video/mp4"/>
-              Tu navegador no permite reproducir este video.
-            </video>
-          </article>
-          <article class="desert-video-card">
-            <h5>Video 5</h5>
-            <video controls preload="metadata" playsinline aria-label="Video 5: La vaquita del desierto">
-              <source src="https://recursos.javierrojas.cl/material-pedag%C3%B3gico/la-vaquita-del-desierto/videos/video-05.mp4" type="video/mp4"/>
-              Tu navegador no permite reproducir este video.
-            </video>
-          </article>
-        </div>
-      </article>
-    </section>
+      <a class="button" href="/recursos/">Explorar biblioteca <span aria-hidden="true">↗︎</span></a>
+    </div>
+    <div class="resource-preview-grid">
+      <a class="resource-preview-card" href="/recursos/#libros"><span class="eyebrow">01 · Biblioteca de aula</span><h3>Libros de enseñanza musical</h3><p>Materiales para 1.º y 2.º básico, organizados para acompañar el aprendizaje musical.</p><span class="resource-preview-link">Ver libros ↗︎</span></a>
+      <a class="resource-preview-card" href="/recursos/#arreglos-corales"><span class="eyebrow">02 · Repertorio y partituras</span><h3>Arreglos corales</h3><p>Publicaciones y repertorio para agrupaciones escolares, comunitarias y vocacionales.</p><span class="resource-preview-link">Ver publicación ↗︎</span></a>
+      <a class="resource-preview-card" href="/recursos/#material-pedagogico"><span class="eyebrow">03 · Actividades para el aula</span><h3>Material pedagógico</h3><p>Propuestas interdisciplinarias, recursos audiovisuales y experiencias de aprendizaje.</p><span class="resource-preview-link">Explorar materiales ↗︎</span></a>
+    </div>
   </div>
 </section>
 
