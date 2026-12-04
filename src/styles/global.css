@@ -523,3 +523,177 @@ button, a { -webkit-tap-highlight-color: transparent; }
 #vision {
   background: #FBFAF6;
 }
+
+
+/* Biblioteca de recursos pedagógicos */
+.resource-section {
+  padding: clamp(76px, 9vw, 112px) 0;
+  background: var(--paper);
+  color: var(--graphite);
+}
+.resource-heading { max-width: 850px; margin-bottom: 42px; }
+.resource-heading p { max-width: 760px; }
+.book-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+}
+.book-card {
+  display: grid;
+  grid-template-columns: .82fr 1.18fr;
+  min-width: 0;
+  border: 1px solid var(--line);
+  background: #fff;
+}
+.book-art {
+  position: relative;
+  display: flex;
+  min-height: 330px;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  overflow: hidden;
+  padding: 28px 18px;
+  color: var(--paper);
+  text-align: center;
+  isolation: isolate;
+  background:
+    radial-gradient(ellipse at 50% 80%, rgba(184,137,69,.42), transparent 52%),
+    linear-gradient(150deg, #3b3e38, #171819 76%);
+}
+.book-art::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  width: 230px;
+  aspect-ratio: 1;
+  border: 1px solid rgba(244,241,233,.2);
+  border-radius: 50%;
+}
+.book-art::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  width: 170px;
+  aspect-ratio: 1;
+  border: 1px solid rgba(184,137,69,.58);
+  border-radius: 50%;
+}
+.book-art--second {
+  background:
+    radial-gradient(ellipse at 50% 80%, rgba(126,143,125,.38), transparent 52%),
+    linear-gradient(150deg, #414741, #171918 76%);
+}
+.book-art-kicker {
+  max-width: 150px;
+  color: rgba(244,241,233,.7);
+  font-size: .62rem;
+  font-weight: 700;
+  letter-spacing: .12em;
+  line-height: 1.5;
+  text-transform: uppercase;
+}
+.book-art strong {
+  font: 500 clamp(1.8rem, 3vw, 2.65rem)/.98 var(--display);
+  letter-spacing: -.065em;
+}
+.book-art-year {
+  color: #d9c6a4;
+  font: italic 1rem var(--serif);
+}
+.book-art-staff {
+  margin-top: 6px;
+  color: #d9c6a4;
+  font-size: 1.4rem;
+  letter-spacing: .18em;
+}
+.book-content {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  padding: clamp(22px, 3vw, 34px);
+}
+.book-content .eyebrow { font-size: .62rem; letter-spacing: .1em; }
+.book-content h3 {
+  margin: 14px 0 8px;
+  font: 600 clamp(1.2rem, 2vw, 1.65rem)/1.12 var(--display);
+  letter-spacing: -.045em;
+}
+.book-content p {
+  margin: 0 0 22px;
+  color: var(--muted);
+  font-size: .88rem;
+}
+.book-actions { display: flex; flex-wrap: wrap; gap: 9px; margin-top: auto; }
+.book-actions .button { min-height: 42px; padding: 0 13px; font-size: .78rem; }
+.book-actions .button--outline {
+  border-color: var(--line);
+  background: transparent;
+  color: var(--graphite);
+}
+.book-actions .button--outline:hover {
+  border-color: var(--ochre);
+  background: var(--ochre);
+  color: white;
+}
+.resource-author {
+  margin: 24px 0 0;
+  color: var(--muted);
+  font-size: .82rem;
+}
+.choral-panel {
+  display: grid;
+  grid-template-columns: 1fr 1.25fr auto;
+  align-items: center;
+  gap: 28px;
+  margin-top: 76px;
+  padding: clamp(28px, 4vw, 48px);
+  background: var(--graphite);
+  color: var(--paper);
+}
+.choral-panel .eyebrow { color: rgba(244,241,233,.64); }
+.choral-panel h3 {
+  margin: 12px 0 0;
+  font: 500 clamp(1.8rem, 3.5vw, 2.8rem)/1.05 var(--display);
+  letter-spacing: -.055em;
+}
+.choral-panel p {
+  max-width: 460px;
+  margin: 0;
+  color: rgba(244,241,233,.72);
+}
+.choral-status {
+  align-self: start;
+  padding: 7px 11px;
+  border: 1px solid rgba(244,241,233,.25);
+  color: #d9c6a4;
+  font-size: .68rem;
+  font-weight: 700;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+@media (max-width: 1050px) {
+  .book-card { grid-template-columns: 1fr; }
+  .book-art { min-height: 240px; }
+  .book-content { min-height: 250px; }
+}
+@media (max-width: 800px) {
+  .book-grid { grid-template-columns: 1fr; }
+  .book-card { grid-template-columns: .8fr 1.2fr; }
+  .book-art { min-height: 290px; }
+  .choral-panel { grid-template-columns: 1fr 1fr; }
+  .choral-status { grid-column: 1 / -1; justify-self: start; }
+}
+@media (max-width: 560px) {
+  .book-card { grid-template-columns: 1fr; }
+  .book-art { min-height: 240px; }
+  .book-content { min-height: 0; padding: 26px 22px; }
+  .book-actions { width: 100%; }
+  .book-actions .button { flex: 1 1 auto; }
+  .choral-panel { grid-template-columns: 1fr; gap: 16px; margin-top: 56px; }
+  .choral-status { grid-column: auto; }
+}
