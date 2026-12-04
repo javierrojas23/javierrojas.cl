@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 ---
+<BaseLayout title="Biblioteca de recursos pedagógicos — Javier Rojas" description="Libros de enseñanza musical, arreglos corales y materiales pedagógicos de Javier Rojas.">
 <header class="site-header">
   <div class="container header-inner">
     <a class="brand" href="/"><strong>JAVIER ROJAS</strong><span>Música · Educación · Creación</span></a>
@@ -157,3 +158,5 @@ const toggle=document.querySelector('.menu-toggle');const nav=document.querySele
 toggle?.addEventListener('click',()=>{const open=nav?.classList.toggle('is-open')??false;toggle.setAttribute('aria-expanded',String(open));});
 nav?.querySelectorAll('a').forEach(link=>link.addEventListener('click',()=>{nav.classList.remove('is-open');toggle?.setAttribute('aria-expanded','false');}));
 </script>
+
+</BaseLayout>
