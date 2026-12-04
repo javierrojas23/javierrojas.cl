@@ -706,3 +706,33 @@ button, a { -webkit-tap-highlight-color: transparent; }
 @media (max-width:1050px) { .book-cover, .book-cover img { min-height:280px; } }
 @media (max-width:800px) { .book-cover, .book-cover img { min-height:290px; } }
 @media (max-width:560px) { .book-cover, .book-cover img { min-height:0; height:auto; aspect-ratio: 3 / 4; } .book-cover img { object-fit:contain; } }
+
+
+/* Submenú de recursos pedagógicos */
+.resource-subnav {
+  display:flex;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:12px 22px;
+  margin-top:28px;
+  padding:16px 0;
+  border-top:1px solid var(--line);
+  border-bottom:1px solid var(--line);
+}
+.resource-subnav > span {
+  color:var(--muted);
+  font-size:.68rem;
+  font-weight:700;
+  letter-spacing:.12em;
+  text-transform:uppercase;
+}
+.resource-subnav a {
+  display:inline-flex;
+  align-items:center;
+  gap:10px;
+  color:var(--graphite);
+  font-size:.9rem;
+  font-weight:600;
+  text-decoration:none;
+}
+.resource-subnav a:hover { color:var(--ochre); }
