@@ -833,3 +833,61 @@ p {
   text-align: left;
   font-style: italic;
 }
+
+
+/* Material pedagógico · La vaquita del desierto */
+.desert-resource {
+  padding:clamp(26px,4vw,48px);
+  border:1px solid var(--line);
+  background:var(--paper);
+}
+.desert-resource-heading { max-width:760px; }
+.desert-resource-heading h3 {
+  margin:16px 0 12px;
+  font:500 clamp(2rem,4vw,3.4rem)/1.05 var(--display);
+  letter-spacing:-.055em;
+}
+.desert-resource-heading p,
+.desert-gallery-heading p {
+  max-width:720px;
+  color:var(--muted);
+}
+.desert-resource-heading .button { margin-top:14px; }
+.desert-gallery-heading {
+  margin:52px 0 22px;
+  padding-top:28px;
+  border-top:1px solid var(--line);
+}
+.desert-gallery-heading h4 {
+  margin:12px 0 6px;
+  font:500 clamp(1.5rem,3vw,2.2rem)/1.1 var(--display);
+  letter-spacing:-.04em;
+}
+.desert-video-grid {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:22px;
+}
+.desert-video-card {
+  min-width:0;
+  padding:14px;
+  border:1px solid var(--line);
+  background:var(--ivory);
+}
+.desert-video-card h5 {
+  margin:0 0 10px;
+  color:var(--graphite);
+  font:600 .92rem var(--display);
+}
+.desert-video-card video {
+  display:block;
+  width:100%;
+  aspect-ratio:16 / 9;
+  object-fit:contain;
+  background:#151616;
+}
+@media(max-width:650px) {
+  .desert-resource { padding:22px 16px; }
+  .desert-video-grid { grid-template-columns:1fr; gap:16px; }
+  .desert-gallery-heading { margin-top:38px; }
+}
