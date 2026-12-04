@@ -826,3 +826,10 @@ p {
   text-align: justify;
   hyphens: auto;
 }
+
+
+/* La frase de presentación de la portada mantiene alineación izquierda y estilo itálico */
+.hero-intro {
+  text-align: left;
+  font-style: italic;
+}
