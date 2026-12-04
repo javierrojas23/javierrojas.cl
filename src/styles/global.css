@@ -15,7 +15,7 @@
   --sans: 'DM Sans', sans-serif;
   --display: 'Manrope', sans-serif;
 }
-* { box-sizing: border-box; }
+* { box-sizing: border-box; hyphens: none; }
 html { scroll-behavior: smooth; scroll-padding-top: 100px; }
 body {
   margin: 0;
@@ -824,7 +824,7 @@ button, a { -webkit-tap-highlight-color: transparent; }
 /* Alineación justificada para los textos de contenido; los títulos conservan su alineación original */
 p {
   text-align: justify;
-  hyphens: auto;
+  hyphens: none;
 }
 
 
