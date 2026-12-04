@@ -819,3 +819,10 @@ button, a { -webkit-tap-highlight-color: transparent; }
   .choral-cover { width: min(72%, 240px); max-width: 240px; }
   .choral-panel > .book-actions { justify-self: stretch; }
 }
+
+
+/* Alineación justificada para los textos de contenido; los títulos conservan su alineación original */
+p {
+  text-align: justify;
+  hyphens: auto;
+}
