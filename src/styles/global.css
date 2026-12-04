@@ -758,3 +758,17 @@ button, a { -webkit-tap-highlight-color: transparent; }
 @media(max-width:560px) {
   .resource-subsection { margin-top:48px; }
 }
+
+
+/* Descripción general ubicada después de la subsección Libros */
+.resource-description {
+  max-width:850px;
+  margin:30px 0 0;
+  color:var(--muted);
+}
+.resource-description p {
+  margin:0 0 16px;
+}
+.resource-description p:last-child {
+  margin-bottom:0;
+}
