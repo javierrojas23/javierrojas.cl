@@ -55,7 +55,19 @@ const areas = [
       <p>Los materiales incluyen actividades y recursos para abordar el lenguaje musical, la percepción auditiva, el ritmo, la interpretación y la expresión musical, promoviendo experiencias de aprendizaje significativas y acordes con las características de cada nivel.</p>
     </div>
 
-    <div class="book-grid">
+    <nav class="resource-subnav" aria-label="Categorías de recursos pedagógicos">
+      <span>Explorar por categoría</span>
+      <a href="#libros">Libros <span aria-hidden="true">↗︎</span></a>
+      <a href="#arreglos-corales">Arreglos corales <span aria-hidden="true">↗︎</span></a>
+      <a href="#material-pedagogico">Material pedagógico <span aria-hidden="true">↗︎</span></a>
+    </nav>
+
+    <section class="resource-subsection" id="libros" aria-labelledby="libros-title">
+      <div class="resource-subsection-heading">
+        <span class="eyebrow">Biblioteca de aula</span>
+        <h3 id="libros-title">Libros</h3>
+      </div>
+      <div class="book-grid">
       <article class="book-card">
         <div class="book-cover"><img src="/images/portada-primero-basico.jpg" alt="Portada del Libro de Enseñanza Musical de Primero Básico" loading="lazy"/></div>
         <div class="book-content">
@@ -79,20 +91,31 @@ const areas = [
           </div>
         </div>
       </article>
-    </div>
-
-    <p class="resource-author"><strong>Autor y recopilador:</strong> Javier Andrés Rojas Rojas.</p>
-
-    <nav class="resource-subnav" aria-label="Más recursos pedagógicos"><span>Otros recursos</span><a href="#arreglos-corales">Arreglos corales <span aria-hidden="true">↗︎</span></a></nav>
-
-    <div class="choral-panel" id="arreglos-corales">
-      <div>
-        <span class="eyebrow">Repertorio y partituras</span>
-        <h3>Arreglos corales</h3>
       </div>
-      <p>Un espacio independiente para compartir arreglos corales, partituras y materiales destinados al trabajo de conjuntos vocales.</p>
-      <span class="choral-status">Próximamente</span>
-    </div>
+      <p class="resource-author"><strong>Autor y recopilador:</strong> Javier Andrés Rojas Rojas.</p>
+    </section>
+
+    <section class="resource-subsection" id="arreglos-corales" aria-labelledby="arreglos-title">
+      <div class="choral-panel">
+        <div>
+          <span class="eyebrow">Repertorio y partituras</span>
+          <h3 id="arreglos-title">Arreglos corales</h3>
+        </div>
+        <p>Un espacio para compartir arreglos corales, partituras y materiales destinados al trabajo de conjuntos vocales.</p>
+        <span class="choral-status">Próximamente</span>
+      </div>
+    </section>
+
+    <section class="resource-subsection" id="material-pedagogico" aria-labelledby="material-title">
+      <div class="choral-panel">
+        <div>
+          <span class="eyebrow">Actividades y apoyo para el aula</span>
+          <h3 id="material-title">Material pedagógico</h3>
+        </div>
+        <p>Un espacio para reunir actividades, guías, ejercicios y otros materiales de apoyo para la enseñanza musical.</p>
+        <span class="choral-status">Próximamente</span>
+      </div>
+    </section>
   </div>
 </section>
 
