@@ -891,3 +891,32 @@ p {
   .desert-video-grid { grid-template-columns:1fr; gap:16px; }
   .desert-gallery-heading { margin-top:38px; }
 }
+
+
+/* Biblioteca pedagógica independiente */
+.resource-preview-section { padding: 104px 0; background: var(--paper); }
+.resource-preview-heading { display:flex; align-items:end; justify-content:space-between; gap:36px; margin-bottom:38px; }
+.resource-preview-heading > div { max-width:720px; }
+.resource-preview-heading h2 { margin:16px 0 12px; font:500 clamp(2.2rem,4.5vw,3.8rem)/1.05 var(--display); letter-spacing:-.055em; }
+.resource-preview-heading p { max-width:620px; color:var(--muted); }
+.resource-preview-grid { display:grid; grid-template-columns:repeat(3,1fr); border-top:1px solid var(--line); border-left:1px solid var(--line); }
+.resource-preview-card { min-height:260px; padding:30px; border-right:1px solid var(--line); border-bottom:1px solid var(--line); display:flex; flex-direction:column; align-items:flex-start; transition:background .2s ease; }
+.resource-preview-card:hover { background:var(--ivory); }
+.resource-preview-card h3 { margin:34px 0 10px; font:600 clamp(1.35rem,2vw,1.8rem)/1.12 var(--display); letter-spacing:-.045em; }
+.resource-preview-card p { margin:0 0 24px; color:var(--muted); font-size:.92rem; }
+.resource-preview-link { margin-top:auto; color:var(--ochre); font-size:.82rem; font-weight:700; }
+.resource-library-hero { padding:190px 0 82px; background:var(--graphite); color:var(--paper); }
+.resource-library-hero .container { max-width:1160px; }
+.resource-library-hero h1 { max-width:900px; margin:22px 0; font:500 clamp(3rem,7vw,6.2rem)/.98 var(--display); letter-spacing:-.07em; }
+.resource-library-hero h1 em { color:#d9c6a4; font:italic 500 .82em/.98 var(--serif); }
+.resource-library-hero p { max-width:650px; margin:0 0 28px; color:rgba(244,241,233,.72); font-size:1.08rem; }
+.resource-library-hero .button { border-color:var(--ivory); background:var(--ivory); color:var(--graphite); }
+.resource-library-hero .button:hover { border-color:var(--ochre); background:var(--ochre); color:white; }
+.resource-library-hero + .resource-section { padding-top:76px; }
+@media(max-width:800px) {
+  .resource-preview-section { padding:76px 0; }
+  .resource-preview-heading { align-items:flex-start; flex-direction:column; gap:18px; }
+  .resource-preview-grid { grid-template-columns:1fr; }
+  .resource-preview-card { min-height:210px; }
+  .resource-library-hero { padding:150px 0 64px; }
+}
