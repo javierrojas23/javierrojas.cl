@@ -736,3 +736,25 @@ button, a { -webkit-tap-highlight-color: transparent; }
   text-decoration:none;
 }
 .resource-subnav a:hover { color:var(--ochre); }
+
+
+/* Organización interna de las categorías de recursos */
+.resource-subsection {
+  margin-top:64px;
+  scroll-margin-top:110px;
+}
+.resource-subsection-heading {
+  margin-bottom:22px;
+}
+.resource-subsection-heading h3 {
+  margin:10px 0 0;
+  color:var(--graphite);
+  font:500 clamp(1.8rem,3.5vw,2.7rem)/1.05 var(--display);
+  letter-spacing:-.055em;
+}
+.resource-subsection .choral-panel {
+  margin-top:0;
+}
+@media(max-width:560px) {
+  .resource-subsection { margin-top:48px; }
+}
