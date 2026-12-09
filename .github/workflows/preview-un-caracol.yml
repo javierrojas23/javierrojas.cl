@@ -1,0 +1,51 @@
+name: Preview Un Caracol - Lapiz acompanante
+
+on:
+  push:
+    branches:
+      - pwa-lapiz-acompanante
+    paths:
+      - 'public/un-caracol/**'
+      - 'package.json'
+      - 'package-lock.json'
+      - 'astro.config.mjs'
+      - '.github/workflows/preview-un-caracol.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: preview-un-caracol-lapiz
+  cancel-in-progress: true
+
+jobs:
+  build-preview:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout experimental branch
+        uses: actions/checkout@v4
+        with:
+          ref: pwa-lapiz-acompanante
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
+      - name: Install dependencies
+        run: npm install
+
+      - name: Build Astro site
+        run: npm run build
+
+      - name: Verify Un Caracol output
+        run: test -f dist/un-caracol/index.html
+
+      - name: Upload isolated preview artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: un-caracol-lapiz-acompanante
+          path: dist/un-caracol/
+          if-no-files-found: error
+          retention-days: 7
