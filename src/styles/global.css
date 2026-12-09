@@ -920,3 +920,20 @@ p {
   .resource-preview-card { min-height:210px; }
   .resource-library-hero { padding:150px 0 64px; }
 }
+
+
+/* Información de instalación PWA de Un Caracol */
+.pwa-install-info {
+  width:100%; max-width:620px; margin:22px 0 8px; padding:22px;
+  border:1px solid rgba(37,39,36,.16); background:rgba(255,255,255,.48);
+}
+.pwa-install-info h4 {
+  margin:0 0 10px; color:var(--graphite);
+  font:600 1.12rem/1.25 var(--display); letter-spacing:-.02em;
+}
+.pwa-install-info > p { margin:0 0 16px; font-size:.92rem; }
+.pwa-install-options { display:grid; gap:13px; }
+.pwa-install-options div { display:grid; gap:3px; }
+.pwa-install-options strong { color:var(--graphite); font-size:.88rem; }
+.pwa-install-options span { color:var(--muted); font-size:.84rem; line-height:1.5; }
+.pwa-install-info .pwa-note { margin:16px 0 0; padding-top:12px; border-top:1px solid rgba(37,39,36,.13); font-size:.8rem; }
