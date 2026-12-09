@@ -819,9 +819,16 @@ const pencilCursor=document.getElementById('pencilCursor');
 function movePencilCursor(e){
  const stageRect=drawingStage.getBoundingClientRect();
  pencilCursor.classList.add('visible');
- const pencilWidth=pencilCursor.getBoundingClientRect().width;
- pencilCursor.style.left=(e.clientX-stageRect.left-pencilWidth*(2/150))+'px';
- pencilCursor.style.top=(e.clientY-stageRect.top-pencilWidth*(61/150))+'px';
+ // El escenario puede estar ampliado o reducido mediante CSS transform:scale().
+ // Convertimos primero el puntero desde píxeles de pantalla a coordenadas locales.
+ const scaleX=stageRect.width/drawingStage.offsetWidth;
+ const scaleY=stageRect.height/drawingStage.offsetHeight;
+ const pencilWidth=pencilCursor.offsetWidth;
+ const localX=(e.clientX-stageRect.left)/scaleX;
+ const localY=(e.clientY-stageRect.top)/scaleY;
+ // La punta del lápiz corresponde al punto (2,61) del SVG 150x66.
+ pencilCursor.style.left=(localX-pencilWidth*(2/150))+'px';
+ pencilCursor.style.top=(localY-pencilWidth*(61/150))+'px';
 }
 function hidePencilCursor(){pencilCursor.classList.remove('visible')}
 function pos(e){let r=canvas.getBoundingClientRect();return {x:(e.clientX-r.left)*650/r.width,y:(e.clientY-r.top)*1934/r.height}}
