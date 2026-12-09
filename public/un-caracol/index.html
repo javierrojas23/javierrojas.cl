@@ -1,5 +1,12 @@
 <!doctype html>
-<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<html lang="es"><head><meta charset="utf-8">
+<meta name="theme-color" content="#193b52">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Un Caracol">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="apple-touch-icon" href="./icons/icon-192.png">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Un Caracol — La llave de sol</title>
 <style>
 :root{--navy:#193b52;--blue:#286b91;--gold:#f3bf58;--mint:#dff4e8}
@@ -480,7 +487,7 @@ body.gameStarted .top{display:none}
 </style></head><body><main>
 <header><h1>Un Caracol</h1><p>Aprendamos a dibujar la llave de sol · Cinco niveles</p></header>
 <section class="panel"><div class="mascot">
-<img src="https://i.postimg.cc/503Ntbwc/caracol-oton-al.png" alt="Caracol guía" onerror="this.style.visibility='hidden'">
+<img src="./caracol-oton-al.png" alt="Caracol guía" onerror="this.style.visibility='hidden'">
 <div class="speech"><b>¡Hola! Vamos a construir la llave de sol.</b><br>Sigue el camino punteado en el orden indicado. Mantén presionado el mouse o el dedo mientras dibujas. En el último desafío, realiza todo el recorrido sin levantarlo.</div></div></section>
 <section class="panel">
 <div class="top"><span class="pill" id="leveltag">Nivel 1 de 5</span><span class="pill">⭐ Estrellas: <b id="score">0</b></span><span class="pill">Intentos: <b id="tries">0</b></span></div>
@@ -561,7 +568,7 @@ body.gameStarted .top{display:none}
 
 <div id="tutorialScreen" role="dialog" aria-modal="true" aria-label="Tutorial de controles">
   <div class="tutorialCard">
-    <img id="tutorialImage" src="https://raw.githubusercontent.com/javierrojas23/un-caracol/main/tutorial-movil.jpeg" alt="Tutorial de los controles de Un Caracol" />
+    <img id="tutorialImage" src="./tutorial-movil.jpeg" alt="Tutorial de los controles de Un Caracol" />
     <button type="button" id="tutorialBackButton">← Volver</button>
   </div>
 </div>
@@ -758,7 +765,7 @@ document.getElementById('beginLevel').addEventListener('click',()=>{
  centerActivityView();
 });
 function makeLevels(){levels.innerHTML='';for(let i=0;i<5;i++){let b=document.createElement('button');b.className='lv'+(i===level?' active':'')+(i<unlocked?' done':'');b.textContent=i+1;b.disabled=i>unlocked;b.onclick=()=>showLevelIntro(i);levels.appendChild(b)}}
-function loadLevel(n){setFinalLevelControlsLocked(false);const feedbackBox=document.getElementById('feedbackOverlay');feedbackBox.classList.remove('show','helpTip','successTip','success');feedbackBox.hidden=true;feedbackBox.style.setProperty('display','none','important');feedbackBox.innerHTML='';document.getElementById('fitPlus').classList.remove('zoomNudge');document.getElementById('clear').classList.remove('clearNudge');document.getElementById('dockClear').classList.remove('clearNudge');document.getElementById('next').classList.remove('nextGlow');document.getElementById('dockNext').classList.remove('nextGlow');document.getElementById('check').classList.remove('checkGlow');document.getElementById('dockCheck').classList.remove('checkGlow');document.getElementById('completionOverlay').classList.remove('show');document.getElementById('finalActions').classList.remove('show');level=n;done=false;document.getElementById('check').disabled=false;document.getElementById('dockCheck').disabled=false;points=[];document.getElementById('startPulseGroup').style.display='block';document.getElementById('startPulseGroup').style.visibility='visible';ctx.clearRect(0,0,650,1934);tasks.textContent=(n+1)+". "+names[n];instruction.textContent=desc[n];document.getElementById('leveltag').textContent='Nivel '+(n+1)+' de 5';document.getElementById('dockLevel').textContent='Nivel '+(n+1)+' de 5';syncProgressHud();document.getElementById('message').textContent='Comienza en el punto negro y sigue la guía.';document.getElementById('fill').style.width='0%';document.getElementById('dockFill').style.width='0%';document.getElementById('dockProgress').textContent='0%';document.getElementById('progress').textContent='Trazado cubierto: 0%';document.getElementById('precision').textContent='Precisión: pendiente';document.getElementById('next').disabled=true;document.getElementById('dockNext').disabled=true;guidePixels=null;guidePoints=[];
+function loadLevel(n){setFinalLevelControlsLocked(false);const feedbackBox=document.getElementById('feedbackOverlay');feedbackBox.classList.remove('show','helpTip','successTip','success');feedbackBox.hidden=true;feedbackBox.style.setProperty('display','none','important');feedbackBox.innerHTML='';document.getElementById('fitPlus').classList.remove('zoomNudge');document.getElementById('clear').classList.remove('clearNudge');document.getElementById('dockClear').classList.remove('clearNudge');document.getElementById('next').classList.remove('nextGlow');document.getElementById('dockNext').classList.remove('nextGlow');document.getElementById('check').classList.remove('checkGlow');document.getElementById('dockCheck').classList.remove('checkGlow');document.getElementById('completionOverlay').classList.remove('show');document.getElementById('finalActions').classList.remove('show');level=n;done=false;finalStrokeInterrupted=false;document.getElementById('check').disabled=false;document.getElementById('dockCheck').disabled=false;points=[];document.getElementById('startPulseGroup').style.display='block';document.getElementById('startPulseGroup').style.visibility='visible';ctx.clearRect(0,0,650,1934);tasks.textContent=(n+1)+". "+names[n];instruction.textContent=desc[n];document.getElementById('leveltag').textContent='Nivel '+(n+1)+' de 5';document.getElementById('dockLevel').textContent='Nivel '+(n+1)+' de 5';syncProgressHud();document.getElementById('message').textContent='Comienza en el punto negro y sigue la guía.';document.getElementById('fill').style.width='0%';document.getElementById('dockFill').style.width='0%';document.getElementById('dockProgress').textContent='0%';document.getElementById('progress').textContent='Trazado cubierto: 0%';document.getElementById('precision').textContent='Precisión: pendiente';document.getElementById('next').disabled=true;document.getElementById('dockNext').disabled=true;guidePixels=null;guidePoints=[];
 const dataUrl='data:image/png;base64,'+guideData[n];
 img.onload=()=>{
   const off=document.createElement('canvas');off.width=650;off.height=1934;
@@ -806,7 +813,7 @@ img.src=dataUrl;guide.src=dataUrl;makeLevels()}
 function pos(e){let r=canvas.getBoundingClientRect();return {x:(e.clientX-r.left)*650/r.width,y:(e.clientY-r.top)*1934/r.height}}
 function down(e){if(done||finalStrokeInterrupted)return;let p=pos(e);if(!points.length){let d=Math.hypot(p.x-325,p.y-1200);if(d>75){document.getElementById('message').textContent='Empieza en el punto negro de la segunda línea desde abajo.';return}}drawing=true;startPencilAudio();document.getElementById('startPulseGroup').style.display='none';document.getElementById('startPulseGroup').style.visibility='hidden';canvas.setPointerCapture(e.pointerId);last=p;points.push(p);updateProgress();ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineWidth=17;ctx.lineCap='round';ctx.lineJoin='round';ctx.strokeStyle='#e34d35'}
 function move(e){if(!drawing)return;let p=pos(e);ctx.lineTo(p.x,p.y);ctx.stroke();last=p;points.push(p);updateProgress()}
-function up(){if(!drawing)return;drawing=false;stopPencilAudio();ctx.closePath();if(level===4&&!done){const finalCoverage=calculateCoverage();const checkButton=document.getElementById('check');const dockCheckButton=document.getElementById('dockCheck');if(finalCoverage>=80&&!finalStrokeInterrupted){checkButton.classList.add('checkGlow');dockCheckButton.classList.add('checkGlow');}else{checkButton.classList.remove('checkGlow');dockCheckButton.classList.remove('checkGlow');}if(finalCoverage<80){finalStrokeInterrupted=true;const box=document.getElementById('feedbackOverlay');document.getElementById('completionOverlay').classList.remove('show');document.getElementById('message').textContent='Recuerda que debes realizar este trazo de una sola vez, sin soltar el dedo o el mouse.';box.style.removeProperty('display');box.classList.remove('success','successTip');box.classList.add('show','helpTip');box.innerHTML='<img src="https://i.postimg.cc/503Ntbwc/caracol-oton-al.png" alt="Caracol guía"><div class="helpCopy"><b>¡Un consejo del caracol!</b><br>Recuerda que debes realizar este trazo de una sola vez, sin soltar el dedo o el mouse.<br>Ajusta el ejercicio con las herramientas de zoom para que calce en toda la pantalla.</div>';document.getElementById('clear').classList.add('clearNudge');document.getElementById('dockClear').classList.add('clearNudge');}}}
+function up(){if(!drawing)return;drawing=false;stopPencilAudio();ctx.closePath();if(level===4&&!done){const finalCoverage=calculateCoverage();const checkButton=document.getElementById('check');const dockCheckButton=document.getElementById('dockCheck');if(finalCoverage>=80&&!finalStrokeInterrupted){checkButton.classList.add('checkGlow');dockCheckButton.classList.add('checkGlow');}else{checkButton.classList.remove('checkGlow');dockCheckButton.classList.remove('checkGlow');}if(finalCoverage<80){finalStrokeInterrupted=true;const box=document.getElementById('feedbackOverlay');document.getElementById('completionOverlay').classList.remove('show');document.getElementById('message').textContent='Recuerda que debes realizar este trazo de una sola vez, sin soltar el dedo o el mouse.';box.style.removeProperty('display');box.classList.remove('success','successTip');box.classList.add('show','helpTip');box.innerHTML='<img src="./caracol-oton-al.png" alt="Caracol guía"><div class="helpCopy"><b>¡Un consejo del caracol!</b><br>Recuerda que debes realizar este trazo de una sola vez, sin soltar el dedo o el mouse.<br>Ajusta el ejercicio con las herramientas de zoom para que calce en toda la pantalla.</div>';document.getElementById('clear').classList.add('clearNudge');document.getElementById('dockClear').classList.add('clearNudge');}}}
 canvas.addEventListener('pointerdown',e=>{e.preventDefault();down(e)});canvas.addEventListener('pointermove',e=>{if(drawing){e.preventDefault();move(e)}});canvas.addEventListener('pointerup',e=>{e.preventDefault();up()});canvas.addEventListener('pointercancel',up);canvas.addEventListener('lostpointercapture',up);
 // Respaldo para pantallas táctiles: algunos navegadores móviles entregan el fin del gesto fuera del canvas.
 window.addEventListener('pointerup',()=>{if(drawing)up()},true);window.addEventListener('pointercancel',()=>{if(drawing)up()},true);window.addEventListener('touchend',()=>{if(drawing)up()}, {capture:true,passive:true});window.addEventListener('touchcancel',()=>{if(drawing)up()}, {capture:true,passive:true});
@@ -875,13 +882,13 @@ function showFeedback(message,success=false){
  if(success && level===4){
   setFinalLevelControlsLocked(true);
   box.classList.remove('show');
-  document.getElementById('completionMessage').innerHTML='<img src="https://i.postimg.cc/503Ntbwc/caracol-oton-al.png" alt="Caracol guía"><div class="completionCopy">'+message+'</div>';
+  document.getElementById('completionMessage').innerHTML='<img src="./caracol-oton-al.png" alt="Caracol guía"><div class="completionCopy">'+message+'</div>';
   completion.classList.add('show');document.getElementById('completionMessage').classList.add('completionGlow');
  }else{
   completion.classList.remove('show');
   box.classList.remove('helpTip','successTip');
   if(success){
-   box.innerHTML='<img src="https://i.postimg.cc/503Ntbwc/caracol-oton-al.png" alt="Caracol guía"><div class="successCopy">'+message+'</div>';
+   box.innerHTML='<img src="./caracol-oton-al.png" alt="Caracol guía"><div class="successCopy">'+message+'</div>';
    box.classList.add('successTip');
   }else{
    box.textContent=message;
@@ -1008,7 +1015,7 @@ function evaluate(){
    document.getElementById('dockNext').disabled=true;
    showFeedback('Has alcanzado un '+pct+'%. Necesitas alcanzar al menos el 80% del trazado para avanzar. ¡Inténtalo nuevamente!',false);
    const helpBox=document.getElementById('feedbackOverlay');helpBox.classList.add('helpTip');
-   helpBox.innerHTML='<img src="https://i.postimg.cc/503Ntbwc/caracol-oton-al.png" alt="Caracol guía"><div class="helpCopy">¿Te está costando un poco? ¡No te preocupes! Intenta hacer zoom al ejercicio para realizar el trazo con mayor precisión.<br><br>Presiona el botón de borrar y vuelve a intentarlo. Recuerda que debes cumplir con un 80% de precisión en el trazo para avanzar al siguiente nivel.</div>';
+   helpBox.innerHTML='<img src="./caracol-oton-al.png" alt="Caracol guía"><div class="helpCopy">¿Te está costando un poco? ¡No te preocupes! Intenta hacer zoom al ejercicio para realizar el trazo con mayor precisión.<br><br>Presiona el botón de borrar y vuelve a intentarlo. Recuerda que debes cumplir con un 80% de precisión en el trazo para avanzar al siguiente nivel.</div>';
    document.getElementById('fitPlus').classList.add('zoomNudge');
  }
 }
@@ -1206,4 +1213,5 @@ document.getElementById('startButton').addEventListener('click',startGameAudio);
 
 
 <canvas id="confettiCanvas" aria-hidden="true"></canvas>
+<script src="./pwa-register.js"></script>
 </body></html>
