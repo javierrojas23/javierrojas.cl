@@ -484,6 +484,10 @@ body.gameStarted .top{display:none}
  .startCard p{font-size:.92rem;line-height:1.42}
 }
 
+
+/* Lápiz acompañante: aparece únicamente mientras se realiza un trazo con mouse o tacto. */
+#pencilCursor{position:absolute;z-index:7;left:0;top:0;width:clamp(82px,14vw,132px);height:auto;display:none;overflow:visible;pointer-events:none;filter:drop-shadow(0 2px 2px rgba(25,45,55,.24));}
+#pencilCursor.visible{display:block}
 </style></head><body><main>
 <header><h1>Un Caracol</h1><p>Aprendamos a dibujar la llave de sol · Cinco niveles</p></header>
 <section class="panel"><div class="mascot">
@@ -522,6 +526,7 @@ body.gameStarted .top{display:none}
 <img id="guide" alt="Guía punteada de la llave de sol">
 <div id="startPulseGroup" aria-hidden="true"><span class="startPulseRing"></span><span class="startPulseDot"></span></div>
 <canvas id="ink" width="650" height="1934"></canvas>
+<svg id="pencilCursor" viewBox="0 0 150 66" aria-hidden="true" focusable="false"><polygon points="2,61 18,34 34,50" fill="#f2c49a"/><polygon points="2,61 9,48 15,56" fill="#263238"/><polygon points="18,34 112,0 139,26 34,60" fill="#f4ad35"/><polygon points="29,38 119,6 127,14 37,48" fill="#ffd36b" opacity=".72"/><polygon points="112,0 139,26 146,19 120,-7" fill="#72b7d4"/><polygon points="120,-7 146,19 151,14 126,-11" fill="#9bd4e9"/><polygon points="126,-11 151,14 145,20 120,-5" fill="#d96bb5"/></svg>
 </div></div>
 <div id="message" role="status">Comienza en el punto negro y sigue la guía.</div>
 <div class="meter"><div id="fill"></div></div><div class="meta"><span id="progress">Trazado cubierto: 0%</span><span id="precision">Precisión: pendiente</span></div>
@@ -810,10 +815,18 @@ img.onload=()=>{
 img.onerror=()=>{document.getElementById('message').textContent='No se pudo cargar la guía. Recarga la página e inténtalo nuevamente.'};
 guide.onerror=()=>{document.getElementById('message').textContent='No se pudo mostrar la guía del nivel.'};
 img.src=dataUrl;guide.src=dataUrl;makeLevels()}
+const pencilCursor=document.getElementById('pencilCursor');
+function movePencilCursor(e){
+ const stageRect=drawingStage.getBoundingClientRect();
+ pencilCursor.style.left=(e.clientX-stageRect.left-2)+'px';
+ pencilCursor.style.top=(e.clientY-stageRect.top-58)+'px';
+ pencilCursor.classList.add('visible');
+}
+function hidePencilCursor(){pencilCursor.classList.remove('visible')}
 function pos(e){let r=canvas.getBoundingClientRect();return {x:(e.clientX-r.left)*650/r.width,y:(e.clientY-r.top)*1934/r.height}}
-function down(e){if(done||finalStrokeInterrupted)return;let p=pos(e);if(!points.length){let d=Math.hypot(p.x-325,p.y-1200);if(d>75){document.getElementById('message').textContent='Empieza en el punto negro de la segunda línea desde abajo.';return}}drawing=true;startPencilAudio();document.getElementById('startPulseGroup').style.display='none';document.getElementById('startPulseGroup').style.visibility='hidden';canvas.setPointerCapture(e.pointerId);last=p;points.push(p);updateProgress();ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineWidth=17;ctx.lineCap='round';ctx.lineJoin='round';ctx.strokeStyle='#e34d35'}
-function move(e){if(!drawing)return;let p=pos(e);ctx.lineTo(p.x,p.y);ctx.stroke();last=p;points.push(p);updateProgress()}
-function up(){if(!drawing)return;drawing=false;stopPencilAudio();ctx.closePath();if(level===4&&!done){const finalCoverage=calculateCoverage();const checkButton=document.getElementById('check');const dockCheckButton=document.getElementById('dockCheck');if(finalCoverage>=80&&!finalStrokeInterrupted){checkButton.classList.add('checkGlow');dockCheckButton.classList.add('checkGlow');}else{checkButton.classList.remove('checkGlow');dockCheckButton.classList.remove('checkGlow');}if(finalCoverage<80){finalStrokeInterrupted=true;const box=document.getElementById('feedbackOverlay');document.getElementById('completionOverlay').classList.remove('show');document.getElementById('message').textContent='Recuerda que debes realizar este trazo de una sola vez, sin soltar el dedo o el mouse.';box.style.removeProperty('display');box.classList.remove('success','successTip');box.classList.add('show','helpTip');box.innerHTML='<img src="./caracol-oton-al.png" alt="Caracol guía"><div class="helpCopy"><b>¡Un consejo del caracol!</b><br>Recuerda que debes realizar este trazo de una sola vez, sin soltar el dedo o el mouse.<br>Ajusta el ejercicio con las herramientas de zoom para que calce en toda la pantalla.</div>';document.getElementById('clear').classList.add('clearNudge');document.getElementById('dockClear').classList.add('clearNudge');}}}
+function down(e){if(done||finalStrokeInterrupted)return;let p=pos(e);if(!points.length){let d=Math.hypot(p.x-325,p.y-1200);if(d>75){document.getElementById('message').textContent='Empieza en el punto negro de la segunda línea desde abajo.';return}}drawing=true;movePencilCursor(e);startPencilAudio();document.getElementById('startPulseGroup').style.display='none';document.getElementById('startPulseGroup').style.visibility='hidden';canvas.setPointerCapture(e.pointerId);last=p;points.push(p);updateProgress();ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineWidth=17;ctx.lineCap='round';ctx.lineJoin='round';ctx.strokeStyle='#e34d35'}
+function move(e){if(!drawing)return;movePencilCursor(e);let p=pos(e);ctx.lineTo(p.x,p.y);ctx.stroke();last=p;points.push(p);updateProgress()}
+function up(){if(!drawing)return;drawing=false;hidePencilCursor();stopPencilAudio();ctx.closePath();if(level===4&&!done){const finalCoverage=calculateCoverage();const checkButton=document.getElementById('check');const dockCheckButton=document.getElementById('dockCheck');if(finalCoverage>=80&&!finalStrokeInterrupted){checkButton.classList.add('checkGlow');dockCheckButton.classList.add('checkGlow');}else{checkButton.classList.remove('checkGlow');dockCheckButton.classList.remove('checkGlow');}if(finalCoverage<80){finalStrokeInterrupted=true;const box=document.getElementById('feedbackOverlay');document.getElementById('completionOverlay').classList.remove('show');document.getElementById('message').textContent='Recuerda que debes realizar este trazo de una sola vez, sin soltar el dedo o el mouse.';box.style.removeProperty('display');box.classList.remove('success','successTip');box.classList.add('show','helpTip');box.innerHTML='<img src="./caracol-oton-al.png" alt="Caracol guía"><div class="helpCopy"><b>¡Un consejo del caracol!</b><br>Recuerda que debes realizar este trazo de una sola vez, sin soltar el dedo o el mouse.<br>Ajusta el ejercicio con las herramientas de zoom para que calce en toda la pantalla.</div>';document.getElementById('clear').classList.add('clearNudge');document.getElementById('dockClear').classList.add('clearNudge');}}}
 canvas.addEventListener('pointerdown',e=>{e.preventDefault();down(e)});canvas.addEventListener('pointermove',e=>{if(drawing){e.preventDefault();move(e)}});canvas.addEventListener('pointerup',e=>{e.preventDefault();up()});canvas.addEventListener('pointercancel',up);canvas.addEventListener('lostpointercapture',up);
 // Respaldo para pantallas táctiles: algunos navegadores móviles entregan el fin del gesto fuera del canvas.
 window.addEventListener('pointerup',()=>{if(drawing)up()},true);window.addEventListener('pointercancel',()=>{if(drawing)up()},true);window.addEventListener('touchend',()=>{if(drawing)up()}, {capture:true,passive:true});window.addEventListener('touchcancel',()=>{if(drawing)up()}, {capture:true,passive:true});
