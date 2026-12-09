@@ -818,9 +818,10 @@ img.src=dataUrl;guide.src=dataUrl;makeLevels()}
 const pencilCursor=document.getElementById('pencilCursor');
 function movePencilCursor(e){
  const stageRect=drawingStage.getBoundingClientRect();
- pencilCursor.style.left=(e.clientX-stageRect.left-2)+'px';
- pencilCursor.style.top=(e.clientY-stageRect.top-58)+'px';
  pencilCursor.classList.add('visible');
+ const pencilWidth=pencilCursor.getBoundingClientRect().width;
+ pencilCursor.style.left=(e.clientX-stageRect.left-pencilWidth*(2/150))+'px';
+ pencilCursor.style.top=(e.clientY-stageRect.top-pencilWidth*(61/150))+'px';
 }
 function hidePencilCursor(){pencilCursor.classList.remove('visible')}
 function pos(e){let r=canvas.getBoundingClientRect();return {x:(e.clientX-r.left)*650/r.width,y:(e.clientY-r.top)*1934/r.height}}
