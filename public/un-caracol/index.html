@@ -414,6 +414,19 @@ body.gameStarted .top{display:none}
  #completionMessage .completionCopy{font-size:.9rem}
 }
 
+
+/* Resumen de resultados al completar el recorrido de cinco niveles */
+.levelResultsSummary{width:100%;padding:13px 16px;border:1px solid #cbdde7;border-radius:16px;background:#fff;color:#29475a;box-shadow:0 5px 18px rgba(20,55,75,.10);pointer-events:auto}
+.levelResultsSummary[hidden]{display:none!important}
+.levelResultsSummary h3{margin:0 0 8px;text-align:center;color:#245b78;font-size:1rem}
+.levelResultsSummary ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.levelResultsSummary li{display:flex;flex-direction:column;align-items:center;gap:3px;padding:8px 4px;border-radius:10px;background:#edf5fa;font-size:.78rem}
+.levelResultsSummary li strong{font-size:1.05rem;color:#237b62}
+.levelResultsSummary li.lowest{background:#fff2d6;outline:2px solid #e6bd63}
+.levelResultsSummary li.lowest strong{color:#8b5b00}
+.levelResultsSummary .practiceHint{margin:9px 0 0;text-align:center;font-size:.82rem;line-height:1.4;color:#526d7d}
+@media(max-width:600px){.levelResultsSummary{padding:10px 9px}.levelResultsSummary ul{gap:4px}.levelResultsSummary li{font-size:.68rem;padding:7px 2px}.levelResultsSummary li strong{font-size:.95rem}.levelResultsSummary .practiceHint{font-size:.76rem}}
+
 /* Ayuda amable cuando el estudiante aún no alcanza el 80% */
 #feedbackOverlay.helpTip{display:flex!important;align-items:center;gap:12px;text-align:left;background:#eff8fd;color:#234d66;border:2px solid #9ac9dc;box-shadow:0 8px 28px rgba(0,0,0,.22)}
 #feedbackOverlay.helpTip img{width:76px;height:72px;object-fit:contain;flex:0 0 auto;transform:scaleX(-1)}
@@ -508,6 +521,7 @@ body.gameStarted .top{display:none}
 <div id="completionOverlay" aria-live="polite">
  <div class="completionCard">
   <div id="completionMessage"></div>
+  <section id="levelResultsSummary" class="levelResultsSummary" aria-live="polite" hidden></section>
   <div id="completionActions">
    <button type="button" id="restartActivity">Volver al inicio</button>
    <button type="button" id="watchSong"><svg class="youtubeLogo" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#FF0033" d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8Z"/><path fill="#fff" d="m9.6 15.9 6.3-3.9-6.3-3.9z"/></svg><span>Ver video de la canción "Un Caracol"</span></button>
@@ -640,7 +654,7 @@ function startSelectedLevel(selection){
  document.body.classList.add('gameStarted');
  activityMode=selection==='all'?'all':'single';
  if(selection==='all'){
-  level=0;unlocked=0;score=0;tries=0;
+  level=0;unlocked=0;score=0;tries=0;levelResults=[null,null,null,null,null];
   document.getElementById('score').textContent=score;
   document.getElementById('tries').textContent=tries;
   makeLevels();
@@ -715,6 +729,7 @@ const desc=[
 ];
 let level=0,score=0,tries=0,unlocked=0,drawing=false,done=false,last=null,points=[],finalStrokeInterrupted=false;
 let activityMode='all'; // 'single' cuando se inicia desde un nivel específico; 'all' para el recorrido completo.
+let levelResults=[null,null,null,null,null];
 function syncProgressHud(){
  document.getElementById('hudLevel').textContent=(level+1)+' / 5';
  document.getElementById('hudScore').textContent=score;
@@ -895,6 +910,21 @@ finalLevelControlIds.forEach(id=>{
   },true);
  });
 });
+function renderLevelSummary(){
+ const summary=document.getElementById('levelResultsSummary');
+ if(!summary)return;
+ if(activityMode!=='all'){
+  summary.hidden=true;summary.innerHTML='';return;
+ }
+ const results=levelResults.map((value,index)=>({value,index})).filter(item=>Number.isFinite(item.value));
+ if(results.length!==5){summary.hidden=true;summary.innerHTML='';return;}
+ const lowest=Math.min(...results.map(item=>item.value));
+ const lowestLevels=results.filter(item=>item.value===lowest).map(item=>item.index+1);
+ summary.innerHTML='<h3>Tu resultado en cada nivel</h3><ul>'+
+  results.map(item=>'<li class="'+(item.value===lowest?'lowest':'')+'"><span>Nivel '+(item.index+1)+'</span><strong>'+item.value+'%</strong></li>').join('')+
+  '</ul><p class="practiceHint">Tu menor porcentaje fue en el <strong>'+(lowestLevels.length>1?'nivel '+lowestLevels.join(' y nivel '):'nivel '+lowestLevels[0])+'</strong>. Puedes volver al inicio y practicar ese movimiento nuevamente.</p>';
+ summary.hidden=false;
+}
 function showFeedback(message,success=false){
  const box=document.getElementById('feedbackOverlay');
  box.hidden=false;
@@ -905,6 +935,7 @@ function showFeedback(message,success=false){
   setFinalLevelControlsLocked(true);
   box.classList.remove('show');
   document.getElementById('completionMessage').innerHTML='<img src="./caracol-oton-al.png" alt="Caracol guía"><div class="completionCopy">'+message+'</div>';
+  renderLevelSummary();
   completion.classList.add('show');document.getElementById('completionMessage').classList.add('completionGlow');
  }else{
   completion.classList.remove('show');
@@ -1015,6 +1046,7 @@ function evaluate(){
  document.getElementById('dockProgress').textContent=pct+'%';
  document.getElementById('progress').textContent='Trazado cubierto: '+pct+'%';
  if(pct>=80){
+   if(activityMode==='all')levelResults[level]=pct;
    stopPencilAudio();playCelebration();
    if(!done){score++;document.getElementById('score').textContent=score;syncProgressHud();if(level===4)launchConfetti();}
    done=true;unlocked=Math.max(unlocked,level+1);
