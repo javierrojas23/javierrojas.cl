@@ -503,6 +503,7 @@ body.gameStarted .top{display:none}
 #completionSummary .summaryTrack{height:10px;border-radius:20px;background:#e3edf2;overflow:hidden}
 #completionSummary .summaryFill{height:100%;border-radius:20px;background:#42a77c}
 #completionSummary .summaryValue{text-align:right;font-size:.9rem;font-weight:900;font-variant-numeric:tabular-nums}
+#completionSummary .summaryAdvice{margin:13px 0 0;padding:11px 12px;border-radius:12px;background:#e8f4fa;color:#28566f;font-size:.84rem;line-height:1.45;text-align:center;font-weight:700}
 @media(max-width:600px){
  #completionSummary{padding:12px}
  #completionSummary .summaryRows{gap:8px}
@@ -939,7 +940,12 @@ function showFeedback(message,success=false){
     const width=value===null?0:value;
     return '<div class="summaryRow"><span class="summaryLevel">Nivel '+(index+1)+'</span><div class="summaryTrack" role="img" aria-label="Nivel '+(index+1)+': '+shown+'"><div class="summaryFill" style="width:'+width+'%"></div></div><span class="summaryValue">'+shown+'</span></div>';
    }).join('');
-   summary.innerHTML='<h3>Mi progreso en Un Caracol</h3><p class="summaryIntro">Estos son los porcentajes de trazado que alcanzaste en cada nivel.</p><div class="summaryRows">'+rows+'</div>';
+   const validResults=levelResults.map((value,index)=>({value,index})).filter(item=>Number.isFinite(item.value));
+   const lowestValue=Math.min(...validResults.map(item=>item.value));
+   const lowestLevels=validResults.filter(item=>item.value===lowestValue).map(item=>item.index+1);
+   const levelText=lowestLevels.length===1?'el nivel '+lowestLevels[0]:'los niveles '+lowestLevels.slice(0,-1).join(', ')+' y '+lowestLevels[lowestLevels.length-1];
+   const advice=lowestLevels.length===1?'Tu menor porcentaje fue en '+levelText+'. Puedes volver al inicio y practicar ese movimiento nuevamente.':'Tus porcentajes más bajos fueron en '+levelText+'. Puedes volver al inicio y practicar esos movimientos nuevamente.';
+   summary.innerHTML='<h3>Mi progreso en Un Caracol</h3><p class="summaryIntro">Estos son los porcentajes de trazado que alcanzaste en cada nivel.</p><div class="summaryRows">'+rows+'</div><p class="summaryAdvice">'+advice+'</p>';
    summary.classList.add('show');
   }else{
    summary.classList.remove('show');
