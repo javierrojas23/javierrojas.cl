@@ -415,22 +415,30 @@ body.gameStarted .top{display:none}
 }
 
 
-/* Resumen de resultados al completar el recorrido de cinco niveles */
-.levelResultsSummary{width:100%;padding:13px 16px;border:1px solid #cbdde7;border-radius:16px;background:#fff;color:#29475a;box-shadow:0 5px 18px rgba(20,55,75,.10);pointer-events:auto}
-.levelResultsSummary[hidden]{display:none!important}
-.levelResultsSummary h3{margin:0 0 8px;text-align:center;color:#245b78;font-size:1rem}
-.levelResultsSummary ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
-.levelResultsSummary li{display:flex;flex-direction:column;align-items:center;gap:3px;padding:8px 4px;border-radius:10px;background:#edf5fa;font-size:.78rem}
-.levelResultsSummary li strong{font-size:1.05rem;color:#237b62}
-.levelResultsSummary li.lowest{background:#fff2d6;outline:2px solid #e6bd63}
-.levelResultsSummary li.lowest strong{color:#8b5b00}
-.levelResultsSummary .practiceHint{margin:9px 0 0;text-align:center;font-size:.82rem;line-height:1.4;color:#526d7d}
-@media(max-width:600px){.levelResultsSummary{padding:10px 9px}.levelResultsSummary ul{gap:4px}.levelResultsSummary li{font-size:.68rem;padding:7px 2px}.levelResultsSummary li strong{font-size:.95rem}.levelResultsSummary .practiceHint{font-size:.76rem}}
-
-/* Retroalimentación del número total de intentos en el recorrido completo */
-.attemptFeedback{margin:10px 0 4px;padding:10px 14px;border-radius:12px;background:#e8f5ed;color:#176a4d;text-align:center;font-weight:850;font-size:.95rem;line-height:1.4}
-.attemptFeedback[hidden]{display:none!important}
-@media(max-width:600px){.attemptFeedback{font-size:.84rem;padding:9px 10px}}
+/* Resumen pedagógico de resultados: solo se muestra al completar todos los niveles */
+#completionSummary{
+ display:none;width:100%;padding:14px 16px;border:1px solid #cfe2eb;
+ border-radius:16px;background:#f6fbfd;color:#234d66;box-sizing:border-box;
+}
+#completionSummary.show{display:block}
+#completionSummary h3{margin:0 0 5px;font-size:1.02rem;text-align:center;color:#245b78}
+#completionSummary .summaryIntro{margin:0 0 12px;text-align:center;color:#60798a;font-size:.82rem;line-height:1.35}
+#completionSummary .summaryRows{display:flex;flex-direction:column;gap:9px}
+#completionSummary .summaryRow{display:grid;grid-template-columns:64px minmax(50px,1fr) 42px;align-items:center;gap:9px}
+#completionSummary .summaryLevel{font-size:.84rem;font-weight:800;white-space:nowrap}
+#completionSummary .summaryTrack{height:10px;border-radius:20px;background:#e3edf2;overflow:hidden}
+#completionSummary .summaryFill{height:100%;border-radius:20px;background:#42a77c}
+#completionSummary .summaryValue{text-align:right;font-size:.9rem;font-weight:900;font-variant-numeric:tabular-nums}
+#completionSummary .summaryAdvice{margin:13px 0 0;padding:11px 12px;border-radius:12px;background:#e8f4fa;color:#28566f;font-size:.84rem;line-height:1.45;text-align:center;font-weight:700}
+#completionSummary .summaryAttempts{margin:13px 0 0;text-align:center;color:#28566f;font-size:.9rem;line-height:1.4;font-weight:800;font-variant-numeric:tabular-nums}
+#completionSummary .summaryAttemptFeedback{margin:8px 0 0;padding:11px 12px;border-radius:12px;background:#e8f4fa;color:#28566f;font-size:.84rem;line-height:1.45;text-align:center;font-weight:700}
+@media(max-width:600px){
+ #completionSummary{padding:12px}
+ #completionSummary .summaryRows{gap:8px}
+ #completionSummary .summaryRow{grid-template-columns:58px minmax(40px,1fr) 38px;gap:7px}
+ #completionSummary .summaryLevel{font-size:.78rem}
+ #completionSummary .summaryValue{font-size:.84rem}
+}
 
 /* Ayuda amable cuando el estudiante aún no alcanza el 80% */
 #feedbackOverlay.helpTip{display:flex!important;align-items:center;gap:12px;text-align:left;background:#eff8fd;color:#234d66;border:2px solid #9ac9dc;box-shadow:0 8px 28px rgba(0,0,0,.22)}
@@ -526,8 +534,7 @@ body.gameStarted .top{display:none}
 <div id="completionOverlay" aria-live="polite">
  <div class="completionCard">
   <div id="completionMessage"></div>
-  <p id="attemptFeedback" class="attemptFeedback" aria-live="polite" hidden></p>
-  <section id="levelResultsSummary" class="levelResultsSummary" aria-live="polite" hidden></section>
+  <section id="completionSummary" class="completionSummary" aria-label="Resumen de porcentajes obtenidos en cada nivel" aria-live="polite"></section>
   <div id="completionActions">
    <button type="button" id="restartActivity">Volver al inicio</button>
    <button type="button" id="watchSong"><svg class="youtubeLogo" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#FF0033" d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8Z"/><path fill="#fff" d="m9.6 15.9 6.3-3.9-6.3-3.9z"/></svg><span>Ver video de la canción "Un Caracol"</span></button>
@@ -659,8 +666,6 @@ function startSelectedLevel(selection){
  document.getElementById('levelSelectScreen').classList.remove('active');
  document.body.classList.add('gameStarted');
  activityMode=selection==='all'?'all':'single';
- const attemptFeedback=document.getElementById('attemptFeedback');
- attemptFeedback.textContent='';attemptFeedback.hidden=true;
  if(selection==='all'){
   level=0;unlocked=0;score=0;tries=0;levelResults=[null,null,null,null,null];
   document.getElementById('score').textContent=score;
@@ -737,6 +742,7 @@ const desc=[
 ];
 let level=0,score=0,tries=0,unlocked=0,drawing=false,done=false,last=null,points=[],finalStrokeInterrupted=false;
 let activityMode='all'; // 'single' cuando se inicia desde un nivel específico; 'all' para el recorrido completo.
+let levelAttemptStarted=false; // El primer trazado de cada nivel cuenta como un intento.
 let levelResults=[null,null,null,null,null];
 function syncProgressHud(){
  document.getElementById('hudLevel').textContent=(level+1)+' / 5';
@@ -793,7 +799,7 @@ document.getElementById('beginLevel').addEventListener('click',()=>{
  centerActivityView();
 });
 function makeLevels(){levels.innerHTML='';for(let i=0;i<5;i++){let b=document.createElement('button');b.className='lv'+(i===level?' active':'')+(i<unlocked?' done':'');b.textContent=i+1;b.disabled=i>unlocked;b.onclick=()=>showLevelIntro(i);levels.appendChild(b)}}
-function loadLevel(n){setFinalLevelControlsLocked(false);const feedbackBox=document.getElementById('feedbackOverlay');feedbackBox.classList.remove('show','helpTip','successTip','success');feedbackBox.hidden=true;feedbackBox.style.setProperty('display','none','important');feedbackBox.innerHTML='';document.getElementById('fitPlus').classList.remove('zoomNudge');document.getElementById('clear').classList.remove('clearNudge');document.getElementById('dockClear').classList.remove('clearNudge');document.getElementById('next').classList.remove('nextGlow');document.getElementById('dockNext').classList.remove('nextGlow');document.getElementById('check').classList.remove('checkGlow');document.getElementById('dockCheck').classList.remove('checkGlow');document.getElementById('completionOverlay').classList.remove('show');document.getElementById('finalActions').classList.remove('show');level=n;done=false;finalStrokeInterrupted=false;document.getElementById('check').disabled=false;document.getElementById('dockCheck').disabled=false;points=[];document.getElementById('startPulseGroup').style.display='block';document.getElementById('startPulseGroup').style.visibility='visible';ctx.clearRect(0,0,650,1934);tasks.textContent=(n+1)+". "+names[n];instruction.textContent=desc[n];document.getElementById('leveltag').textContent='Nivel '+(n+1)+' de 5';document.getElementById('dockLevel').textContent='Nivel '+(n+1)+' de 5';syncProgressHud();document.getElementById('message').textContent='Comienza en el punto negro y sigue la guía.';document.getElementById('fill').style.width='0%';document.getElementById('dockFill').style.width='0%';document.getElementById('dockProgress').textContent='0%';document.getElementById('progress').textContent='Trazado cubierto: 0%';document.getElementById('precision').textContent='Precisión: pendiente';document.getElementById('next').disabled=true;document.getElementById('dockNext').disabled=true;guidePixels=null;guidePoints=[];
+function loadLevel(n){setFinalLevelControlsLocked(false);const feedbackBox=document.getElementById('feedbackOverlay');feedbackBox.classList.remove('show','helpTip','successTip','success');feedbackBox.hidden=true;feedbackBox.style.setProperty('display','none','important');feedbackBox.innerHTML='';document.getElementById('fitPlus').classList.remove('zoomNudge');document.getElementById('clear').classList.remove('clearNudge');document.getElementById('dockClear').classList.remove('clearNudge');document.getElementById('next').classList.remove('nextGlow');document.getElementById('dockNext').classList.remove('nextGlow');document.getElementById('check').classList.remove('checkGlow');document.getElementById('dockCheck').classList.remove('checkGlow');document.getElementById('completionOverlay').classList.remove('show');document.getElementById('finalActions').classList.remove('show');level=n;levelAttemptStarted=false;done=false;finalStrokeInterrupted=false;document.getElementById('check').disabled=false;document.getElementById('dockCheck').disabled=false;points=[];document.getElementById('startPulseGroup').style.display='block';document.getElementById('startPulseGroup').style.visibility='visible';ctx.clearRect(0,0,650,1934);tasks.textContent=(n+1)+". "+names[n];instruction.textContent=desc[n];document.getElementById('leveltag').textContent='Nivel '+(n+1)+' de 5';document.getElementById('dockLevel').textContent='Nivel '+(n+1)+' de 5';syncProgressHud();document.getElementById('message').textContent='Comienza en el punto negro y sigue la guía.';document.getElementById('fill').style.width='0%';document.getElementById('dockFill').style.width='0%';document.getElementById('dockProgress').textContent='0%';document.getElementById('progress').textContent='Trazado cubierto: 0%';document.getElementById('precision').textContent='Precisión: pendiente';document.getElementById('next').disabled=true;document.getElementById('dockNext').disabled=true;guidePixels=null;guidePoints=[];
 const dataUrl='data:image/png;base64,'+guideData[n];
 img.onload=()=>{
   const off=document.createElement('canvas');off.width=650;off.height=1934;
@@ -856,7 +862,7 @@ function movePencilCursor(e){
 }
 function hidePencilCursor(){pencilCursor.classList.remove('visible')}
 function pos(e){let r=canvas.getBoundingClientRect();return {x:(e.clientX-r.left)*650/r.width,y:(e.clientY-r.top)*1934/r.height}}
-function down(e){if(done||finalStrokeInterrupted)return;let p=pos(e);if(!points.length){let d=Math.hypot(p.x-325,p.y-1200);if(d>75){document.getElementById('message').textContent='Empieza en el punto negro de la segunda línea desde abajo.';return}}drawing=true;movePencilCursor(e);startPencilAudio();document.getElementById('startPulseGroup').style.display='none';document.getElementById('startPulseGroup').style.visibility='hidden';canvas.setPointerCapture(e.pointerId);last=p;points.push(p);updateProgress();ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineWidth=17;ctx.lineCap='round';ctx.lineJoin='round';ctx.strokeStyle='#e34d35'}
+function down(e){if(done||finalStrokeInterrupted)return;let p=pos(e);if(!points.length){let d=Math.hypot(p.x-325,p.y-1200);if(d>75){document.getElementById('message').textContent='Empieza en el punto negro de la segunda línea desde abajo.';return}}if(!levelAttemptStarted){levelAttemptStarted=true;tries++;document.getElementById('tries').textContent=tries;syncProgressHud();}drawing=true;movePencilCursor(e);startPencilAudio();document.getElementById('startPulseGroup').style.display='none';document.getElementById('startPulseGroup').style.visibility='hidden';canvas.setPointerCapture(e.pointerId);last=p;points.push(p);updateProgress();ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineWidth=17;ctx.lineCap='round';ctx.lineJoin='round';ctx.strokeStyle='#e34d35'}
 function move(e){if(!drawing)return;movePencilCursor(e);let p=pos(e);ctx.lineTo(p.x,p.y);ctx.stroke();last=p;points.push(p);updateProgress()}
 function up(){if(!drawing)return;drawing=false;hidePencilCursor();stopPencilAudio();ctx.closePath();if(level===4&&!done){const finalCoverage=calculateCoverage();const checkButton=document.getElementById('check');const dockCheckButton=document.getElementById('dockCheck');if(finalCoverage>=80&&!finalStrokeInterrupted){checkButton.classList.add('checkGlow');dockCheckButton.classList.add('checkGlow');}else{checkButton.classList.remove('checkGlow');dockCheckButton.classList.remove('checkGlow');}if(finalCoverage<80){finalStrokeInterrupted=true;const box=document.getElementById('feedbackOverlay');document.getElementById('completionOverlay').classList.remove('show');document.getElementById('message').textContent='Recuerda que debes realizar este trazo de una sola vez, sin soltar el dedo o el mouse.';box.style.removeProperty('display');box.classList.remove('success','successTip');box.classList.add('show','helpTip');box.innerHTML='<img src="./caracol-oton-al.png" alt="Caracol guía"><div class="helpCopy"><b>¡Un consejo del caracol!</b><br>Recuerda que debes realizar este trazo de una sola vez, sin soltar el dedo o el mouse.<br>Ajusta el ejercicio con las herramientas de zoom para que calce en toda la pantalla.</div>';document.getElementById('clear').classList.add('clearNudge');document.getElementById('dockClear').classList.add('clearNudge');}}}
 canvas.addEventListener('pointerdown',e=>{e.preventDefault();down(e)});canvas.addEventListener('pointermove',e=>{if(drawing){e.preventDefault();move(e)}});canvas.addEventListener('pointerup',e=>{e.preventDefault();up()});canvas.addEventListener('pointercancel',up);canvas.addEventListener('lostpointercapture',up);
@@ -918,21 +924,6 @@ finalLevelControlIds.forEach(id=>{
   },true);
  });
 });
-function renderLevelSummary(){
- const summary=document.getElementById('levelResultsSummary');
- if(!summary)return;
- if(activityMode!=='all'){
-  summary.hidden=true;summary.innerHTML='';return;
- }
- const results=levelResults.map((value,index)=>({value,index})).filter(item=>Number.isFinite(item.value));
- if(results.length!==5){summary.hidden=true;summary.innerHTML='';return;}
- const lowest=Math.min(...results.map(item=>item.value));
- const lowestLevels=results.filter(item=>item.value===lowest).map(item=>item.index+1);
- summary.innerHTML='<h3>Tu resultado en cada nivel</h3><ul>'+
-  results.map(item=>'<li class="'+(item.value===lowest?'lowest':'')+'"><span>Nivel '+(item.index+1)+'</span><strong>'+item.value+'%</strong></li>').join('')+
-  '</ul><p class="practiceHint">Tu menor porcentaje fue en el <strong>'+(lowestLevels.length>1?'nivel '+lowestLevels.join(' y nivel '):'nivel '+lowestLevels[0])+'</strong>. Puedes volver al inicio y practicar ese movimiento nuevamente.</p>';
- summary.hidden=false;
-}
 function showFeedback(message,success=false){
  const box=document.getElementById('feedbackOverlay');
  box.hidden=false;
@@ -941,14 +932,29 @@ function showFeedback(message,success=false){
  document.getElementById('message').textContent=message;
  if(success && level===4){
   setFinalLevelControlsLocked(true);
-  const attemptFeedback=document.getElementById('attemptFeedback');
-  if(activityMode==='all'){
-   attemptFeedback.textContent=tries===5?'¡Excelente! Completaste los cinco niveles en 5 intentos.':'Intenta completar todos los niveles en 5 intentos.';
-   attemptFeedback.hidden=false;
-  }else{attemptFeedback.textContent='';attemptFeedback.hidden=true;}
   box.classList.remove('show');
   document.getElementById('completionMessage').innerHTML='<img src="./caracol-oton-al.png" alt="Caracol guía"><div class="completionCopy">'+message+'</div>';
-  renderLevelSummary();
+  const summary=document.getElementById('completionSummary');
+  if(activityMode==='all'){
+   const rows=names.map((name,index)=>{
+    const value=levelResults[index];
+    const shown=value===null?'—':value+'%';
+    const width=value===null?0:value;
+    return '<div class="summaryRow"><span class="summaryLevel">Nivel '+(index+1)+'</span><div class="summaryTrack" role="img" aria-label="Nivel '+(index+1)+': '+shown+'"><div class="summaryFill" style="width:'+width+'%"></div></div><span class="summaryValue">'+shown+'</span></div>';
+   }).join('');
+   const validResults=levelResults.map((value,index)=>({value,index})).filter(item=>Number.isFinite(item.value));
+   const lowestValue=Math.min(...validResults.map(item=>item.value));
+   const lowestLevels=validResults.filter(item=>item.value===lowestValue).map(item=>item.index+1);
+   const levelText=lowestLevels.length===1?'el nivel '+lowestLevels[0]:'los niveles '+lowestLevels.slice(0,-1).join(', ')+' y '+lowestLevels[lowestLevels.length-1];
+   const advice=lowestLevels.length===1?'Tu menor porcentaje fue en '+levelText+'. Puedes volver al inicio y practicar ese movimiento nuevamente.':'Tus porcentajes más bajos fueron en '+levelText+'. Puedes volver al inicio y practicar esos movimientos nuevamente.';
+   const attemptFeedback=tries===5?'¡Excelente! Completaste los cinco niveles en 5 intentos.':tries>5?'Intenta completar todos los niveles en 5 intentos.':'';
+   const attemptMessage=attemptFeedback?'<p class="summaryAttemptFeedback">'+attemptFeedback+'</p>':'';
+   summary.innerHTML='<h3>Mi progreso en Un Caracol</h3><p class="summaryIntro">Estos son los porcentajes de trazado que alcanzaste en cada nivel.</p><div class="summaryRows">'+rows+'</div><p class="summaryAttempts">Total de intentos: '+tries+'</p>'+attemptMessage+'<p class="summaryAdvice">'+advice+'</p>';
+   summary.classList.add('show');
+  }else{
+   summary.classList.remove('show');
+   summary.innerHTML='';
+  }
   completion.classList.add('show');document.getElementById('completionMessage').classList.add('completionGlow');
  }else{
   completion.classList.remove('show');
@@ -1058,7 +1064,6 @@ function evaluate(){
  document.getElementById('dockProgress').textContent=pct+'%';
  document.getElementById('progress').textContent='Trazado cubierto: '+pct+'%';
  if(pct>=80){
-   tries++;document.getElementById('tries').textContent=tries;syncProgressHud();
    if(activityMode==='all')levelResults[level]=pct;
    stopPencilAudio();playCelebration();
    if(!done){score++;document.getElementById('score').textContent=score;syncProgressHud();if(level===4)launchConfetti();}
@@ -1098,8 +1103,8 @@ function returnToHome(){
  document.getElementById('feedbackOverlay').hidden=true;
  document.getElementById('feedbackOverlay').innerHTML='';
  document.getElementById('completionOverlay').classList.remove('show');
- document.getElementById('attemptFeedback').textContent='';
- document.getElementById('attemptFeedback').hidden=true;
+ document.getElementById('completionSummary').classList.remove('show');
+ document.getElementById('completionSummary').innerHTML='';
  document.getElementById('finalActions').classList.remove('show');
  document.getElementById('next').disabled=true;
  document.getElementById('dockNext').disabled=true;
