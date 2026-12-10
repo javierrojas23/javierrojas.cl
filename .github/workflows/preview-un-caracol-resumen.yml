@@ -1,0 +1,84 @@
+name: Preview Un Caracol - Resumen de progreso
+
+on:
+  push:
+    branches:
+      - pwa-resumen-progreso
+    paths:
+      - 'public/un-caracol/**'
+      - 'package.json'
+      - 'package-lock.json'
+      - 'astro.config.mjs'
+      - '.github/workflows/preview-un-caracol-resumen.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: preview-un-caracol-resumen
+  cancel-in-progress: true
+
+jobs:
+  build-preview:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout experimental branch
+        uses: actions/checkout@v4
+        with:
+          ref: pwa-resumen-progreso
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Check inline JavaScript syntax
+        run: |
+          python3 - <<'PY'
+          from html.parser import HTMLParser
+          from pathlib import Path
+          class Scripts(HTMLParser):
+              def __init__(self):
+                  super().__init__()
+                  self.capture = False
+                  self.parts = []
+              def handle_starttag(self, tag, attrs):
+                  if tag == "script" and not dict(attrs).get("src"):
+                      self.capture = True
+              def handle_endtag(self, tag):
+                  if tag == "script":
+                      self.capture = False
+              def handle_data(self, data):
+                  if self.capture:
+                      self.parts.append(data)
+          parser = Scripts()
+          parser.feed(Path("public/un-caracol/index.html").read_text(encoding="utf-8"))
+          Path("/tmp/un-caracol-inline.js").write_text("\n".join(parser.parts), encoding="utf-8")
+          PY
+          node --check /tmp/un-caracol-inline.js
+
+      - name: Validate PWA manifest
+        run: python3 -m json.tool public/un-caracol/manifest.webmanifest > /dev/null
+
+      - name: Build Astro site
+        run: npm run build
+
+      - name: Verify Un Caracol output
+        run: |
+          test -f dist/un-caracol/index.html
+          test -f dist/un-caracol/manifest.webmanifest
+          test -f dist/un-caracol/sw.js
+          test -f dist/un-caracol/caracol-oton-al.png
+
+      - name: Upload isolated preview artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: un-caracol-resumen-progreso
+          path: dist/un-caracol/
+          if-no-files-found: error
+          retention-days: 7
