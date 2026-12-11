@@ -32,10 +32,9 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 24
-          cache: npm
 
       - name: Install dependencies
-        run: npm ci
+        run: npm install --no-package-lock
 
       - name: Check inline JavaScript syntax
         run: |
@@ -58,7 +57,7 @@ jobs:
                       self.parts.append(data)
           parser = Scripts()
           parser.feed(Path("public/un-caracol/index.html").read_text(encoding="utf-8"))
-          Path("/tmp/un-caracol-inline.js").write_text("\n".join(parser.parts), encoding="utf-8")
+          Path("/tmp/un-caracol-inline.js").write_text("\\n".join(parser.parts), encoding="utf-8")
           PY
           node --check /tmp/un-caracol-inline.js
 
