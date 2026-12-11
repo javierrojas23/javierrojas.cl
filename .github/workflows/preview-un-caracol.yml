@@ -3,7 +3,7 @@ name: Preview Un Caracol - Lapiz acompanante
 on:
   push:
     branches:
-      - pwa-lapiz-acompanante
+      - pwa-lapiz-acompanante-integracion
     paths:
       - 'public/un-caracol/**'
       - 'package.json'
@@ -26,7 +26,7 @@ jobs:
       - name: Checkout experimental branch
         uses: actions/checkout@v4
         with:
-          ref: pwa-lapiz-acompanante
+          ref: pwa-lapiz-acompanante-integracion
 
       - name: Setup Node
         uses: actions/setup-node@v4
