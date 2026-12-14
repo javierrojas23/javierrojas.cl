@@ -160,7 +160,7 @@ async function loadMusicXmlFile(file){
   // El MusicXML es la autoridad de escritura. Si declara transposición de instrumento,
   // se respeta; si no, se baja dos octavas para archivos convertidos directamente desde MIDI.
   const hasInstrumentTranspose=(osmd.Sheet?.Instruments||[]).some(inst=>Number(inst.Transpose)!==0);
-  if(osmd.Sheet&&!hasInstrumentTranspose)osmd.Sheet.Transpose=-24;
+  if(osmd.Sheet&&!hasInstrumentTranspose&&api.IntervalTransposeCalculator){osmd.TransposeCalculator=new api.IntervalTransposeCalculator();osmd.Sheet.Transpose=-24;}
   const meter=osmd.Sheet?.SourceMeasures?.[0]?.ActiveTimeSignature;
   if(meter){document.getElementById('meterTop').textContent=meter.Numerator??4;document.getElementById('meterBottom').textContent=meter.Denominator??4;}
   osmd.render();
