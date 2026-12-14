@@ -30,7 +30,7 @@
       const t=it.CurrentEnrolledTimestamp;
       const beat=Number(t?.RealValue??t?.realValue??0)*4;
       const notes=c.NotesUnderCursor().filter(n=>n&&!n.isRest());
-      const pitches=notes.map(n=>Number(n.Pitch?.HalfTone??n.Pitch?.halfTone)).filter(Number.isFinite);
+      const pitches=notes.map(n=>notePitchToMidi(n.Pitch?.ToStringShort?.(3))).filter(Number.isFinite);
       scoreSteps.push({beat,pitches});
       c.next();
     }
@@ -69,7 +69,7 @@
           const doc=new DOMParser().parseFromString(xml,'application/xml');
           if(doc.querySelector('parsererror'))return xml;
           const hasWrittenTransposition=doc.querySelector('transpose');
-          octaveCompensation=hasWrittenTransposition?0:24;
+          octaveCompensation=24;
           if(!hasWrittenTransposition){
             doc.querySelectorAll('note pitch octave').forEach(node=>{
               const n=Number(node.textContent);if(Number.isFinite(n))node.textContent=String(n-2);
