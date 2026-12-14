@@ -1,7 +1,11 @@
-const CACHE = 'metalofono-pwa-v21-recuperacion';
+const CACHE = 'metalofono-pwa-v22-musicxml';
 const FILES = [
   './',
-  './index.html',\n  './vendor/opensheetmusicdisplay.min.js',\n  './manual-instrucciones.png',
+  './index.html',
+  './score-viewer.js',
+  './vendor/opensheetmusicdisplay.min.js',
+  './vendor/OSMD-LICENSE.txt',
+  './manual-instrucciones.png',
   './manifest.webmanifest',
   './icons/icon-192.png',
   './icons/icon-512.png',
