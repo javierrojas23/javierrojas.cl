@@ -11,7 +11,7 @@
   const channelLabel=document.getElementById('notationChannel');
   const midiInput=document.getElementById('midiFile');
   const midiName=document.getElementById('midiName');
-  let osmd=null,scoreSteps=[],cursorIndex=0,selectedChannel=0,octaveCompensation=24,hasMidi=false,scoreReady=false;
+  let osmd=null,scoreSteps=[],cursorIndex=0,selectedChannel=0,octaveCompensation=24,hasMidi=false,scoreReady=false,lastHighlightedNotes=[];
   const notePitchToMidi=(note)=>{
     const m=/^([A-G])([#b]?)(-?\d+)$/.exec(note||'');if(!m)return null;
     const pc={C:0,D:2,E:4,F:5,G:7,A:9,B:11}[m[1]]+(m[2]==='#'?1:m[2]==='b'?-1:0);
@@ -66,6 +66,12 @@
     if(cursorIndex>best){cursor.reset();cursorIndex=0;}
     cursor.show();
     while(cursorIndex<best&&!cursor.Iterator.EndReached){cursor.next();cursorIndex++;}
+    lastHighlightedNotes.forEach(el=>el.classList.remove('musicxml-current-note'));
+    lastHighlightedNotes=[];
+    if(typeof cursor.GNotesUnderCursor==='function'){
+      lastHighlightedNotes=cursor.GNotesUnderCursor().map(note=>note.getSVGGElement?.()).filter(Boolean);
+      lastHighlightedNotes.forEach(el=>el.classList.add('musicxml-current-note'));
+    }
     scrollCursorIntoView();
   }
   function refreshChannel(){selectedChannel=Number(channelSelect.value);channelLabel.textContent='Canal '+(selectedChannel+1);}
@@ -128,7 +134,7 @@
   });
   window.addEventListener('metalofono:channel',refreshChannel);
   window.addEventListener('metalofono:score-ready',()=>{if(osmd?.cursor){osmd.cursor.reset();osmd.cursor.hide();cursorIndex=0;}});
-  window.addEventListener('metalofono:play-start',()=>{if(osmd?.cursor){osmd.cursor.reset();osmd.cursor.show();cursorIndex=0;viewport.scrollLeft=0;}});
+  window.addEventListener('metalofono:play-start',()=>{lastHighlightedNotes.forEach(el=>el.classList.remove('musicxml-current-note'));lastHighlightedNotes=[];if(osmd?.cursor){osmd.cursor.reset();osmd.cursor.show();cursorIndex=0;viewport.scrollLeft=0;}});
   window.addEventListener('pageshow',()=>{fileInput.value='';midiInput.value='';panel.classList.remove('ready');app.classList.remove('split-mode');toggleButton.hidden=true;toggleButton.textContent='Ver partitura';toggleButton.setAttribute('aria-pressed','false');scoreReady=false;hasMidi=false;scoreSteps=[];cursorIndex=0;scoreHost.innerHTML='';if(osmd){osmd=null;}if(midiName)midiName.textContent='Sin archivo MIDI';});
   refreshChannel();
 })();
