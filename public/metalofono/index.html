@@ -33,7 +33,7 @@ dialog{border:1px solid #657b88;border-radius:18px;padding:0;background:#f8fafb;
 </style>
 <style>
 /* Visor experimental de partitura y disposición horizontal dividida */
-.notation-layout{display:flex;align-items:stretch;min-width:0}.notation-fixed{flex:0 0 34px;background:#f7f8fa;z-index:2}.notation-fixed svg{display:block;width:34px;height:clamp(100px,19vh,170px)}.notation-scroll{flex:1;min-width:0;overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;scrollbar-width:thin}.notation-svg{display:block;height:clamp(100px,19vh,170px);min-width:100%}.split-mode .notation-fixed svg{height:calc(34dvh - 35px);min-height:70px}.split-mode .notation-svg{height:calc(34dvh - 35px);min-height:70px}
+.notation-layout{display:flex;align-items:stretch;min-width:0}.notation-fixed{flex:0 0 78px;background:#f7f8fa;z-index:2}.notation-fixed svg{display:block;width:78px;height:clamp(100px,19vh,170px)}.notation-scroll{flex:1;min-width:0;overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;scrollbar-width:thin}.notation-svg{display:block;height:clamp(100px,19vh,170px);min-width:100%}.split-mode .notation-fixed svg{height:calc(34dvh - 35px);min-height:70px}.split-mode .notation-svg{height:calc(34dvh - 35px);min-height:70px}
 
 #notationToggle{display:none}#notationPanel{display:none;background:#f7f8fa;color:#172b3a;border:1px solid #8ba0ad;border-radius:14px;padding:8px 10px;margin:8px 0;overflow:hidden}
 #notationPanel.visible{display:block}.notation-head{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:13px;font-weight:700;margin:0 2px 5px}.notation-scroll{overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;scrollbar-width:thin}.notation-svg{display:block;height:clamp(100px,19vh,170px);min-width:100%}.staff-note{transition:opacity .08s}.staff-note.active ellipse{fill:#e3a92f;stroke:#8b5b00;stroke-width:2.5}.staff-note.active{filter:drop-shadow(0 0 5px #e6ad35)}
@@ -43,7 +43,7 @@ dialog{border:1px solid #657b88;border-radius:18px;padding:0;background:#f8fafb;
 </style></head><body><div class="app" id="instrumentApp">
 <header><div class="brand"><div class="logo" aria-hidden="true">♫</div><div><h1>Metalófono</h1><div class="subtitle">Instrumento musical virtual</div></div></div><div class="pill">25 láminas · Cromático</div></header>
 <section class="intro"><h2>¡Toca y descubre los sonidos!</h2></section>
-<section id="notationPanel" aria-label="Partitura MIDI"><div class="notation-head"><span>𝄞 Partitura en reproducción</span><span id="notationChannel">Canal 1</span></div><div class="notation-layout"><div class="notation-fixed"><svg viewBox="0 0 48 150" aria-hidden="true"><text x="0" y="113" font-size="66" fill="#172b3a" font-family="serif">𝄞</text></svg></div><div class="notation-scroll" id="notationScroll"><svg id="notationSvg" class="notation-svg" role="img" aria-label="Partitura del canal MIDI seleccionado"></svg></div></div></section>
+<section id="notationPanel" aria-label="Partitura MIDI"><div class="notation-head"><span>𝄞 Partitura en reproducción</span><span id="notationChannel">Canal 1</span></div><div class="notation-layout"><div class="notation-fixed"><svg id="notationFixedSvg" viewBox="0 0 78 150" aria-hidden="true"><text x="0" y="113" font-size="66" fill="#172b3a" font-family="serif">𝄞</text><g id="notationMeter" fill="#172b3a" font-size="18" font-weight="700"><text id="meterTop" x="49" y="101">4</text><text id="meterBottom" x="49" y="121">4</text></g></svg></div><div class="notation-scroll" id="notationScroll"><svg id="notationSvg" class="notation-svg" role="img" aria-label="Partitura del canal MIDI seleccionado"></svg></div></div></section>
 <main class="instrument" aria-label="Metalófono cromático de 25 láminas"><div class="wood"></div><div class="keys-viewport" id="viewport"><div class="board" id="board"><div class="natural-row" id="naturals"></div><div class="accidental-row" id="accidentals"></div></div></div><div class="wood"></div></main>
 <section class="controls"><div class="control"><span aria-hidden="true">🔊</span><label for="volume">Volumen</label><input id="volume" type="range" min="0" max="100" value="72"><output id="volumeValue">72%</output></div>
 <div class="control"><button id="octaveDown" aria-label="Bajar una octava">−</button><span id="octaveLabel">Octava 0</span><button id="octaveUp" aria-label="Subir una octava">+</button></div>
@@ -144,23 +144,29 @@ function renderNotation(){
  const channel=Number(midiChannel.value),events=midiEvents.map((e,index)=>({...e,index})).filter(e=>e.channel===channel).sort((a,b)=>a.startBeat-b.startBeat);
  notationChannel.textContent='Canal '+(channel+1);notationSvg.innerHTML='';
  const ts=midiEvents.timeSignature||{numerator:4,denominator:4},beatsPerBar=ts.numerator*4/ts.denominator;
+ document.getElementById('meterTop').textContent=ts.numerator;document.getElementById('meterBottom').textContent=ts.denominator;
  if(!events.length){notationSvg.setAttribute('viewBox','0 0 520 190');notationSvg.innerHTML='<text x="18" y="96" fill="#425866" font-size="14">No hay notas en el canal seleccionado.</text>';return;}
- const left=14,beatScale=54,lastBeat=Math.max(...events.map(e=>e.startBeat+e.durationBeats)),bars=Math.max(1,Math.ceil((lastBeat+.01)/beatsPerBar)),width=Math.max(500,left+lastBeat*beatScale+100),height=190,bottom=132,stepSize=6,lines=[84,96,108,120,132];
+ const left=12,beatScale=58,lastBeat=Math.max(...events.map(e=>e.startBeat+e.durationBeats)),bars=Math.max(1,Math.ceil((lastBeat+.001)/beatsPerBar)),width=Math.max(500,left+lastBeat*beatScale+70),height=190,bottom=132,stepSize=6,lines=[84,96,108,120,132];
  notationSvg.setAttribute('viewBox',`0 0 ${width} ${height}`);notationSvg.setAttribute('width',width);notationSvg.setAttribute('height',height);
  let svg='<rect width="100%" height="100%" fill="#f7f8fa"/>';
  lines.forEach(y=>svg+=`<line x1="0" y1="${y}" x2="${width}" y2="${y}" stroke="#526674" stroke-width="1.35"/>`);
- // Cifra indicadora de compás fija al inicio del sistema.
- svg+=`<text x="5" y="105" font-size="18" font-weight="700" fill="#172b3a">${ts.numerator}</text><text x="5" y="124" font-size="18" font-weight="700" fill="#172b3a">${ts.denominator}</text>`;
- // Barra inicial y barras de compás calculadas desde los pulsos MIDI.
  svg+='<line x1="0" y1="84" x2="0" y2="132" stroke="#172b3a" stroke-width="1.5"/>';
  for(let bar=1;bar<=bars;bar++){const x=left+bar*beatsPerBar*beatScale;svg+=`<line x1="${x}" y1="84" x2="${x}" y2="132" stroke="#172b3a" stroke-width="1.5"/>`;}
- const restGlyph=dur=>dur>=3.5?'𝄻':dur>=1.75?'𝄼':dur>=.85?'𝄽':dur>=.4?'𝄾':'𝄿';
- const sorted=events.slice();let cursor=0;
- sorted.forEach(e=>{
+ function restSvg(beats,x){
+  const y=108;
+  // Silencios dibujados con trazados SVG propios: no dependen de fuentes musicales.
+  if(beats>=3.5)return `<rect x="${x-6}" y="118" width="12" height="5" fill="#172b3a"/>`;
+  if(beats>=1.75)return `<rect x="${x-6}" y="103" width="12" height="5" fill="#172b3a"/>`;
+  if(beats>=.85)return `<path d="M${x+2} 91 l-7 12 8 5 -8 11 5 5 -3 7" fill="none" stroke="#172b3a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>`;
+  if(beats>=.4)return `<path d="M${x} 91 q9 4 4 12 q-4 6 -8 2 M${x+1} 91 l-1 18" fill="none" stroke="#172b3a" stroke-width="2.5" stroke-linecap="round"/><circle cx="${x+1}" cy="91" r="2.5" fill="#172b3a"/>`;
+  return `<path d="M${x} 91 l-1 16 q9 4 4 11 q-3 4 -7 1" fill="none" stroke="#172b3a" stroke-width="2.5" stroke-linecap="round"/><circle cx="${x}" cy="91" r="2.5" fill="#172b3a"/>`;
+ }
+ let cursor=0;
+ events.forEach(e=>{
   const p=staffPitch(e.note),x=left+e.startBeat*beatScale,y=bottom-p.step*stepSize,duration=e.durationBeats,filled=duration<1.75;
   const stemUp=p.step<5,stemX=x+(stemUp?6:-6),stemEnd=y+(stemUp?-34:34);
-  // Silencio cuando existe un intervalo real antes de la siguiente nota.
-  if(e.startBeat-cursor>.18){const gap=e.startBeat-cursor,rx=left+(cursor+Math.min(gap/2,.35))*beatScale;svg+=`<text x="${rx}" y="111" font-size="25" fill="#172b3a">${restGlyph(gap)}</text>`;}
+  const gap=e.startBeat-cursor;
+  if(gap>.12){const rx=left+(cursor+gap/2)*beatScale;svg+=restSvg(gap,rx);}
   svg+=`<g id="staff-note-${e.index}" class="staff-note" data-index="${e.index}"><title>${pitchSpelling(p.written)} escrita · ${pitchSpelling(e.note)} sonido · ${duration.toFixed(2)} pulsos</title>`;
   if(p.step<0){for(let n=-2;n>=p.step;n-=2)svg+=`<line x1="${x-11}" y1="${bottom-n*stepSize}" x2="${x+11}" y2="${bottom-n*stepSize}" stroke="#172b3a" stroke-width="1.35"/>`;}
   if(p.step>8){for(let n=10;n<=p.step;n+=2)svg+=`<line x1="${x-11}" y1="${bottom-n*stepSize}" x2="${x+11}" y2="${bottom-n*stepSize}" stroke="#172b3a" stroke-width="1.35"/>`;}
