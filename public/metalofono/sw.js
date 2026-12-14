@@ -1,7 +1,8 @@
-const CACHE = 'metalofono-pwa-v14-r2';
+const CACHE = 'metalofono-pwa-v15-manual';
 const FILES = [
   './',
   './index.html',
+  './manual-instrucciones.svg',
   './manifest.webmanifest',
   './icons/icon-192.png',
   './icons/icon-512.png',
