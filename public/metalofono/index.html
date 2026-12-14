@@ -31,9 +31,17 @@ dialog{border:1px solid #657b88;border-radius:18px;padding:0;background:#f8fafb;
 .key.midi-playing,.key.playing{animation:midiDimmer var(--midi-duration,500ms) linear forwards;filter:brightness(1.55) saturate(1.25);box-shadow:inset 0 0 0 3px #fff9,0 0 24px #fff9,0 6px 8px #0007}
 #manualDialog{width:min(96vw,1200px);max-width:1200px;max-height:92vh;padding:12px;border:1px solid #7897a7;border-radius:18px;background:#102533;color:#fff;box-shadow:0 24px 80px #000b}#manualDialog::backdrop{background:rgba(3,12,20,.76);backdrop-filter:blur(7px)}#manualDialog .manualHead{display:flex;justify-content:flex-end;padding:2px 2px 10px}#manualDialog .manualClose{border:1px solid #829aa8;border-radius:10px;padding:8px 14px;background:#284557;color:#fff;font-weight:700;cursor:pointer}#manualDialog img{display:block;width:100%;height:auto;max-height:calc(92vh - 70px);object-fit:contain;border-radius:10px}@keyframes midiDimmer{0%{filter:brightness(1.7) saturate(1.35);box-shadow:inset 0 0 0 3px #fff,0 0 30px #fff; }100%{filter:brightness(1.08) saturate(1.05);box-shadow:inset 0 0 0 1px #ffffff66,0 0 5px #ffffff44,0 6px 8px #0007}}
 </style>
-</head><body><div class="app" id="instrumentApp">
+<style>
+/* Visor experimental de partitura y disposición horizontal dividida */
+#notationToggle{display:none}#notationPanel{display:none;background:#f7f8fa;color:#172b3a;border:1px solid #8ba0ad;border-radius:14px;padding:8px 10px;margin:8px 0;overflow:hidden}
+#notationPanel.visible{display:block}.notation-head{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:13px;font-weight:700;margin:0 2px 5px}.notation-scroll{overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;scrollbar-width:thin}.notation-svg{display:block;height:clamp(100px,19vh,170px);min-width:100%}.staff-note{transition:opacity .08s}.staff-note.active ellipse{fill:#e3a92f;stroke:#8b5b00;stroke-width:2.5}.staff-note.active{filter:drop-shadow(0 0 5px #e6ad35)}
+.app.split-mode{height:100dvh;max-width:none;overflow:auto;padding:4px 8px 6px;display:flex;flex-direction:column;gap:5px}.split-mode header{margin:0;min-height:34px}.split-mode .brand .logo{width:30px;height:30px;font-size:18px;border-radius:9px}.split-mode h1{font-size:18px}.split-mode .subtitle,.split-mode .pill,.split-mode .intro{display:none}.split-mode #notationPanel{height:34dvh;min-height:105px;margin:0;flex:0 0 34dvh;padding:5px 8px}.split-mode .notation-head{font-size:12px;margin-bottom:2px}.split-mode .notation-svg{height:calc(34dvh - 35px);min-height:70px}.split-mode .instrument{height:40dvh;min-height:130px;flex:0 0 40dvh;padding:5px 8px;border-radius:12px;display:flex;flex-direction:column;justify-content:center}.split-mode .instrument .wood{height:7px;flex:0 0 7px;margin-bottom:3px}.split-mode .keys-viewport{flex:1;min-height:0;padding:2px 2px 5px}.split-mode .board{height:100%;min-height:115px}.split-mode .controls,.split-mode .midi-controls{margin:0;gap:5px;flex:0 0 auto}.split-mode .control,.split-mode .action,.split-mode .midi-channel{padding:5px 7px;font-size:11px;border-radius:8px}.split-mode .midi-channel-label{font-size:10px}.split-mode .midi-name{font-size:10px;max-width:100px}.split-mode .status{font-size:10px;margin:0;min-height:12px}.split-mode footer{display:none}
+@media(max-width:900px) and (orientation:portrait){.app.split-mode:after{content:'Gira tu dispositivo a posición horizontal para usar la partitura y el metalófono.';position:fixed;z-index:9999;inset:0;background:#101e29f5;color:#fff;display:grid;place-items:center;text-align:center;padding:32px;font-size:20px;font-weight:700}}
+@media(orientation:landscape) and (max-height:520px){.split-mode #notationPanel{height:32dvh;flex-basis:32dvh}.split-mode .notation-svg{height:calc(32dvh - 30px)}.split-mode .instrument{height:39dvh;flex-basis:39dvh}.split-mode .board{min-height:100px}}
+</style></head><body><div class="app" id="instrumentApp">
 <header><div class="brand"><div class="logo" aria-hidden="true">♫</div><div><h1>Metalófono</h1><div class="subtitle">Instrumento musical virtual</div></div></div><div class="pill">25 láminas · Cromático</div></header>
 <section class="intro"><h2>¡Toca y descubre los sonidos!</h2></section>
+<section id="notationPanel" aria-label="Partitura MIDI"><div class="notation-head"><span>𝄞 Partitura en reproducción</span><span id="notationChannel">Canal 1</span></div><div class="notation-scroll" id="notationScroll"><svg id="notationSvg" class="notation-svg" role="img" aria-label="Notas del canal MIDI seleccionado"></svg></div></section>
 <main class="instrument" aria-label="Metalófono cromático de 25 láminas"><div class="wood"></div><div class="keys-viewport" id="viewport"><div class="board" id="board"><div class="natural-row" id="naturals"></div><div class="accidental-row" id="accidentals"></div></div></div><div class="wood"></div></main>
 <section class="controls"><div class="control"><span aria-hidden="true">🔊</span><label for="volume">Volumen</label><input id="volume" type="range" min="0" max="100" value="72"><output id="volumeValue">72%</output></div>
 <div class="control"><button id="octaveDown" aria-label="Bajar una octava">−</button><span id="octaveLabel">Octava 0</span><button id="octaveUp" aria-label="Subir una octava">+</button></div>
@@ -41,6 +49,7 @@ dialog{border:1px solid #657b88;border-radius:18px;padding:0;background:#f8fafb;
 <section class="midi-controls" aria-label="Reproducción MIDI">
   <input id="midiFile" type="file" accept=".mid,.midi,audio/midi,audio/x-midi" hidden>
   <button class="action" id="loadMidi" type="button">♫ Cargar MIDI</button>
+  <button class="action" id="notationToggle" type="button" aria-pressed="false">𝄞 Ver partitura</button>
   <button class="action" id="playMidi" type="button" disabled>▶ Reproducir</button>
   <button class="action" id="stopMidi" type="button" disabled>■ Detener</button>
   <label class="midi-channel-label" for="midiChannel">Canal del metalófono (canal 10 reservado para percusión GM)</label><select id="midiChannel" class="midi-channel"><option value="0" selected>Canal 1</option><option value="1">Canal 2</option><option value="2">Canal 3</option><option value="3">Canal 4</option><option value="4">Canal 5</option><option value="5">Canal 6</option><option value="6">Canal 7</option><option value="7">Canal 8</option><option value="8">Canal 9</option><option value="9">Canal 10</option><option value="10">Canal 11</option><option value="11">Canal 12</option><option value="12">Canal 13</option><option value="13">Canal 14</option><option value="14">Canal 15</option><option value="15">Canal 16</option></select>
@@ -120,6 +129,35 @@ window.addEventListener('keydown',e=>{if(!keyboardMode||e.repeat||/INPUT|SELECT|
 // MIDI Standard File reader. Only MIDI channel 1 (status low nibble 0) is played.
 const midiInput=document.getElementById('midiFile'),midiLoad=document.getElementById('loadMidi'),midiPlay=document.getElementById('playMidi'),midiStop=document.getElementById('stopMidi'),midiName=document.getElementById('midiName'),midiChannel=document.getElementById('midiChannel');
 let midiEvents=[],midiTimers=[],midiPlaying=false,midiEndTimer=null,midiVisualTokens=new Map();
+let notationEnabled=false;
+const notationPanel=document.getElementById('notationPanel'),notationSvg=document.getElementById('notationSvg'),notationScroll=document.getElementById('notationScroll'),notationToggle=document.getElementById('notationToggle'),notationChannel=document.getElementById('notationChannel');
+function pitchSpelling(note){const names=['C','C♯','D','D♯','E','F','F♯','G','G♯','A','A♯','B'];return names[note%12]+'₍'+(Math.floor(note/12)-1)+'₎';}
+function renderNotation(){
+ const channel=Number(midiChannel.value),events=midiEvents.map((e,index)=>({...e,index})).filter(e=>e.channel===channel).sort((a,b)=>a.start-b.start);
+ notationChannel.textContent='Canal '+(channel+1);notationSvg.innerHTML='';
+ if(!events.length){notationSvg.setAttribute('viewBox','0 0 520 150');notationSvg.innerHTML='<text x="18" y="76" fill="#425866" font-size="14">No hay notas en el canal seleccionado.</text>';return;}
+ const width=Math.max(560,Math.ceil(events[events.length-1].start*105+180)),height=150;
+ notationSvg.setAttribute('viewBox',`0 0 ${width} ${height}`);notationSvg.setAttribute('width',width);notationSvg.setAttribute('height',height);
+ let svg='<rect width="100%" height="100%" fill="#f7f8fa"/>';
+ [48,60,72,84,96].forEach(y=>svg+=`<line x1="54" y1="${y}" x2="${width-18}" y2="${y}" stroke="#526674" stroke-width="1.2"/>`);
+ svg+='<text x="8" y="96" font-size="65" fill="#172b3a" font-family="serif">𝄞</text>';
+ const letters=['C','D','E','F','G','A','B'],semitones=[0,2,4,5,7,9,11];
+ events.forEach(e=>{
+  const midi=e.note,oct=Math.floor(midi/12)-1,pc=midi%12,letterIndex=semitones.findIndex((v,i)=>i===6?pc===11:pc>=v&&pc<semitones[i+1]);
+  let li=letterIndex<0?0:letterIndex;const diatonic=oct*7+li,base=4*7+2, y=96-(diatonic-base)*6;
+  const x=72+e.start*105,sharp=[1,3,6,8,10].includes(pc),duration=e.duration;
+  const filled=duration<1.25,stemY=y-34;
+  svg+=`<g id="staff-note-${e.index}" class="staff-note" data-index="${e.index}"><title>${pitchSpelling(midi)} · ${duration.toFixed(2)} s</title>`;
+  if(sharp)svg+=`<text x="${x-18}" y="${y+5}" font-size="17" fill="#172b3a">♯</text>`;
+  svg+=`<ellipse cx="${x}" cy="${y}" rx="7" ry="5" transform="rotate(-18 ${x} ${y})" fill="${filled?'#172b3a':'none'}" stroke="#172b3a" stroke-width="1.8"/>`;
+  if(duration<3.2)svg+=`<path d="M${x+6} ${y-1} V${stemY}" stroke="#172b3a" stroke-width="1.8"/>`;
+  if(duration<0.48)svg+=`<path d="M${x+6} ${stemY} q18 8 9 18" fill="none" stroke="#172b3a" stroke-width="2"/>`;
+  svg+='</g>';
+ });
+ notationSvg.innerHTML=svg;
+}
+function highlightNotation(index){const el=document.getElementById('staff-note-'+index);if(!el)return;notationSvg.querySelectorAll('.staff-note.active').forEach(n=>n.classList.remove('active'));el.classList.add('active');const left=el.getBBox().x;const max=notationScroll.scrollWidth-notationScroll.clientWidth;if(left>notationScroll.scrollLeft+notationScroll.clientWidth-90||left<notationScroll.scrollLeft)notationScroll.scrollTo({left:Math.max(0,Math.min(max,left-70)),behavior:'smooth'});}
+notationToggle.addEventListener('click',async()=>{notationEnabled=!notationEnabled;notationPanel.classList.toggle('visible',notationEnabled);document.getElementById('instrumentApp').classList.toggle('split-mode',notationEnabled);notationToggle.setAttribute('aria-pressed',String(notationEnabled));notationToggle.textContent=notationEnabled?'𝄞 Ocultar partitura':'𝄞 Ver partitura';if(notationEnabled){renderNotation();try{if(screen.orientation?.lock)await screen.orientation.lock('landscape');}catch(e){/* Algunos navegadores solo permiten bloquear orientación desde una PWA instalada. */}}else if(screen.orientation?.unlock){try{screen.orientation.unlock();}catch(e){}}});
 function readVLQ(bytes,state){let value=0,b;do{if(state.i>=bytes.length)throw Error('Archivo MIDI incompleto.');b=bytes[state.i++];value=(value<<7)|(b&127);}while(b&128);return value;}
 function parseMidi(buffer){
  const bytes=new Uint8Array(buffer);let pos=0;
@@ -255,10 +293,10 @@ midiInput.addEventListener('change',async()=>{
  const file=midiInput.files?.[0];if(!file)return;stopMidiPlayback();
  try{midiEvents=parseMidi(await file.arrayBuffer());midiName.textContent=file.name;midiName.title=file.name;midiPlay.disabled=!midiEvents.length;midiStop.disabled=true;
    const channelCounts=[...new Set(midiEvents.map(e=>e.channel+1))].sort((a,b)=>a-b).join(', ');
-   statusEl.textContent=`MIDI cargado: ${midiEvents.length} notas · Canales presentes: ${channelCounts||'ninguno'}. Metalófono: canal ${Number(midiChannel.value)+1}.`;
+   statusEl.textContent=`MIDI cargado: ${midiEvents.length} notas · Canales presentes: ${channelCounts||'ninguno'}. Metalófono: canal ${Number(midiChannel.value)+1}.`;notationToggle.style.display='inline-flex';if(notationEnabled)renderNotation();
  }catch(err){midiEvents=[];midiPlay.disabled=true;midiName.textContent='MIDI no válido';statusEl.textContent=err.message;}
 });
-midiChannel.addEventListener('change',()=>{statusEl.textContent=Number(midiChannel.value)===9?'El canal 10 está reservado para percusión General MIDI.':'Canal '+(Number(midiChannel.value)+1)+' seleccionado para el metalófono.';});
+midiChannel.addEventListener('change',()=>{statusEl.textContent=Number(midiChannel.value)===9?'El canal 10 está reservado para percusión General MIDI.':'Canal '+(Number(midiChannel.value)+1)+' seleccionado para el metalófono.';if(notationEnabled)renderNotation();});
 midiPlay.addEventListener('click',async()=>{
  if(!midiEvents.length)return;
  stopMidiPlayback();midiPlaying=true;midiPlay.disabled=true;midiStop.disabled=false;midiPlay.textContent='♫ Preparando audio';
@@ -291,7 +329,7 @@ midiPlay.addEventListener('click',async()=>{
        const program=isMetal?9:ev.program;
        window.sfNoteOn(ev.channel,ev.note,ev.velocity,program).catch(()=>{});
        if(isDrums)statusEl.textContent=`Percusión General MIDI · Canal 10 · Nota ${ev.note}`;
-       else if(isMetal){setMidiVisual(button,token,true,ev.duration*1000);statusEl.textContent=`Metalófono · Canal ${ev.channel+1} · Nota ${ev.note}`;}
+       else if(isMetal){setMidiVisual(button,token,true,ev.duration*1000);statusEl.textContent=`Metalófono · Canal ${ev.channel+1} · Nota ${ev.note}`;if(notationEnabled)highlightNotation(index);}
        else statusEl.textContent=`General MIDI · Canal ${ev.channel+1} · Programa ${ev.program+1}`;
      },item.time*1000);
      midiTimers.push(timer);
