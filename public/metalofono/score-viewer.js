@@ -9,6 +9,8 @@
   const status=document.getElementById('notationStatus');
   const channelSelect=document.getElementById('midiChannel');
   const channelLabel=document.getElementById('notationChannel');
+  const midiInput=document.getElementById('midiFile');
+  const midiName=document.getElementById('midiName');
   let osmd=null,scoreSteps=[],cursorIndex=0,selectedChannel=0,octaveCompensation=24,hasMidi=false,scoreReady=false;
   const notePitchToMidi=(note)=>{
     const m=/^([A-G])([#b]?)(-?\d+)$/.exec(note||'');if(!m)return null;
@@ -38,7 +40,7 @@
   }
   function advanceToMidiEvent(ev){
     if(!osmd?.cursor||!scoreSteps.length)return;
-    const beat=Number(ev.startBeat??ev.start*2);
+    const beat=Number(ev.startBeat??0);
     const sounding=Number(ev.note);
     let best=0,bestCost=Infinity;
     for(let i=0;i<scoreSteps.length;i++){
@@ -92,7 +94,7 @@
     }
   }
   loadButton.addEventListener('click',()=>fileInput.click());
-  fileInput.addEventListener('change',()=>loadScore(fileInput.files?.[0]));
+  fileInput.addEventListener('change',()=>{const file=fileInput.files?.[0];fileInput.value='';loadScore(file);});
   toggleButton.addEventListener('click',()=>{
     if(!scoreReady)return;
     const visible=panel.classList.toggle('ready');
@@ -111,5 +113,7 @@
   });
   window.addEventListener('metalofono:channel',refreshChannel);
   window.addEventListener('metalofono:score-ready',()=>{if(osmd?.cursor){osmd.cursor.reset();osmd.cursor.hide();cursorIndex=0;}});
+  window.addEventListener('metalofono:play-start',()=>{if(osmd?.cursor){osmd.cursor.reset();osmd.cursor.hide();cursorIndex=0;viewport.scrollLeft=0;}});
+  window.addEventListener('pageshow',()=>{fileInput.value='';midiInput.value='';panel.classList.remove('ready');app.classList.remove('split-mode');toggleButton.hidden=true;toggleButton.textContent='Ver partitura';toggleButton.setAttribute('aria-pressed','false');scoreReady=false;hasMidi=false;scoreSteps=[];cursorIndex=0;scoreHost.innerHTML='';if(osmd){osmd=null;}if(midiName)midiName.textContent='Sin archivo MIDI';});
   refreshChannel();
 })();
