@@ -26,9 +26,9 @@ dialog{border:1px solid #657b88;border-radius:18px;padding:0;background:#f8fafb;
 @media(orientation:landscape) and (max-height:520px){.app{padding-top:5px}.intro{margin:4px 0 7px}.board{height:230px}.controls{margin-top:8px}.instrument{padding:8px 12px}}
 
 /* Visor de partitura profesional OSMD: MusicXML, SVG real y desplazamiento horizontal. */
-.notation-panel{display:none;background:#f7f8fa;color:#172b3a;border:1px solid #8ba0ad;border-radius:14px;padding:7px 9px;margin:8px 0;overflow:hidden}
+#notationToggle{display:none}.notation-panel{display:none;background:#f7f8fa;color:#172b3a;border:1px solid #8ba0ad;border-radius:14px;padding:7px 9px;margin:8px 0;overflow:hidden}
 .notation-panel.ready{display:block}.notation-head{display:flex;justify-content:space-between;align-items:center;font-size:13px;margin:0 3px 4px}
-.notation-viewport{height:clamp(115px,32vh,190px);overflow-x:auto;overflow-y:hidden;position:relative;scrollbar-width:thin;overscroll-behavior-x:contain}
+.notation-viewport{height:clamp(115px,32vh,190px);overflow-x:auto;overflow-y:hidden;position:relative;scrollbar-width:thin;overscroll-behavior-x:contain}.notation-clef-fixed{position:sticky;float:left;left:0;top:0;z-index:5;width:74px;height:100%;margin-right:-74px;background:linear-gradient(#f7f8fa,#f7f8fa);display:flex;align-items:center;justify-content:center;font-family:serif;font-size:64px;color:#172b3a;pointer-events:none}.notation-clef-fixed:after{content:"";position:absolute;left:0;right:0;top:50%;height:44px;transform:translateY(-50%);background:repeating-linear-gradient(to bottom,transparent 0 8px,#687985 8px 9px,transparent 9px 10px)}.notation-clef-fixed{isolation:isolate}.notation-clef-fixed:before{content:"𝄞";position:relative;z-index:2;background:#f7f8fa}
 .notation-score{height:100%;min-width:100%;background:#f7f8fa}.notation-score svg{height:100%!important;width:auto!important;max-width:none!important;display:block}
 .notation-status{font-size:11px;color:#536775;padding:2px 4px 0;min-height:14px}
 .app.split-mode{height:100dvh;max-width:none;overflow:auto;padding:4px 8px 6px;display:flex;flex-direction:column;gap:5px}
@@ -52,7 +52,7 @@ dialog{border:1px solid #657b88;border-radius:18px;padding:0;background:#f8fafb;
 <section class="intro"><h2>¡Toca y descubre los sonidos!</h2></section>
 <section id="notationPanel" class="notation-panel" aria-label="Partitura MusicXML">
  <div class="notation-head"><strong>𝄞 Partitura en reproducción</strong><span id="notationChannel">Canal 1</span></div>
- <div class="notation-viewport" id="notationViewport"><div id="notationScore" class="notation-score"></div></div>
+ <div class="notation-viewport" id="notationViewport"><div class="notation-clef-fixed" aria-hidden="true">𝄞</div><div id="notationScore" class="notation-score"></div></div>
  <div id="notationStatus" class="notation-status">Carga un archivo MusicXML para visualizar la partitura.</div>
 </section>
 <main class="instrument" aria-label="Metalófono cromático de 25 láminas"><div class="wood"></div><div class="keys-viewport" id="viewport"><div class="board" id="board"><div class="natural-row" id="naturals"></div><div class="accidental-row" id="accidentals"></div></div></div><div class="wood"></div></main>
