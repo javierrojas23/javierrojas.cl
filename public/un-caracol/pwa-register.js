@@ -8,7 +8,7 @@
   if (!isSecureContext) return;
 
   window.addEventListener('load', () => {
-    navigator.serviceWorker.register('./sw.js', { scope: './' })
+    navigator.serviceWorker.register('/un-caracol/sw.js', { scope: '/un-caracol/' })
       .then(registration => {
         console.info('Un Caracol: modo instalable preparado.', registration.scope);
       })
