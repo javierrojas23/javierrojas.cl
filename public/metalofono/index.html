@@ -157,7 +157,12 @@ async function loadMusicXmlFile(file){
   notationSvg.innerHTML='';scoreLoaded=false;
   osmd=new api.OpenSheetMusicDisplay(notationSvg,{backend:'svg',autoResize:true,renderSingleHorizontalStaffline:true,drawTitle:false,drawSubtitle:false,drawComposer:false,drawPartNames:false,drawCredits:false,drawMeasureNumbers:true,followCursor:false,cursorsOptions:[{type:0,color:'#e5a52b',alpha:.48,follow:false}],pageBackgroundColor:'#f7f8fa',drawingParameters:'compacttight'});
   await osmd.load(file);
-  if(osmd.Sheet)osmd.Sheet.Transpose=-24;
+  // El MusicXML es la autoridad de escritura. Si declara transposición de instrumento,
+  // se respeta; si no, se baja dos octavas para archivos convertidos directamente desde MIDI.
+  const hasInstrumentTranspose=(osmd.Sheet?.Instruments||[]).some(inst=>Number(inst.Transpose)!==0);
+  if(osmd.Sheet&&!hasInstrumentTranspose)osmd.Sheet.Transpose=-24;
+  const meter=osmd.Sheet?.SourceMeasures?.[0]?.ActiveTimeSignature;
+  if(meter){document.getElementById('meterTop').textContent=meter.Numerator??4;document.getElementById('meterBottom').textContent=meter.Denominator??4;}
   osmd.render();
   scoreLoaded=true;scoreFileName=file.name;buildScoreTimeline();
   notationToggle.style.display='inline-flex';notationToggle.disabled=false;
