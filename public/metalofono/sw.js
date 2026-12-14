@@ -1,4 +1,4 @@
-const CACHE = 'metalofono-pwa-v25-musicxml-audio';
+const CACHE = 'metalofono-pwa-v26-musicxml-playback';
 const FILES = [
   './',
   './index.html',
