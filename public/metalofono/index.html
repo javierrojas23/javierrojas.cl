@@ -33,6 +33,8 @@ dialog{border:1px solid #657b88;border-radius:18px;padding:0;background:#f8fafb;
 </style>
 <style>
 /* Visor experimental de partitura y disposición horizontal dividida */
+.notation-layout{display:flex;align-items:stretch;min-width:0}.notation-fixed{flex:0 0 34px;background:#f7f8fa;z-index:2}.notation-fixed svg{display:block;width:34px;height:clamp(100px,19vh,170px)}.notation-scroll{flex:1;min-width:0;overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;scrollbar-width:thin}.notation-svg{display:block;height:clamp(100px,19vh,170px);min-width:100%}.split-mode .notation-fixed svg{height:calc(34dvh - 35px);min-height:70px}.split-mode .notation-svg{height:calc(34dvh - 35px);min-height:70px}
+
 #notationToggle{display:none}#notationPanel{display:none;background:#f7f8fa;color:#172b3a;border:1px solid #8ba0ad;border-radius:14px;padding:8px 10px;margin:8px 0;overflow:hidden}
 #notationPanel.visible{display:block}.notation-head{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:13px;font-weight:700;margin:0 2px 5px}.notation-scroll{overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;scrollbar-width:thin}.notation-svg{display:block;height:clamp(100px,19vh,170px);min-width:100%}.staff-note{transition:opacity .08s}.staff-note.active ellipse{fill:#e3a92f;stroke:#8b5b00;stroke-width:2.5}.staff-note.active{filter:drop-shadow(0 0 5px #e6ad35)}
 .app.split-mode{height:100dvh;max-width:none;overflow:auto;padding:4px 8px 6px;display:flex;flex-direction:column;gap:5px}.split-mode header{margin:0;min-height:34px}.split-mode .brand .logo{width:30px;height:30px;font-size:18px;border-radius:9px}.split-mode h1{font-size:18px}.split-mode .subtitle,.split-mode .pill,.split-mode .intro{display:none}.split-mode #notationPanel{height:34dvh;min-height:105px;margin:0;flex:0 0 34dvh;padding:5px 8px}.split-mode .notation-head{font-size:12px;margin-bottom:2px}.split-mode .notation-svg{height:calc(34dvh - 35px);min-height:70px}.split-mode .instrument{height:40dvh;min-height:130px;flex:0 0 40dvh;padding:5px 8px;border-radius:12px;display:flex;flex-direction:column;justify-content:center}.split-mode .instrument .wood{height:7px;flex:0 0 7px;margin-bottom:3px}.split-mode .keys-viewport{flex:1;min-height:0;padding:2px 2px 5px}.split-mode .board{height:100%;min-height:115px}.split-mode .controls,.split-mode .midi-controls{margin:0;gap:5px;flex:0 0 auto}.split-mode .control,.split-mode .action,.split-mode .midi-channel{padding:5px 7px;font-size:11px;border-radius:8px}.split-mode .midi-channel-label{font-size:10px}.split-mode .midi-name{font-size:10px;max-width:100px}.split-mode .status{font-size:10px;margin:0;min-height:12px}.split-mode footer{display:none}
@@ -41,7 +43,7 @@ dialog{border:1px solid #657b88;border-radius:18px;padding:0;background:#f8fafb;
 </style></head><body><div class="app" id="instrumentApp">
 <header><div class="brand"><div class="logo" aria-hidden="true">♫</div><div><h1>Metalófono</h1><div class="subtitle">Instrumento musical virtual</div></div></div><div class="pill">25 láminas · Cromático</div></header>
 <section class="intro"><h2>¡Toca y descubre los sonidos!</h2></section>
-<section id="notationPanel" aria-label="Partitura MIDI"><div class="notation-head"><span>𝄞 Partitura en reproducción</span><span id="notationChannel">Canal 1</span></div><div class="notation-scroll" id="notationScroll"><svg id="notationSvg" class="notation-svg" role="img" aria-label="Notas del canal MIDI seleccionado"></svg></div></section>
+<section id="notationPanel" aria-label="Partitura MIDI"><div class="notation-head"><span>𝄞 Partitura en reproducción</span><span id="notationChannel">Canal 1</span></div><div class="notation-layout"><div class="notation-fixed"><svg viewBox="0 0 48 150" aria-hidden="true"><text x="0" y="113" font-size="66" fill="#172b3a" font-family="serif">𝄞</text></svg></div><div class="notation-scroll" id="notationScroll"><svg id="notationSvg" class="notation-svg" role="img" aria-label="Partitura del canal MIDI seleccionado"></svg></div></div></section>
 <main class="instrument" aria-label="Metalófono cromático de 25 láminas"><div class="wood"></div><div class="keys-viewport" id="viewport"><div class="board" id="board"><div class="natural-row" id="naturals"></div><div class="accidental-row" id="accidentals"></div></div></div><div class="wood"></div></main>
 <section class="controls"><div class="control"><span aria-hidden="true">🔊</span><label for="volume">Volumen</label><input id="volume" type="range" min="0" max="100" value="72"><output id="volumeValue">72%</output></div>
 <div class="control"><button id="octaveDown" aria-label="Bajar una octava">−</button><span id="octaveLabel">Octava 0</span><button id="octaveUp" aria-label="Subir una octava">+</button></div>
@@ -139,26 +141,33 @@ function staffPitch(midiNote){
  return {written,octave,pc,letter,accidental,step};
 }
 function renderNotation(){
- const channel=Number(midiChannel.value),events=midiEvents.map((e,index)=>({...e,index})).filter(e=>e.channel===channel).sort((a,b)=>a.start-b.start);
+ const channel=Number(midiChannel.value),events=midiEvents.map((e,index)=>({...e,index})).filter(e=>e.channel===channel).sort((a,b)=>a.startBeat-b.startBeat);
  notationChannel.textContent='Canal '+(channel+1);notationSvg.innerHTML='';
+ const ts=midiEvents.timeSignature||{numerator:4,denominator:4},beatsPerBar=ts.numerator*4/ts.denominator;
  if(!events.length){notationSvg.setAttribute('viewBox','0 0 520 190');notationSvg.innerHTML='<text x="18" y="96" fill="#425866" font-size="14">No hay notas en el canal seleccionado.</text>';return;}
- const left=78,secondsScale=105,width=Math.max(560,Math.ceil(events[events.length-1].start*secondsScale+left+100)),height=190;
+ const left=14,beatScale=54,lastBeat=Math.max(...events.map(e=>e.startBeat+e.durationBeats)),bars=Math.max(1,Math.ceil((lastBeat+.01)/beatsPerBar)),width=Math.max(500,left+lastBeat*beatScale+100),height=190,bottom=132,stepSize=6,lines=[84,96,108,120,132];
  notationSvg.setAttribute('viewBox',`0 0 ${width} ${height}`);notationSvg.setAttribute('width',width);notationSvg.setAttribute('height',height);
- const lines=[84,96,108,120,132],bottom=132,stepSize=6;
  let svg='<rect width="100%" height="100%" fill="#f7f8fa"/>';
- lines.forEach(y=>svg+=`<line x1="54" y1="${y}" x2="${width-18}" y2="${y}" stroke="#526674" stroke-width="1.35"/>`);
- svg+='<text x="7" y="119" font-size="67" fill="#172b3a" font-family="serif">𝄞</text>';
- events.forEach(e=>{
-  const p=staffPitch(e.note),x=left+e.start*secondsScale,y=bottom-p.step*stepSize,duration=e.duration,filled=duration<1.25;
+ lines.forEach(y=>svg+=`<line x1="0" y1="${y}" x2="${width}" y2="${y}" stroke="#526674" stroke-width="1.35"/>`);
+ // Cifra indicadora de compás fija al inicio del sistema.
+ svg+=`<text x="5" y="105" font-size="18" font-weight="700" fill="#172b3a">${ts.numerator}</text><text x="5" y="124" font-size="18" font-weight="700" fill="#172b3a">${ts.denominator}</text>`;
+ // Barras de compás calculadas desde los pulsos MIDI.
+ for(let bar=1;bar<=bars;bar++){const x=left+bar*beatsPerBar*beatScale;svg+=`<line x1="${x}" y1="84" x2="${x}" y2="132" stroke="#172b3a" stroke-width="1.5"/>`;}
+ const restGlyph=dur=>dur>=3.5?'𝄻':dur>=1.75?'𝄼':dur>=.85?'𝄽':dur>=.4?'𝄾':'𝄿';
+ const sorted=events.slice();let cursor=0;
+ sorted.forEach(e=>{
+  const p=staffPitch(e.note),x=left+e.startBeat*beatScale,y=bottom-p.step*stepSize,duration=e.durationBeats,filled=duration<1.75;
   const stemUp=p.step<5,stemX=x+(stemUp?6:-6),stemEnd=y+(stemUp?-34:34);
-  svg+=`<g id="staff-note-${e.index}" class="staff-note" data-index="${e.index}"><title>${pitchSpelling(p.written)} escrita · ${pitchSpelling(e.note)} sonido · ${duration.toFixed(2)} s</title>`;
+  // Silencio cuando existe un intervalo real antes de la siguiente nota.
+  if(e.startBeat-cursor>.18){const gap=e.startBeat-cursor,rx=left+(cursor+Math.min(gap/2,.35))*beatScale;svg+=`<text x="${rx}" y="111" font-size="25" fill="#172b3a">${restGlyph(gap)}</text>`;}
+  svg+=`<g id="staff-note-${e.index}" class="staff-note" data-index="${e.index}"><title>${pitchSpelling(p.written)} escrita · ${pitchSpelling(e.note)} sonido · ${duration.toFixed(2)} pulsos</title>`;
   if(p.step<0){for(let n=-2;n>=p.step;n-=2)svg+=`<line x1="${x-11}" y1="${bottom-n*stepSize}" x2="${x+11}" y2="${bottom-n*stepSize}" stroke="#172b3a" stroke-width="1.35"/>`;}
   if(p.step>8){for(let n=10;n<=p.step;n+=2)svg+=`<line x1="${x-11}" y1="${bottom-n*stepSize}" x2="${x+11}" y2="${bottom-n*stepSize}" stroke="#172b3a" stroke-width="1.35"/>`;}
   if(p.accidental!==0)svg+=`<text x="${x-19}" y="${y+5}" font-size="17" fill="#172b3a">${p.accidental>0?'♯':'♭'}</text>`;
   svg+=`<ellipse cx="${x}" cy="${y}" rx="7.4" ry="5.2" transform="rotate(-18 ${x} ${y})" fill="${filled?'#172b3a':'none'}" stroke="#172b3a" stroke-width="1.8"/>`;
-  if(duration<3.2)svg+=`<path d="M${stemX} ${y} V${stemEnd}" stroke="#172b3a" stroke-width="1.8"/>`;
-  if(duration<0.48)svg+=`<path d="M${stemX} ${stemEnd} q${stemUp?15:-15} 8 ${stemUp?8:-8} 18" fill="none" stroke="#172b3a" stroke-width="2"/>`;
-  svg+='</g>';
+  if(duration<3.5)svg+=`<path d="M${stemX} ${y} V${stemEnd}" stroke="#172b3a" stroke-width="1.8"/>`;
+  if(duration<.5)svg+=`<path d="M${stemX} ${stemEnd} q${stemUp?15:-15} 8 ${stemUp?8:-8} 18" fill="none" stroke="#172b3a" stroke-width="2"/>`;
+  svg+='</g>';cursor=Math.max(cursor,e.startBeat+duration);
  });
  notationSvg.innerHTML=svg;
 }
@@ -176,7 +185,7 @@ function parseMidi(buffer){
  if(format>1)throw Error('Formato MIDI 2 no compatible. Usa MIDI tipo 0 o 1.');
  if(division&0x8000)throw Error('MIDI con división SMPTE no compatible; exporta con PPQ.');
  const ppq=division;if(!ppq)throw Error('Resolución PPQ MIDI no válida.');
- const raw=[],tempos=[{tick:0,us:500000}];
+ const raw=[],tempos=[{tick:0,us:500000}],timeSignatures=[{tick:0,numerator:4,denominator:4}];
  for(let t=0;t<trackCount;t++){
    if(tag()!=='MTrk')throw Error('Pista MIDI no válida.');
    const length=u32(),end=pos+length,state={i:pos};let tick=0,running=0;
@@ -186,6 +195,7 @@ function parseMidi(buffer){
      if(status===0xFF){
        const type=bytes[state.i++],n=readVLQ(bytes,state);
        if(type===0x51&&n===3){const us=(bytes[state.i]<<16)|(bytes[state.i+1]<<8)|bytes[state.i+2];tempos.push({tick,us});}
+       if(type===0x58&&n>=2){const numerator=bytes[state.i],denominator=2**bytes[state.i+1];if(numerator>0&&denominator>0)timeSignatures.push({tick,numerator,denominator});}
        state.i+=n;
      }else if(status===0xF0||status===0xF7){const n=readVLQ(bytes,state);state.i+=n;running=0;}
      else{
@@ -214,16 +224,17 @@ function parseMidi(buffer){
      // even when the MIDI file omitted the preceding Note Off.
      while(pending.length){
        const prior=pending.shift();
-       events.push({channel:e.channel,note:e.note,velocity:prior.velocity,program:prior.program,start:tempoAt(prior.tick),duration:Math.max(.035,tempoAt(e.tick)-tempoAt(prior.tick))});
+       events.push({channel:e.channel,note:e.note,velocity:prior.velocity,program:prior.program,start:tempoAt(prior.tick),duration:Math.max(.035,tempoAt(e.tick)-tempoAt(prior.tick)),startBeat:prior.tick/ppq,durationBeats:(e.tick-prior.tick)/ppq});
      }
      pending.push({tick:e.tick,velocity:e.velocity,program:programs[e.channel],channel:e.channel});
    }else if(active.has(key)&&active.get(key).length){
      const begin=active.get(key).shift();
-     events.push({channel:e.channel,note:e.note,velocity:begin.velocity,program:begin.program,start:tempoAt(begin.tick),duration:Math.max(.045,tempoAt(e.tick)-tempoAt(begin.tick))});
+     events.push({channel:e.channel,note:e.note,velocity:begin.velocity,program:begin.program,start:tempoAt(begin.tick),duration:Math.max(.045,tempoAt(e.tick)-tempoAt(begin.tick)),startBeat:begin.tick/ppq,durationBeats:(e.tick-begin.tick)/ppq});
    }
  }
- for(const [key,starts] of active){const [channel,note]=key.split(':').map(Number);for(const begin of starts)events.push({channel,note,velocity:begin.velocity,program:begin.program,start:tempoAt(begin.tick),duration:.3});}
+ for(const [key,starts] of active){const [channel,note]=key.split(':').map(Number);for(const begin of starts)events.push({channel,note,velocity:begin.velocity,program:begin.program,start:tempoAt(begin.tick),duration:.3,startBeat:begin.tick/ppq,durationBeats:.5});}
  events.sort((a,b)=>a.start-b.start);
+ events.timeSignature=timeSignatures.sort((a,b)=>a.tick-b.tick)[0]||{numerator:4,denominator:4};
  return events;
 }
 function matchingKey(note){return [...document.querySelectorAll('.key')].find(b=>Number(b.dataset.midi)+octaveShift*12===note)||null;}
