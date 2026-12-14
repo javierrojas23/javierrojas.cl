@@ -131,27 +131,33 @@ const midiInput=document.getElementById('midiFile'),midiLoad=document.getElement
 let midiEvents=[],midiTimers=[],midiPlaying=false,midiEndTimer=null,midiVisualTokens=new Map();
 let notationEnabled=false;
 const notationPanel=document.getElementById('notationPanel'),notationSvg=document.getElementById('notationSvg'),notationScroll=document.getElementById('notationScroll'),notationToggle=document.getElementById('notationToggle'),notationChannel=document.getElementById('notationChannel');
-function pitchSpelling(note){const names=['C','C♯','D','D♯','E','F','F♯','G','G♯','A','A♯','B'];return names[note%12]+'₍'+(Math.floor(note/12)-1)+'₎';}
+function pitchSpelling(note){const names=['Do','Do♯','Re','Re♯','Mi','Fa','Fa♯','Sol','Sol♯','La','La♯','Si'];return names[note%12]+' '+(Math.floor(note/12)-1);}
+function staffPitch(midiNote){
+ const written=midiNote-24,pc=written%12,octave=Math.floor(written/12)-1;
+ const naturalByPc=[0,0,1,1,2,3,3,4,4,5,5,6],naturalSemitone=[0,2,4,5,7,9,11];
+ const letter=naturalByPc[pc],accidental=pc-naturalSemitone[letter],step=(octave-4)*7+letter-2;
+ return {written,octave,pc,letter,accidental,step};
+}
 function renderNotation(){
  const channel=Number(midiChannel.value),events=midiEvents.map((e,index)=>({...e,index})).filter(e=>e.channel===channel).sort((a,b)=>a.start-b.start);
  notationChannel.textContent='Canal '+(channel+1);notationSvg.innerHTML='';
- if(!events.length){notationSvg.setAttribute('viewBox','0 0 520 150');notationSvg.innerHTML='<text x="18" y="76" fill="#425866" font-size="14">No hay notas en el canal seleccionado.</text>';return;}
- const width=Math.max(560,Math.ceil(events[events.length-1].start*105+180)),height=150;
+ if(!events.length){notationSvg.setAttribute('viewBox','0 0 520 190');notationSvg.innerHTML='<text x="18" y="96" fill="#425866" font-size="14">No hay notas en el canal seleccionado.</text>';return;}
+ const left=78,secondsScale=105,width=Math.max(560,Math.ceil(events[events.length-1].start*secondsScale+left+100)),height=190;
  notationSvg.setAttribute('viewBox',`0 0 ${width} ${height}`);notationSvg.setAttribute('width',width);notationSvg.setAttribute('height',height);
+ const lines=[84,96,108,120,132],bottom=132,stepSize=6;
  let svg='<rect width="100%" height="100%" fill="#f7f8fa"/>';
- [48,60,72,84,96].forEach(y=>svg+=`<line x1="54" y1="${y}" x2="${width-18}" y2="${y}" stroke="#526674" stroke-width="1.2"/>`);
- svg+='<text x="8" y="96" font-size="65" fill="#172b3a" font-family="serif">𝄞</text>';
- const letters=['C','D','E','F','G','A','B'],semitones=[0,2,4,5,7,9,11];
+ lines.forEach(y=>svg+=`<line x1="54" y1="${y}" x2="${width-18}" y2="${y}" stroke="#526674" stroke-width="1.35"/>`);
+ svg+='<text x="7" y="119" font-size="67" fill="#172b3a" font-family="serif">𝄞</text>';
  events.forEach(e=>{
-  const midi=e.note,oct=Math.floor(midi/12)-1,pc=midi%12,letterIndex=semitones.findIndex((v,i)=>i===6?pc===11:pc>=v&&pc<semitones[i+1]);
-  let li=letterIndex<0?0:letterIndex;const diatonic=oct*7+li,base=4*7+2, y=96-(diatonic-base)*6;
-  const x=72+e.start*105,sharp=[1,3,6,8,10].includes(pc),duration=e.duration;
-  const filled=duration<1.25,stemY=y-34;
-  svg+=`<g id="staff-note-${e.index}" class="staff-note" data-index="${e.index}"><title>${pitchSpelling(midi)} · ${duration.toFixed(2)} s</title>`;
-  if(sharp)svg+=`<text x="${x-18}" y="${y+5}" font-size="17" fill="#172b3a">♯</text>`;
-  svg+=`<ellipse cx="${x}" cy="${y}" rx="7" ry="5" transform="rotate(-18 ${x} ${y})" fill="${filled?'#172b3a':'none'}" stroke="#172b3a" stroke-width="1.8"/>`;
-  if(duration<3.2)svg+=`<path d="M${x+6} ${y-1} V${stemY}" stroke="#172b3a" stroke-width="1.8"/>`;
-  if(duration<0.48)svg+=`<path d="M${x+6} ${stemY} q18 8 9 18" fill="none" stroke="#172b3a" stroke-width="2"/>`;
+  const p=staffPitch(e.note),x=left+e.start*secondsScale,y=bottom-p.step*stepSize,duration=e.duration,filled=duration<1.25;
+  const stemUp=p.step<5,stemX=x+(stemUp?6:-6),stemEnd=y+(stemUp?-34:34);
+  svg+=`<g id="staff-note-${e.index}" class="staff-note" data-index="${e.index}"><title>${pitchSpelling(p.written)} escrita · ${pitchSpelling(e.note)} sonido · ${duration.toFixed(2)} s</title>`;
+  if(p.step<0){for(let n=-2;n>=p.step;n-=2)svg+=`<line x1="${x-11}" y1="${bottom-n*stepSize}" x2="${x+11}" y2="${bottom-n*stepSize}" stroke="#172b3a" stroke-width="1.35"/>`;}
+  if(p.step>8){for(let n=10;n<=p.step;n+=2)svg+=`<line x1="${x-11}" y1="${bottom-n*stepSize}" x2="${x+11}" y2="${bottom-n*stepSize}" stroke="#172b3a" stroke-width="1.35"/>`;}
+  if(p.accidental!==0)svg+=`<text x="${x-19}" y="${y+5}" font-size="17" fill="#172b3a">${p.accidental>0?'♯':'♭'}</text>`;
+  svg+=`<ellipse cx="${x}" cy="${y}" rx="7.4" ry="5.2" transform="rotate(-18 ${x} ${y})" fill="${filled?'#172b3a':'none'}" stroke="#172b3a" stroke-width="1.8"/>`;
+  if(duration<3.2)svg+=`<path d="M${stemX} ${y} V${stemEnd}" stroke="#172b3a" stroke-width="1.8"/>`;
+  if(duration<0.48)svg+=`<path d="M${stemX} ${stemEnd} q${stemUp?15:-15} 8 ${stemUp?8:-8} 18" fill="none" stroke="#172b3a" stroke-width="2"/>`;
   svg+='</g>';
  });
  notationSvg.innerHTML=svg;
