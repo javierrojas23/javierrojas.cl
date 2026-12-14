@@ -271,7 +271,7 @@ function setMidiVisual(button,token,on,durationMs=500){
 }
 function stopMidiPlayback(){
  midiTimers.forEach(clearTimeout);midiTimers=[];if(midiEndTimer)clearTimeout(midiEndTimer);
- midiPlaying=false;midiStop.disabled=true;midiPlay.disabled=!midiEvents.length;midiPlay.textContent='▶ Reproducir';
+ midiPlaying=false;midiStop.disabled=true;midiPlay.disabled=!(midiEvents.length||(window.getMusicXmlPlaybackEvents?.()||[]).length);midiPlay.textContent='▶ Reproducir';
  midiVisualTokens.forEach((tokens,button)=>button.classList.remove('midi-playing'));midiVisualTokens.clear();
  if(window.sfStopAll)window.sfStopAll();
 }
@@ -285,18 +285,22 @@ midiInput.addEventListener('change',async()=>{
  }catch(err){midiEvents=[];midiPlay.disabled=true;midiName.textContent='MIDI no válido';statusEl.textContent=err.message;}
 });
 midiChannel.addEventListener('change',()=>{window.dispatchEvent(new CustomEvent('metalofono:channel',{detail:{channel:Number(midiChannel.value)}}));statusEl.textContent=Number(midiChannel.value)===9?'El canal 10 está reservado para percusión General MIDI.':'Canal '+(Number(midiChannel.value)+1)+' seleccionado para el metalófono.';});
+window.addEventListener('metalofono:score-ready',()=>{midiPlay.disabled=!(midiEvents.length||(window.getMusicXmlPlaybackEvents?.()||[]).length);statusEl.textContent='MusicXML listo para reproducir directamente.';});
 midiPlay.addEventListener('click',async()=>{
- if(!midiEvents.length)return;
+ const scoreEvents=window.getMusicXmlPlaybackEvents?.()||[];
+ const usingScore=!midiEvents.length&&scoreEvents.length>0;
+ const playbackEvents=midiEvents.length?midiEvents:scoreEvents.map(ev=>({...ev,channel:Number(midiChannel.value)}));
+ if(!playbackEvents.length)return;
  stopMidiPlayback();midiPlaying=true;midiPlay.disabled=true;midiStop.disabled=false;midiPlay.textContent='♫ Preparando audio';window.dispatchEvent(new CustomEvent('metalofono:play-start'));
  const metalChannel=Number(midiChannel.value);
  try{
    await window.midiSoundfontInit();
    if(!midiPlaying)return;
-   midiPlay.textContent='♫ Reproduciendo';
+   midiPlay.textContent=usingScore?'♫ Reproduciendo MusicXML':'♫ Reproduciendo';
    // Programar Note Off y Note On juntos desde el inicio. En tiempos iguales,
    // liberar primero la nota anterior evita que un Note Off tardío sea descartado.
    const scheduled=[];
-   midiEvents.forEach((ev,index)=>{
+   playbackEvents.forEach((ev,index)=>{
      const token=index+'-'+ev.channel+'-'+ev.note;
      const isDrums=ev.channel===9,isMetal=!isDrums&&ev.channel===metalChannel;
      const button=isMetal?matchingKey(ev.note):null;
@@ -323,7 +327,7 @@ midiPlay.addEventListener('click',async()=>{
      },item.time*1000);
      midiTimers.push(timer);
    });
-   const last=Math.max(...midiEvents.map(e=>e.start+e.duration));
+   const last=Math.max(...playbackEvents.map(e=>e.start+e.duration));
    midiEndTimer=setTimeout(()=>{stopMidiPlayback();statusEl.textContent='Reproducción MIDI finalizada.';},last*1000+220);
  }catch(err){
    stopMidiPlayback();statusEl.textContent='No se pudo iniciar el motor SoundFont: '+(err?.message||err);
