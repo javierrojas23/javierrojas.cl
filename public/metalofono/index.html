@@ -329,7 +329,7 @@ midiPlay.addEventListener('click',async()=>{
        const program=isMetal?9:ev.program;
        window.sfNoteOn(ev.channel,ev.note,ev.velocity,program).catch(()=>{});
        if(isDrums)statusEl.textContent=`Percusión General MIDI · Canal 10 · Nota ${ev.note}`;
-       else if(isMetal){setMidiVisual(button,token,true,ev.duration*1000);statusEl.textContent=`Metalófono · Canal ${ev.channel+1} · Nota ${ev.note}`;if(notationEnabled)highlightNotation(index);}
+       else if(isMetal){setMidiVisual(button,token,true,ev.duration*1000);statusEl.textContent=`Metalófono · Canal ${ev.channel+1} · Nota ${ev.note}`;if(notationEnabled)highlightNotation(item.index);}
        else statusEl.textContent=`General MIDI · Canal ${ev.channel+1} · Programa ${ev.program+1}`;
      },item.time*1000);
      midiTimers.push(timer);
