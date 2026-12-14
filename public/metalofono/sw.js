@@ -1,4 +1,4 @@
-const CACHE = 'metalofono-pwa-v18-compases';
+const CACHE = 'metalofono-pwa-v19-silencios-svg';
 const FILES = [
   './',
   './index.html',
