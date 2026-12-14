@@ -51,7 +51,8 @@
     while(cursorIndex<best&&!osmd.cursor.Iterator.EndReached){osmd.cursor.next();cursorIndex++;}
     osmd.cursor.show();scrollCursorIntoView();
   }
-  function refreshChannel(){selectedChannel=Number(channelSelect.value);channelLabel.textContent='Canal '+(selectedChannel+1);window.dispatchEvent(new CustomEvent('metalofono:channel',{detail:{channel:selectedChannel}}));}
+  function refreshChannel(){selectedChannel=Number(channelSelect.value);channelLabel.textContent='Canal '+(selectedChannel+1);}
+  channelSelect.addEventListener('change',()=>{refreshChannel();window.dispatchEvent(new CustomEvent('metalofono:channel',{detail:{channel:selectedChannel}}));});
   async function loadScore(file){
     if(!file)return;
     try{
@@ -100,8 +101,7 @@
     toggleButton.setAttribute('aria-pressed',String(visible));
     if(visible&&osmd){osmd.render();buildScoreSteps();}
   });
-  channelSelect.addEventListener('change',refreshChannel);
-  window.addEventListener('metalofono:midi-loaded',e=>{
+    window.addEventListener('metalofono:midi-loaded',e=>{
     hasMidi=true;const events=e.detail?.events||[];
     status.textContent='MIDI cargado: '+events.length+' notas. '+(scoreReady?'Listo para sincronizar.':'Carga también el MusicXML correspondiente.');
   });
