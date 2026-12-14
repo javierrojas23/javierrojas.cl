@@ -1,7 +1,7 @@
 const CACHE = 'metalofono-pwa-v20-musicxml-osmd';
 const FILES = [
   './',
-  './index.html',\n  './vendor/opensheetmusicdisplay.min.js',
+  './index.html',\n  './vendor/opensheetmusicdisplay.min.js',\n  './vendor/OSMD-LICENSE.txt',
   './manual-instrucciones.png',
   './manifest.webmanifest',
   './icons/icon-192.png',
