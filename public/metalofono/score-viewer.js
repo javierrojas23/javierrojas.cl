@@ -26,7 +26,7 @@
   }
   function buildScoreSteps(){
     scoreSteps=[];cursorIndex=0;
-    const c=osmd.cursor;c.reset();
+    const c=osmd.cursor;c.reset();c.show();
     const it=c.Iterator;let guard=0;
     while(!it.EndReached&&guard++<100000){
       const t=it.CurrentEnrolledTimestamp;
@@ -36,7 +36,7 @@
       scoreSteps.push({beat,pitches});
       c.next();
     }
-    c.reset();c.hide();
+    c.reset();c.show();c.hide();
   }
   function advanceToMidiEvent(ev){
     if(!osmd?.cursor||!scoreSteps.length)return;
@@ -50,8 +50,11 @@
       if(cost<bestCost){bestCost=cost;best=i;}
       if(step.beat>beat+.5&&timeCost>bestCost)break;
     }
-    while(cursorIndex<best&&!osmd.cursor.Iterator.EndReached){osmd.cursor.next();cursorIndex++;}
-    osmd.cursor.show();scrollCursorIntoView();
+    const cursor=osmd.cursor;
+    if(cursorIndex>best){cursor.reset();cursorIndex=0;}
+    cursor.show();
+    while(cursorIndex<best&&!cursor.Iterator.EndReached){cursor.next();cursorIndex++;}
+    scrollCursorIntoView();
   }
   function refreshChannel(){selectedChannel=Number(channelSelect.value);channelLabel.textContent='Canal '+(selectedChannel+1);}
   channelSelect.addEventListener('change',()=>{refreshChannel();window.dispatchEvent(new CustomEvent('metalofono:channel',{detail:{channel:selectedChannel}}));});
@@ -113,7 +116,7 @@
   });
   window.addEventListener('metalofono:channel',refreshChannel);
   window.addEventListener('metalofono:score-ready',()=>{if(osmd?.cursor){osmd.cursor.reset();osmd.cursor.hide();cursorIndex=0;}});
-  window.addEventListener('metalofono:play-start',()=>{if(osmd?.cursor){osmd.cursor.reset();osmd.cursor.hide();cursorIndex=0;viewport.scrollLeft=0;}});
+  window.addEventListener('metalofono:play-start',()=>{if(osmd?.cursor){osmd.cursor.reset();osmd.cursor.show();cursorIndex=0;viewport.scrollLeft=0;}});
   window.addEventListener('pageshow',()=>{fileInput.value='';midiInput.value='';panel.classList.remove('ready');app.classList.remove('split-mode');toggleButton.hidden=true;toggleButton.textContent='Ver partitura';toggleButton.setAttribute('aria-pressed','false');scoreReady=false;hasMidi=false;scoreSteps=[];cursorIndex=0;scoreHost.innerHTML='';if(osmd){osmd=null;}if(midiName)midiName.textContent='Sin archivo MIDI';});
   refreshChannel();
 })();
