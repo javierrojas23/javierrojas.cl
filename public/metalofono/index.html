@@ -26,7 +26,7 @@ dialog{border:1px solid #657b88;border-radius:18px;padding:0;background:#f8fafb;
 @media(orientation:landscape) and (max-height:520px){.app{padding-top:5px}.intro{margin:4px 0 7px}.board{height:230px}.controls{margin-top:8px}.instrument{padding:8px 12px}}
 
 /* Visor de partitura profesional OSMD: MusicXML, SVG real y desplazamiento horizontal. */
-#notationToggle{display:none}.notation-panel{display:none;background:#f7f8fa;color:#172b3a;border:1px solid #8ba0ad;border-radius:14px;padding:7px 9px;margin:8px 0;overflow:hidden}
+.notation-panel{display:none;background:#f7f8fa;color:#172b3a;border:1px solid #8ba0ad;border-radius:14px;padding:7px 9px;margin:8px 0;overflow:hidden}
 .notation-panel.ready{display:block}.notation-head{display:flex;justify-content:space-between;align-items:center;font-size:13px;margin:0 3px 4px}
 .notation-viewport{height:clamp(115px,32vh,190px);overflow-x:auto;overflow-y:hidden;position:relative;scrollbar-width:thin;overscroll-behavior-x:contain}.notation-clef-fixed{position:sticky;float:left;left:0;top:0;z-index:5;width:74px;height:100%;margin-right:-74px;background:linear-gradient(#f7f8fa,#f7f8fa);display:flex;align-items:center;justify-content:center;font-family:serif;font-size:64px;color:#172b3a;pointer-events:none}.notation-clef-fixed:after{content:"";position:absolute;left:0;right:0;top:50%;height:44px;transform:translateY(-50%);background:repeating-linear-gradient(to bottom,transparent 0 8px,#687985 8px 9px,transparent 9px 10px)}.notation-clef-fixed{isolation:isolate}.notation-clef-fixed:before{content:"𝄞";position:relative;z-index:2;background:#f7f8fa}
 .notation-score{height:100%;min-width:100%;background:#f7f8fa}.notation-score svg{height:100%!important;width:auto!important;max-width:none!important;display:block}
@@ -63,7 +63,7 @@ dialog{border:1px solid #657b88;border-radius:18px;padding:0;background:#f8fafb;
   <input id="midiFile" type="file" accept=".mid,.midi,audio/midi,audio/x-midi" hidden>
   <input id="musicXmlFile" type="file" accept=".musicxml,.xml,.mxl" hidden>
   <button class="action" id="loadMusicXml" type="button">𝄞 Cargar MusicXML</button>
-  <button class="action" id="notationToggle" type="button" aria-pressed="true">Ocultar partitura</button>
+  <button class="action" id="notationToggle" type="button" aria-pressed="true" hidden>Ocultar partitura</button>
   <button class="action" id="loadMidi" type="button">♫ Cargar MIDI</button>
   <button class="action" id="playMidi" type="button" disabled>▶ Reproducir</button>
   <button class="action" id="stopMidi" type="button" disabled>■ Detener</button>
