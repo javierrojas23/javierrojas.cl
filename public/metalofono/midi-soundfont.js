@@ -6,7 +6,6 @@ let output = null;
 let initPromise = null;
 const SOUNDFONT_URL = "https://recursos.javierrojas.cl/metalofono/MuseScore_General.sf3";
 const channelPrograms = new Map();
-const noteGenerations = new Map();
 
 export async function initSoundFont() {
   if (synth) return synth;
@@ -47,17 +46,11 @@ export async function noteOn(channel, note, velocity, program = 0) {
       channelPrograms.set(channel, program);
     }
   }
-  const key = channel + ":" + note;
-  const generation = (noteGenerations.get(key) || 0) + 1;
-  noteGenerations.set(key, generation);
   engine.noteOn(channel, note, Math.max(1, Math.min(127, velocity)));
-  return generation;
 }
 
-export async function noteOff(channel, note, expectedGeneration) {
+export async function noteOff(channel, note) {
   if (!synth) return;
-  const key = channel + ":" + note;
-  if (expectedGeneration !== undefined && noteGenerations.get(key) !== expectedGeneration) return;
   synth.noteOff(channel, note);
 }
 
@@ -77,8 +70,8 @@ window.sfNoteOn = (channel, note, velocity, program) => noteOn(channel, note, ve
   });
 window.sfNoteOff = (channel, note, generation) => noteOff(channel, note, generation);
 window.sfPlayMetalNote = async (note) => {
-  const generation = await noteOn(0, note, 112, 9);
-  window.setTimeout(() => noteOff(0, note, generation), 1100);
+  await noteOn(0, note, 112, 9);
+  window.setTimeout(() => noteOff(0, note), 1100);
 };
 window.sfStopAll = stopAll;
 window.sfSetVolume = setVolume;
