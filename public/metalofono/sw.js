@@ -1,10 +1,7 @@
-const CACHE = 'metalofono-pwa-v27-identity-isolation';
+const CACHE = 'metalofono-pwa-v28-v13-restaurada';
 const FILES = [
   './',
   './index.html',
-  './score-viewer.js',
-  './vendor/opensheetmusicdisplay.min.js',
-  './vendor/OSMD-LICENSE.txt',
   './manual-instrucciones.png',
   './manifest.webmanifest',
   './icons/icon-192.png',
