@@ -1,0 +1,31 @@
+name: Validar Metalófono experimental
+
+on:
+  push:
+    branches:
+      - metalofono-partitura-experimental
+    paths:
+      - 'public/metalofono/**'
+      - 'scripts/copy-osmd.mjs'
+      - 'package.json'
+      - '.github/workflows/metalofono-experimental-check.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Install dependencies
+        run: npm install
+      - name: Build Astro site and prepare OSMD
+        run: npm run build
+      - name: Verify bundled OSMD asset
+        run: test -s dist/metalofono/vendor/opensheetmusicdisplay.min.js
