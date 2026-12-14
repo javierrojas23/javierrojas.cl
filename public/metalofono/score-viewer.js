@@ -24,19 +24,31 @@
       viewport.scrollTo({left:Math.max(0,viewport.scrollLeft+(r.left-v.left)-viewport.clientWidth*.55),behavior:'auto'});
     }
   }
+  let scorePlaybackEvents=[];
   function buildScoreSteps(){
-    scoreSteps=[];cursorIndex=0;
+    scoreSteps=[];scorePlaybackEvents=[];cursorIndex=0;
     const c=osmd.cursor;c.reset();c.show();
-    const it=c.Iterator;let guard=0;
+    const it=c.Iterator;let guard=0,elapsed=0,previousBeat=0,previousBpm=80;
     while(!it.EndReached&&guard++<100000){
       const t=it.CurrentEnrolledTimestamp;
       const beat=Number(t?.RealValue??t?.realValue??0)*4;
-      const notes=c.NotesUnderCursor().filter(n=>n&&!n.isRest());
-      const pitches=notes.map(n=>notePitchToMidi(n.Pitch?.ToStringShort?.(3))).filter(Number.isFinite);
+      const bpm=Number(it.CurrentBpm||it.CurrentMeasure?.TempoInBPM||80)||80;
+      if(guard>1)elapsed+=Math.max(0,beat-previousBeat)*60/previousBpm;
+      const notes=c.NotesUnderCursor();
+      const pitches=notes.filter(n=>n&&!n.isRest()).map(n=>notePitchToMidi(n.Pitch?.ToStringShort?.(3))).filter(Number.isFinite);
       scoreSteps.push({beat,pitches});
-      c.next();
+      for(const note of notes){
+        if(!note||note.isRest())continue;
+        const pitch=notePitchToMidi(note.Pitch?.ToStringShort?.(3));
+        if(!Number.isFinite(pitch))continue;
+        const length=Number(note.Length?.RealValue??note.Length?.realValue??0);
+        const duration=Math.max(.045,length*4*60/bpm);
+        scorePlaybackEvents.push({channel:0,note:pitch+24,velocity:100,program:9,start:elapsed,startBeat:beat,duration});
+      }
+      previousBeat=beat;previousBpm=bpm;c.next();
     }
     c.reset();c.show();c.hide();
+    window.getMusicXmlPlaybackEvents=()=>scorePlaybackEvents.slice();
   }
   function advanceToMidiEvent(ev){
     if(!osmd?.cursor||!scoreSteps.length)return;
@@ -90,7 +102,7 @@
       toggleButton.hidden=false;toggleButton.textContent='Ocultar partitura';
       toggleButton.setAttribute('aria-pressed','true');
       status.textContent='Partitura cargada. '+scoreSteps.length+' posiciones musicales. Canal '+(selectedChannel+1)+'.';
-      if(hasMidi)window.dispatchEvent(new CustomEvent('metalofono:score-ready'));
+      window.dispatchEvent(new CustomEvent('metalofono:score-ready',{detail:{events:scorePlaybackEvents.length}}));
     }catch(err){
       scoreReady=false;panel.classList.remove('ready');app.classList.remove('split-mode');
       status.textContent='No se pudo abrir el MusicXML: '+(err?.message||err);
