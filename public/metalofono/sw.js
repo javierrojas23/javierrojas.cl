@@ -1,7 +1,10 @@
-const CACHE = 'metalofono-pwa-v15-manual';
+const CACHE = 'metalofono-pwa-v24-midi-score-fix';
 const FILES = [
   './',
   './index.html',
+  './score-viewer.js',
+  './vendor/opensheetmusicdisplay.min.js',
+  './vendor/OSMD-LICENSE.txt',
   './manual-instrucciones.png',
   './manifest.webmanifest',
   './icons/icon-192.png',
