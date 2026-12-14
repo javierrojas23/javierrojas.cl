@@ -257,24 +257,34 @@ midiPlay.addEventListener('click',async()=>{
    await window.midiSoundfontInit();
    if(!midiPlaying)return;
    midiPlay.textContent='♫ Reproduciendo';
+   // Programar Note Off y Note On juntos desde el inicio. En tiempos iguales,
+   // liberar primero la nota anterior evita que un Note Off tardío sea descartado.
+   const scheduled=[];
    midiEvents.forEach((ev,index)=>{
      const token=index+'-'+ev.channel+'-'+ev.note;
-     const startTimer=setTimeout(()=>{
+     const isDrums=ev.channel===9,isMetal=!isDrums&&ev.channel===metalChannel;
+     const button=isMetal?matchingKey(ev.note):null;
+     scheduled.push({time:ev.start,priority:1,type:'on',ev,index,token,button});
+     scheduled.push({time:ev.start+Math.max(0.025,ev.duration),priority:0,type:'off',ev,index,token,button});
+   });
+   scheduled.sort((a,b)=>a.time-b.time||a.priority-b.priority||a.index-b.index);
+   scheduled.forEach(item=>{
+     const timer=setTimeout(()=>{
        if(!midiPlaying)return;
-       const isDrums=ev.channel===9,isMetal=!isDrums&&ev.channel===metalChannel,button=isMetal?matchingKey(ev.note):null;
+       const {ev,token,button}=item;
+       if(item.type==='off'){
+         window.sfNoteOff(ev.channel,ev.note);
+         if(button)setMidiVisual(button,token,false);
+         return;
+       }
+       const isDrums=ev.channel===9,isMetal=!isDrums&&ev.channel===metalChannel;
        const program=isMetal?9:ev.program;
-       const voicePromise=window.sfNoteOn(ev.channel,ev.note,ev.velocity,program);
+       window.sfNoteOn(ev.channel,ev.note,ev.velocity,program).catch(()=>{});
        if(isDrums)statusEl.textContent=`Percusión General MIDI · Canal 10 · Nota ${ev.note}`;
        else if(isMetal){setMidiVisual(button,token,true,ev.duration*1000);statusEl.textContent=`Metalófono · Canal ${ev.channel+1} · Nota ${ev.note}`;}
        else statusEl.textContent=`General MIDI · Canal ${ev.channel+1} · Programa ${ev.program+1}`;
-       const off=setTimeout(()=>{
-         if(!midiPlaying)return;
-         voicePromise.then(generation=>window.sfNoteOff(ev.channel,ev.note,generation)).catch(()=>{});
-         if(button)setMidiVisual(button,token,false);
-       },Math.max(25,ev.duration*1000));
-       midiTimers.push(off);
-     },ev.start*1000);
-     midiTimers.push(startTimer);
+     },item.time*1000);
+     midiTimers.push(timer);
    });
    const last=Math.max(...midiEvents.map(e=>e.start+e.duration));
    midiEndTimer=setTimeout(()=>{stopMidiPlayback();statusEl.textContent='Reproducción MIDI finalizada.';},last*1000+220);
