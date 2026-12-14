@@ -169,7 +169,7 @@ async function loadMusicXmlFile(file){
 function renderNotation(){
  notationChannel.textContent='Canal '+(Number(midiChannel.value)+1);
  if(!scoreLoaded){notationSvg.innerHTML='<p class="notation-placeholder">Carga un archivo MusicXML o MXL para visualizar la partitura.</p>';return;}
- buildScoreTimeline();
+ osmd.render();buildScoreTimeline();
 }
 function highlightNotation(ev){
  if(!scoreLoaded||!osmd?.cursor||!scoreTimeline.length)return;
@@ -180,9 +180,9 @@ function highlightNotation(ev){
   if(scoreTimeline[i].beat>targetBeat+.5)break;
  }
  if(bestDelta>.45)return;
- const cursor=osmd.cursor;cursor.reset();
- for(let i=0;i<best&&!cursor.Iterator.EndReached;i++)cursor.next();
- cursor.show();scoreCursorIndex=best;
+ const cursor=osmd.cursor;
+ while(scoreCursorIndex<best&&!cursor.Iterator.EndReached){cursor.next();scoreCursorIndex++;}
+ cursor.show();
  const el=cursor.cursorElement;if(el){const r=el.getBoundingClientRect(),box=notationScroll.getBoundingClientRect();if(r.right>box.right-65||r.left<box.left+65)notationScroll.scrollTo({left:Math.max(0,notationScroll.scrollLeft+(r.left-box.left)-box.width*.48),behavior:'smooth'});}
 }
 musicXmlLoad.addEventListener('click',()=>musicXmlInput.click());
