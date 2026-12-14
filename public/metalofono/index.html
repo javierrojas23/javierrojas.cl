@@ -28,7 +28,7 @@ dialog{border:1px solid #657b88;border-radius:18px;padding:0;background:#f8fafb;
 {"imports":{"spessasynth_lib":"./vendor/spessasynth_lib/dist/index.js","spessasynth_core":"./vendor/spessasynth_core/dist/index.js","fflate":"./vendor/fflate/esm/browser.js","stb-vorbis":"./vendor/stb-vorbis/dist/index.js"}}
 </script>
 <style>
-.key.midi-playing{animation:midiDimmer var(--midi-duration,500ms) linear forwards;filter:brightness(1.55) saturate(1.25);box-shadow:inset 0 0 0 3px #fff9,0 0 24px #fff9,0 6px 8px #0007}
+.key.midi-playing,.key.playing{animation:midiDimmer var(--midi-duration,500ms) linear forwards;filter:brightness(1.55) saturate(1.25);box-shadow:inset 0 0 0 3px #fff9,0 0 24px #fff9,0 6px 8px #0007}
 @keyframes midiDimmer{0%{filter:brightness(1.7) saturate(1.35);box-shadow:inset 0 0 0 3px #fff,0 0 30px #fff; }100%{filter:brightness(1.08) saturate(1.05);box-shadow:inset 0 0 0 1px #ffffff66,0 0 5px #ffffff44,0 6px 8px #0007}}
 </style>
 </head><body><div class="app">
@@ -78,8 +78,19 @@ naturalMidis.forEach((m,i)=>addKey(m,false,naturalsEl,i));accidentalMidis.forEac
 function refreshAll(){document.querySelectorAll('.key').forEach(refreshKey);document.getElementById('octaveLabel').textContent=`Octava ${octaveShift>0?'+':''}${octaveShift}`;document.getElementById('enharmonicButton').textContent=accidentalMode==='sharp'?'♯ Sostenidos':'♭ Bemoles';document.getElementById('keyboardToggle').setAttribute('aria-pressed',String(keyboardMode));document.getElementById('board').classList.toggle('keyboard-mode',keyboardMode);document.getElementById('keyboardSettingState').textContent=keyboardMode?'QWERTY activo':'Táctil'}
 function initAudio(){if(!audioCtx){const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return false;audioCtx=new AC();master=audioCtx.createGain();master.gain.value=volume;master.connect(audioCtx.destination)}if(audioCtx.state==='suspended')audioCtx.resume();return true}
 function triggerTone(midi,button=null,highlightMs=170,source='touch'){
+ // La iluminación es independiente del motor de audio: debe funcionar
+ // igual con MuseScore SF3, el sintetizador local y el teclado QWERTY.
+ if(button){
+   button.style.setProperty('--midi-duration',Math.max(35,highlightMs)+'ms');
+   button.classList.remove('playing');
+   void button.offsetWidth;
+   button.classList.add('playing');
+   clearTimeout(button._keyGlowTimer);
+   button._keyGlowTimer=setTimeout(()=>button.classList.remove('playing'),highlightMs);
+ }
  if(source!=='midi'&&window.sfPlayMetalNote){
    window.sfPlayMetalNote(midi).catch(err=>{statusEl.textContent='No se pudo iniciar MuseScore SF3: '+err.message;});
+   if(source==='touch')statusEl.textContent=`Nota: ${labelFor(midi,button?.dataset.acc==='1')}`;
    return;
  }
  if(!initAudio()){statusEl.textContent='Este navegador no permite reproducir audio.';return}
@@ -99,7 +110,6 @@ function triggerTone(midi,button=null,highlightMs=170,source='touch'){
  noise.buffer=buf;filter.type='bandpass';filter.frequency.value=5200;filter.Q.value=.8;
  ng.gain.setValueAtTime(.12,now);ng.gain.exponentialRampToValueAtTime(.0001,now+.024);
  noise.connect(filter);filter.connect(ng);ng.connect(master);noise.start(now);
- if(button){button.classList.add('playing');setTimeout(()=>button.classList.remove('playing'),highlightMs);}
  if(source==='touch')statusEl.textContent=`Nota: ${labelFor(midi,button?.dataset.acc==='1')}`;
 }
 function playNote(m,b){triggerTone(m+octaveShift*12,b,170,'touch')}
@@ -221,14 +231,13 @@ function setMidiVisual(button,token,on,durationMs=500){
  if(!midiVisualTokens.has(button))midiVisualTokens.set(button,new Set());
  const tokens=midiVisualTokens.get(button);
  if(on){
-   const retrigger=tokens.size>0;
    tokens.add(token);
    button.style.setProperty('--midi-duration',Math.max(35,durationMs)+'ms');
-   if(retrigger){
-     button.classList.remove('midi-playing');
-     const flashGap=setTimeout(()=>{if(midiVisualTokens.get(button)?.size)button.classList.add('midi-playing');},38);
-     midiTimers.push(flashGap);
-   }else button.classList.add('midi-playing');
+   // Reiniciar explícitamente la animación en cada Note On, incluso si
+   // la misma tecla sigue activa por una nota anterior.
+   button.classList.remove('midi-playing');
+   void button.offsetWidth;
+   button.classList.add('midi-playing');
  }else{
    tokens.delete(token);
    if(!tokens.size){button.classList.remove('midi-playing');button.style.removeProperty('--midi-duration');midiVisualTokens.delete(button);}
