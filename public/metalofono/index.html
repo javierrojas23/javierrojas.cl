@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="es"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#172b3a"><meta name="description" content="Metalófono cromático virtual de 25 láminas con distribución realista y colores configurables.">
+<meta name="theme-color" content="#172b3a"><meta name="application-name" content="Metalófono"><meta name="apple-mobile-web-app-title" content="Metalófono"><meta name="description" content="Metalófono cromático virtual de 25 láminas con distribución realista y colores configurables.">
 <link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./icons/icon-192.png"><link rel="apple-touch-icon" href="./icons/icon-192.png">
 <title>Metalófono · LDM</title>
 <style>
@@ -339,5 +339,5 @@ document.getElementById('octaveDown').addEventListener('click',()=>{octaveShift=
 document.getElementById('enharmonicButton').addEventListener('click',()=>{accidentalMode=accidentalMode==='sharp'?'flat':'sharp';refreshAll()});document.getElementById('keyboardToggle').addEventListener('click',()=>{keyboardMode=!keyboardMode;refreshAll()});
 const dlg=document.getElementById('settings');document.getElementById('settingsButton').addEventListener('click',()=>dlg.showModal());document.getElementById('closeSettings').addEventListener('click',()=>dlg.close());dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});document.getElementById('palette').addEventListener('change',e=>{palette=e.target.value;refreshAll()});
 const manualDialog=document.getElementById('manualDialog');document.getElementById('manualButton').addEventListener('click',()=>manualDialog.showModal());document.getElementById('closeManual').addEventListener('click',()=>manualDialog.close());manualDialog.addEventListener('click',e=>{if(e.target===manualDialog)manualDialog.close();});
-document.getElementById('notationPanel').classList.remove('ready');document.getElementById('notationToggle').hidden=true;document.getElementById('instrumentApp').classList.remove('split-mode');document.getElementById('musicXmlFile').value='';midiInput.value='';midiName.textContent='Sin archivo MIDI';refreshAll();if('serviceWorker'in navigator&&location.protocol!=='file:')addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').then(()=>statusEl.textContent='Listo para tocar.').catch(()=>{}));
+document.getElementById('notationPanel').classList.remove('ready');document.getElementById('notationToggle').hidden=true;document.getElementById('instrumentApp').classList.remove('split-mode');document.getElementById('musicXmlFile').value='';midiInput.value='';midiName.textContent='Sin archivo MIDI';refreshAll();if('serviceWorker'in navigator&&location.protocol!=='file:')addEventListener('load',()=>navigator.serviceWorker.register('/metalofono/sw.js',{scope:'/metalofono/'}).then(()=>statusEl.textContent='Listo para tocar.').catch(()=>{}));
 </script><script src="./score-viewer.js"></script><script type="module" src="./midi-soundfont.js"></script></body></html>
