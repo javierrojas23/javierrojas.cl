@@ -8,11 +8,6 @@
 :root{color-scheme:dark;--bg:#101e29;--ink:#f4f7f8;--muted:#a9bac4;--accent:#f2c66d;--wood1:#c18c58;--wood2:#68452e}
 *{box-sizing:border-box}html,body{margin:0;min-height:100%;background:radial-gradient(ellipse at 50% -10%,#294658 0%,var(--bg) 60%);color:var(--ink);font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
 body{padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}.app{max-width:1500px;margin:auto;padding:18px clamp(10px,2.8vw,34px) 26px}
-#welcome{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;padding:24px}
-#welcome img{display:block;width:min(100%,1100px);height:auto;border:1px solid #66899a;border-radius:18px;box-shadow:0 18px 55px #0008}
-#welcome button{border:1px solid #f8d88c;border-radius:16px;padding:14px 30px;background:linear-gradient(180deg,#ffe5a0,#dba94f);color:#182d3a;font:700 18px system-ui;cursor:pointer;box-shadow:0 7px 20px #0005}
-#welcome button:focus-visible{outline:3px solid white;outline-offset:4px}
-.app{display:none}
 header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}.brand{display:flex;align-items:center;gap:12px}.logo{width:44px;height:44px;border-radius:14px;background:linear-gradient(145deg,#f7d98d,#b9853d);display:grid;place-items:center;color:#1b2b35;font-size:24px}h1{font-size:clamp(22px,4vw,32px);margin:0}.subtitle{color:var(--muted);font-size:13px;margin-top:3px}.pill{border:1px solid #607887;border-radius:999px;padding:7px 11px;color:#dce7eb;font-size:12px;white-space:nowrap}
 .intro{text-align:center;margin:12px 0 17px}.intro h2{font-size:clamp(18px,3vw,24px);margin:0}.instrument{background:linear-gradient(180deg,#233b4b,#172936);border:1px solid #496171;border-radius:22px;padding:clamp(10px,1.8vw,20px);box-shadow:0 22px 55px #0005}
 wood{} .wood{height:13px;border-radius:8px;background:linear-gradient(180deg,#d0a06d,var(--wood1) 28%,var(--wood2) 82%,#39291f);box-shadow:inset 0 2px 3px #ffffff35,0 4px 8px #0007;margin:0 0 7px}
@@ -34,15 +29,15 @@ dialog{border:1px solid #657b88;border-radius:18px;padding:0;background:#f8fafb;
 </script>
 <style>
 .key.midi-playing,.key.playing{animation:midiDimmer var(--midi-duration,500ms) linear forwards;filter:brightness(1.55) saturate(1.25);box-shadow:inset 0 0 0 3px #fff9,0 0 24px #fff9,0 6px 8px #0007}
-@keyframes midiDimmer{0%{filter:brightness(1.7) saturate(1.35);box-shadow:inset 0 0 0 3px #fff,0 0 30px #fff; }100%{filter:brightness(1.08) saturate(1.05);box-shadow:inset 0 0 0 1px #ffffff66,0 0 5px #ffffff44,0 6px 8px #0007}}
+#manualDialog{width:min(96vw,1200px);max-width:1200px;max-height:92vh;padding:12px;border:1px solid #7897a7;border-radius:18px;background:#102533;color:#fff;box-shadow:0 24px 80px #000b}#manualDialog::backdrop{background:rgba(3,12,20,.76);backdrop-filter:blur(7px)}#manualDialog .manualHead{display:flex;justify-content:flex-end;padding:2px 2px 10px}#manualDialog .manualClose{border:1px solid #829aa8;border-radius:10px;padding:8px 14px;background:#284557;color:#fff;font-weight:700;cursor:pointer}#manualDialog img{display:block;width:100%;height:auto;max-height:calc(92vh - 70px);object-fit:contain;border-radius:10px}@keyframes midiDimmer{0%{filter:brightness(1.7) saturate(1.35);box-shadow:inset 0 0 0 3px #fff,0 0 30px #fff; }100%{filter:brightness(1.08) saturate(1.05);box-shadow:inset 0 0 0 1px #ffffff66,0 0 5px #ffffff44,0 6px 8px #0007}}
 </style>
-</head><body><section id="welcome" aria-label="Bienvenida y manual de instrucciones"><img src="./manual-instrucciones.svg" alt="Manual de instrucciones del metalófono con explicación de sus herramientas y recomendación de usar el canal MIDI 1 para la melodía."><button id="startInstrument" type="button">Comenzar a tocar ♫</button></section><div class="app" id="instrumentApp">
+</head><body><div class="app" id="instrumentApp">
 <header><div class="brand"><div class="logo" aria-hidden="true">♫</div><div><h1>Metalófono</h1><div class="subtitle">Instrumento musical virtual</div></div></div><div class="pill">25 láminas · Cromático</div></header>
 <section class="intro"><h2>¡Toca y descubre los sonidos!</h2></section>
 <main class="instrument" aria-label="Metalófono cromático de 25 láminas"><div class="wood"></div><div class="keys-viewport" id="viewport"><div class="board" id="board"><div class="natural-row" id="naturals"></div><div class="accidental-row" id="accidentals"></div></div></div><div class="wood"></div></main>
 <section class="controls"><div class="control"><span aria-hidden="true">🔊</span><label for="volume">Volumen</label><input id="volume" type="range" min="0" max="100" value="72"><output id="volumeValue">72%</output></div>
 <div class="control"><button id="octaveDown" aria-label="Bajar una octava">−</button><span id="octaveLabel">Octava 0</span><button id="octaveUp" aria-label="Subir una octava">+</button></div>
-<button class="action" id="enharmonicButton" type="button">♯ Sostenidos</button><button class="action" id="settingsButton" type="button">⚙ Colores</button><button class="action" id="keyboardToggle" type="button" aria-pressed="false">⌨ Teclado QWERTY</button></section>
+<button class="action" id="enharmonicButton" type="button">♯ Sostenidos</button><button class="action" id="settingsButton" type="button">⚙ Colores</button><button class="action" id="keyboardToggle" type="button" aria-pressed="false">⌨ Teclado QWERTY</button><button class="action" id="manualButton" type="button">📖 Manual de instrucciones</button></section>
 <section class="midi-controls" aria-label="Reproducción MIDI">
   <input id="midiFile" type="file" accept=".mid,.midi,audio/midi,audio/x-midi" hidden>
   <button class="action" id="loadMidi" type="button">♫ Cargar MIDI</button>
@@ -52,6 +47,7 @@ dialog{border:1px solid #657b88;border-radius:18px;padding:0;background:#f8fafb;
   <span id="midiName" class="midi-name">Sin archivo MIDI</span>
 </section>
 <div class="status" id="status" aria-live="polite">Toca una lámina para escuchar su nota.</div><footer>Metalófono · Recurso musical educativo</footer></div>
+<dialog id="manualDialog" aria-label="Manual de instrucciones"><div class="manualHead"><button class="manualClose" id="closeManual" type="button">✕ Cerrar</button></div><img src="./manual-instrucciones.png" alt="Manual de instrucciones original del metalófono."></dialog>
 <dialog id="settings"><div class="modal-head"><span>Configuración</span><button class="close" id="closeSettings" aria-label="Cerrar">×</button></div>
 <div class="setting"><div><strong>Sistema de colores</strong><small>Selecciona la correspondencia cromática.</small></div><select id="palette"><option value="ldm">Boomwhackers (LDM)</option><option value="musicacolores">Música en Colores (Estela Cabezas)</option><option value="chroma">Boomwhackers (Chroma-Notes)</option><option value="mono">Monocromático</option></select></div>
 <div class="setting"><div><strong>Vista de teclado</strong><small>Mostrar las teclas QWERTY sobre las láminas (computador).</small></div><span id="keyboardSettingState">Táctil</span></div>
@@ -311,6 +307,6 @@ document.getElementById('volume').addEventListener('input',e=>{volume=Number(e.t
 document.getElementById('octaveDown').addEventListener('click',()=>{octaveShift=Math.max(-2,octaveShift-1);refreshAll()});document.getElementById('octaveUp').addEventListener('click',()=>{octaveShift=Math.min(2,octaveShift+1);refreshAll()});
 document.getElementById('enharmonicButton').addEventListener('click',()=>{accidentalMode=accidentalMode==='sharp'?'flat':'sharp';refreshAll()});document.getElementById('keyboardToggle').addEventListener('click',()=>{keyboardMode=!keyboardMode;refreshAll()});
 const dlg=document.getElementById('settings');document.getElementById('settingsButton').addEventListener('click',()=>dlg.showModal());document.getElementById('closeSettings').addEventListener('click',()=>dlg.close());dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});document.getElementById('palette').addEventListener('change',e=>{palette=e.target.value;refreshAll()});
-document.getElementById('startInstrument').addEventListener('click',()=>{document.getElementById('welcome').hidden=true;document.getElementById('instrumentApp').style.display='block';window.scrollTo(0,0);});
+const manualDialog=document.getElementById('manualDialog');document.getElementById('manualButton').addEventListener('click',()=>manualDialog.showModal());document.getElementById('closeManual').addEventListener('click',()=>manualDialog.close());manualDialog.addEventListener('click',e=>{if(e.target===manualDialog)manualDialog.close();});
 refreshAll();if('serviceWorker'in navigator&&location.protocol!=='file:')addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').then(()=>statusEl.textContent='Listo para tocar.').catch(()=>{}));
 </script><script type="module" src="./midi-soundfont.js"></script></body></html>
