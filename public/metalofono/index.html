@@ -19,7 +19,7 @@ wood{} .wood{height:13px;border-radius:8px;background:linear-gradient(180deg,#d0
 .key.natural{height:var(--natural-height);width:100%;align-self:end;z-index:1}.key.acc{position:relative;top:0;left:auto;grid-row:1;width:35%;height:var(--acc-height);justify-self:center;z-index:4;border-radius:7px 7px 10px 10px;padding-bottom:9px;pointer-events:auto;box-shadow:inset 0 2px 4px #ffffff65,inset 0 -8px 12px #0003,0 7px 10px #0009}
 .key .shine{position:absolute;top:7px;left:25%;width:50%;height:3px;border-radius:50%;background:#fff9;filter:blur(1px)}.key .note{font-weight:850;font-size:clamp(10px,1.05vw,14px);white-space:nowrap}.key .oct{font-size:10px;opacity:.9;margin-top:3px}.kbd{display:none;position:static;transform:none;align-self:center;margin:0 0 5px;padding:2px 6px;border:1px solid #ffffff80;border-radius:6px;background:#18232dcc;font-size:11px;font-weight:700;line-height:1.25;text-shadow:none;order:2}.key .note{order:3}.key .oct{order:4}.keyboard-mode .kbd{display:block}.keyboard-mode .key{padding-bottom:12px}.key.acc .note{font-size:clamp(9px,.9vw,12px)}.key.acc .kbd{margin-bottom:4px}
 .manual{margin:24px auto 0;max-width:1200px}.manual img{display:block;width:100%;height:auto;border:1px solid #496b7a;border-radius:18px;box-shadow:0 14px 36px #0005}.controls{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:9px;margin:16px auto 0}.control,.action{display:flex;align-items:center;gap:9px;background:#203746;border:1px solid #496171;border-radius:13px;padding:9px 12px;color:var(--ink);font-size:13px}.action{cursor:pointer}.action:active{transform:translateY(1px);background:#2c4a5d}.control button{border:0;background:transparent;color:var(--ink);font-size:20px;cursor:pointer;padding:0 4px}input[type=range]{width:100px;accent-color:var(--accent)}#volumeValue{min-width:34px;text-align:right;color:var(--muted)}.action[aria-pressed=true]{background:#36566a;border-color:#91b2c3}
-.midi-controls{display:flex;align-items:center;justify-content:center;gap:9px;flex-wrap:wrap;margin:10px auto 0}.midi-name{font-size:12px;color:var(--muted);max-width:260px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.midi-channel-label{font-size:12px;color:var(--muted)}.midi-channel{background:#203746;color:var(--ink);border:1px solid #496171;border-radius:10px;padding:9px 10px;font:inherit;font-size:13px}.action:disabled{opacity:.42;cursor:not-allowed}.key .kbd{z-index:2}.keyboard-mode .key{justify-content:flex-end}\n.status{text-align:center;color:#b7c8d0;font-size:12px;margin-top:12px;min-height:18px}footer{text-align:center;color:#8196a2;font-size:11px;margin:16px 0 0}
+.midi-controls{display:flex;align-items:center;justify-content:center;gap:9px;flex-wrap:wrap;margin:10px auto 0}.midi-name{font-size:12px;color:var(--muted);max-width:260px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.midi-channel-label{font-size:12px;color:var(--muted)}.midi-channel{background:#203746;color:var(--ink);border:1px solid #496171;border-radius:10px;padding:9px 10px;font:inherit;font-size:13px}.action:disabled{opacity:.42;cursor:not-allowed}.key .kbd{z-index:2}.keyboard-mode .key{justify-content:flex-end}\n[hidden]{display:none!important}.status{text-align:center;color:#b7c8d0;font-size:12px;margin-top:12px;min-height:18px}footer{text-align:center;color:#8196a2;font-size:11px;margin:16px 0 0}
 dialog{border:1px solid #657b88;border-radius:18px;padding:0;background:#f8fafb;color:#273640;width:min(92vw,500px);max-height:90vh;box-shadow:0 24px 80px #0009}dialog::backdrop{background:#0008;backdrop-filter:blur(3px)}.modal-head{display:flex;align-items:center;justify-content:space-between;padding:17px 20px;border-bottom:1px solid #dce3e7;font-size:20px;font-weight:700}.close{border:0;background:transparent;color:#5a6870;font-size:27px;cursor:pointer}.setting{display:flex;align-items:center;justify-content:space-between;gap:15px;padding:15px 20px;border-bottom:1px solid #e2e7ea;font-size:15px}.setting small{display:block;color:#66757d;font-size:11px;margin-top:3px}.setting select,.setting input[type=color]{border:1px solid #b9c4ca;border-radius:8px;background:#fff;color:#273640;padding:9px;max-width:220px}.palette-preview{display:flex;gap:4px;margin-top:7px}.palette-preview i{display:block;width:17px;height:17px;border-radius:4px}.modal-note{padding:13px 20px;color:#65747c;font-size:12px}
 @media(hover:hover) and (pointer:fine){#keyboardToggle{display:flex}}
 @media(max-width:700px){.app{padding:12px 8px 20px}.pill{font-size:10px;padding:6px 8px}.intro{margin:10px 0 13px}.board{width:1080px;height:280px}.natural-row{grid-template-columns:repeat(15,68px);gap:4px}.key.natural{height:var(--natural-height)}.key.acc{width:48px}.key .note{font-size:12px}.instrument{border-radius:17px}.controls{gap:7px}.control,.action{padding:9px 10px}}
@@ -28,7 +28,7 @@ dialog{border:1px solid #657b88;border-radius:18px;padding:0;background:#f8fafb;
 /* Visor de partitura profesional OSMD: MusicXML, SVG real y desplazamiento horizontal. */
 .notation-panel{display:none;background:#f7f8fa;color:#172b3a;border:1px solid #8ba0ad;border-radius:14px;padding:7px 9px;margin:8px 0;overflow:hidden}
 .notation-panel.ready{display:block}.notation-head{display:flex;justify-content:space-between;align-items:center;font-size:13px;margin:0 3px 4px}
-.notation-viewport{height:clamp(115px,32vh,190px);overflow-x:auto;overflow-y:hidden;position:relative;scrollbar-width:thin;overscroll-behavior-x:contain}.notation-clef-fixed{position:sticky;float:left;left:0;top:0;z-index:5;width:74px;height:100%;margin-right:-74px;background:linear-gradient(#f7f8fa,#f7f8fa);display:flex;align-items:center;justify-content:center;font-family:serif;font-size:64px;color:#172b3a;pointer-events:none}.notation-clef-fixed:after{content:"";position:absolute;left:0;right:0;top:50%;height:44px;transform:translateY(-50%);background:repeating-linear-gradient(to bottom,transparent 0 8px,#687985 8px 9px,transparent 9px 10px)}.notation-clef-fixed{isolation:isolate}.notation-clef-fixed:before{content:"𝄞";position:relative;z-index:2;background:#f7f8fa}
+.notation-viewport{height:clamp(115px,32vh,190px);overflow-x:auto;overflow-y:hidden;position:relative;scrollbar-width:thin;overscroll-behavior-x:contain}.notation-panel [hidden],.app [hidden]{display:none!important}
 .notation-score{height:100%;min-width:100%;background:#f7f8fa}.notation-score svg{height:100%!important;width:auto!important;max-width:none!important;display:block}
 .notation-status{font-size:11px;color:#536775;padding:2px 4px 0;min-height:14px}
 .app.split-mode{height:100dvh;max-width:none;overflow:auto;padding:4px 8px 6px;display:flex;flex-direction:column;gap:5px}
@@ -52,7 +52,7 @@ dialog{border:1px solid #657b88;border-radius:18px;padding:0;background:#f8fafb;
 <section class="intro"><h2>¡Toca y descubre los sonidos!</h2></section>
 <section id="notationPanel" class="notation-panel" aria-label="Partitura MusicXML">
  <div class="notation-head"><strong>𝄞 Partitura en reproducción</strong><span id="notationChannel">Canal 1</span></div>
- <div class="notation-viewport" id="notationViewport"><div class="notation-clef-fixed" aria-hidden="true"></div><div id="notationScore" class="notation-score"></div></div>
+ <div class="notation-viewport" id="notationViewport"><div id="notationScore" class="notation-score"></div></div>
  <div id="notationStatus" class="notation-status">Carga un archivo MusicXML para visualizar la partitura.</div>
 </section>
 <main class="instrument" aria-label="Metalófono cromático de 25 láminas"><div class="wood"></div><div class="keys-viewport" id="viewport"><div class="board" id="board"><div class="natural-row" id="naturals"></div><div class="accidental-row" id="accidentals"></div></div></div><div class="wood"></div></main>
@@ -195,19 +195,19 @@ function parseMidi(buffer){
      // even when the MIDI file omitted the preceding Note Off.
      while(pending.length){
        const prior=pending.shift();
-       events.push({channel:e.channel,note:e.note,velocity:prior.velocity,program:prior.program,start:tempoAt(prior.tick),duration:Math.max(.035,tempoAt(e.tick)-tempoAt(prior.tick))});
+       events.push({channel:e.channel,note:e.note,velocity:prior.velocity,program:prior.program,start:tempoAt(prior.tick),startBeat:prior.tick/ppq,duration:Math.max(.035,tempoAt(e.tick)-tempoAt(prior.tick))});
      }
      pending.push({tick:e.tick,velocity:e.velocity,program:programs[e.channel],channel:e.channel});
    }else if(active.has(key)&&active.get(key).length){
      const begin=active.get(key).shift();
-     events.push({channel:e.channel,note:e.note,velocity:begin.velocity,program:begin.program,start:tempoAt(begin.tick),duration:Math.max(.045,tempoAt(e.tick)-tempoAt(begin.tick))});
+     events.push({channel:e.channel,note:e.note,velocity:begin.velocity,program:begin.program,start:tempoAt(begin.tick),startBeat:begin.tick/ppq,duration:Math.max(.045,tempoAt(e.tick)-tempoAt(begin.tick))});
    }
  }
- for(const [key,starts] of active){const [channel,note]=key.split(':').map(Number);for(const begin of starts)events.push({channel,note,velocity:begin.velocity,program:begin.program,start:tempoAt(begin.tick),duration:.3});}
+ for(const [key,starts] of active){const [channel,note]=key.split(':').map(Number);for(const begin of starts)events.push({channel,note,velocity:begin.velocity,program:begin.program,start:tempoAt(begin.tick),startBeat:begin.tick/ppq,duration:.3});}
  events.sort((a,b)=>a.start-b.start);
  return events;
 }
-function matchingKey(note){return [...document.querySelectorAll('.key')].find(b=>Number(b.dataset.midi)+octaveShift*12===note)||null;}
+function matchingKey(note){const keys=[...document.querySelectorAll('.key')];for(const pitch of [note,note+24,note-24]){const found=keys.find(b=>Number(b.dataset.midi)+octaveShift*12===pitch);if(found)return found;}return null;}
 function gmTone(note,velocity,program,channel){
  if(channel===9){gmDrum(note,velocity);return;}
  if(!initAudio())return;
@@ -277,7 +277,7 @@ function stopMidiPlayback(){
 }
 midiLoad.addEventListener('click',()=>midiInput.click());
 midiInput.addEventListener('change',async()=>{
- const file=midiInput.files?.[0];if(!file)return;stopMidiPlayback();
+ const file=midiInput.files?.[0];if(!file)return;midiInput.value='';stopMidiPlayback();
  try{midiEvents=parseMidi(await file.arrayBuffer());midiName.textContent=file.name;midiName.title=file.name;midiPlay.disabled=!midiEvents.length;midiStop.disabled=true;
    const channelCounts=[...new Set(midiEvents.map(e=>e.channel+1))].sort((a,b)=>a-b).join(', ');
    window.dispatchEvent(new CustomEvent('metalofono:midi-loaded',{detail:{events:midiEvents}}));
@@ -287,7 +287,7 @@ midiInput.addEventListener('change',async()=>{
 midiChannel.addEventListener('change',()=>{window.dispatchEvent(new CustomEvent('metalofono:channel',{detail:{channel:Number(midiChannel.value)}}));statusEl.textContent=Number(midiChannel.value)===9?'El canal 10 está reservado para percusión General MIDI.':'Canal '+(Number(midiChannel.value)+1)+' seleccionado para el metalófono.';});
 midiPlay.addEventListener('click',async()=>{
  if(!midiEvents.length)return;
- stopMidiPlayback();midiPlaying=true;midiPlay.disabled=true;midiStop.disabled=false;midiPlay.textContent='♫ Preparando audio';
+ stopMidiPlayback();midiPlaying=true;midiPlay.disabled=true;midiStop.disabled=false;midiPlay.textContent='♫ Preparando audio';window.dispatchEvent(new CustomEvent('metalofono:play-start'));
  const metalChannel=Number(midiChannel.value);
  try{
    await window.midiSoundfontInit();
@@ -316,7 +316,7 @@ midiPlay.addEventListener('click',async()=>{
        const isDrums=ev.channel===9,isMetal=!isDrums&&ev.channel===metalChannel;
        const program=isMetal?9:ev.program;
        window.sfNoteOn(ev.channel,ev.note,ev.velocity,program).catch(()=>{});
-       if(isMetal)window.dispatchEvent(new CustomEvent('metalofono:note',{detail:{event:ev,index}}));
+       if(isMetal)window.dispatchEvent(new CustomEvent('metalofono:note',{detail:{event:ev,index,button}}));
         if(isDrums)statusEl.textContent=`Percusión General MIDI · Canal 10 · Nota ${ev.note}`;
        else if(isMetal){setMidiVisual(button,token,true,ev.duration*1000);statusEl.textContent=`Metalófono · Canal ${ev.channel+1} · Nota ${ev.note}`;}
        else statusEl.textContent=`General MIDI · Canal ${ev.channel+1} · Programa ${ev.program+1}`;
@@ -335,5 +335,5 @@ document.getElementById('octaveDown').addEventListener('click',()=>{octaveShift=
 document.getElementById('enharmonicButton').addEventListener('click',()=>{accidentalMode=accidentalMode==='sharp'?'flat':'sharp';refreshAll()});document.getElementById('keyboardToggle').addEventListener('click',()=>{keyboardMode=!keyboardMode;refreshAll()});
 const dlg=document.getElementById('settings');document.getElementById('settingsButton').addEventListener('click',()=>dlg.showModal());document.getElementById('closeSettings').addEventListener('click',()=>dlg.close());dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});document.getElementById('palette').addEventListener('change',e=>{palette=e.target.value;refreshAll()});
 const manualDialog=document.getElementById('manualDialog');document.getElementById('manualButton').addEventListener('click',()=>manualDialog.showModal());document.getElementById('closeManual').addEventListener('click',()=>manualDialog.close());manualDialog.addEventListener('click',e=>{if(e.target===manualDialog)manualDialog.close();});
-refreshAll();if('serviceWorker'in navigator&&location.protocol!=='file:')addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').then(()=>statusEl.textContent='Listo para tocar.').catch(()=>{}));
+document.getElementById('notationPanel').classList.remove('ready');document.getElementById('notationToggle').hidden=true;document.getElementById('instrumentApp').classList.remove('split-mode');document.getElementById('musicXmlFile').value='';midiInput.value='';midiName.textContent='Sin archivo MIDI';refreshAll();if('serviceWorker'in navigator&&location.protocol!=='file:')addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').then(()=>statusEl.textContent='Listo para tocar.').catch(()=>{}));
 </script><script src="./score-viewer.js"></script><script type="module" src="./midi-soundfont.js"></script></body></html>
