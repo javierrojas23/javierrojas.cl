@@ -23,9 +23,13 @@ export async function initSoundFont() {
     await synth.soundBankManager.addSoundBank(soundFont, "musescore-general");
     await synth.isReady;
     output = context.createGain();
-    output.gain.value = Number(document.getElementById("volume")?.value || 75) / 100;
+    output.gain.value = Number(document.getElementById("volume")?.value || 72) / 100;
     synth.connect(output);
     output.connect(context.destination);
+    // Fijar el canal de las láminas en el programa GM 10: Glockenspiel
+    // (índice cero-basado 9) antes de permitir la primera nota.
+    synth.programChange(0, 9);
+    channelPrograms.set(0, 9);
     window.dispatchEvent(new CustomEvent("soundfont-ready"));
     return synth;
   })().catch(error => {
@@ -75,3 +79,13 @@ window.sfPlayMetalNote = async (note) => {
 };
 window.sfStopAll = stopAll;
 window.sfSetVolume = setVolume;
+
+// Avisar al instrumento principal cuando el módulo ya puede recibir notas.
+// El banco se precarga al abrir la aplicación, pero el AudioContext permanece
+// suspendido hasta la primera interacción del usuario cuando el navegador lo exige.
+window.dispatchEvent(new Event("soundfont-module-ready"));
+initSoundFont().catch(error => {
+  console.error("No se pudo precargar MuseScore General SF3:", error);
+  const status = document.getElementById("status");
+  if (status) status.textContent = "No se pudo preparar Glockenspiel: " + error.message;
+});
