@@ -1,7 +1,7 @@
-const CACHE = 'metalofono-pwa-v19-silencios-svg';
+const CACHE = 'metalofono-pwa-v20-musicxml-osmd';
 const FILES = [
   './',
-  './index.html',
+  './index.html',\n  './vendor/opensheetmusicdisplay.min.js',
   './manual-instrucciones.png',
   './manifest.webmanifest',
   './icons/icon-192.png',
