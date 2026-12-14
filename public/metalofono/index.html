@@ -151,7 +151,8 @@ function renderNotation(){
  lines.forEach(y=>svg+=`<line x1="0" y1="${y}" x2="${width}" y2="${y}" stroke="#526674" stroke-width="1.35"/>`);
  // Cifra indicadora de compás fija al inicio del sistema.
  svg+=`<text x="5" y="105" font-size="18" font-weight="700" fill="#172b3a">${ts.numerator}</text><text x="5" y="124" font-size="18" font-weight="700" fill="#172b3a">${ts.denominator}</text>`;
- // Barras de compás calculadas desde los pulsos MIDI.
+ // Barra inicial y barras de compás calculadas desde los pulsos MIDI.
+ svg+='<line x1="0" y1="84" x2="0" y2="132" stroke="#172b3a" stroke-width="1.5"/>';
  for(let bar=1;bar<=bars;bar++){const x=left+bar*beatsPerBar*beatScale;svg+=`<line x1="${x}" y1="84" x2="${x}" y2="132" stroke="#172b3a" stroke-width="1.5"/>`;}
  const restGlyph=dur=>dur>=3.5?'𝄻':dur>=1.75?'𝄼':dur>=.85?'𝄽':dur>=.4?'𝄾':'𝄿';
  const sorted=events.slice();let cursor=0;
