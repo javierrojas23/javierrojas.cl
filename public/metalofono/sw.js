@@ -1,4 +1,4 @@
-const CACHE = 'metalofono-pwa-v28-v13-restaurada';
+const CACHE = 'metalofono-pwa-v29-glockenspiel-preload';
 const FILES = [
   './',
   './index.html',

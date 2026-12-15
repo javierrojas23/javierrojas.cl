@@ -89,9 +89,17 @@ function triggerTone(midi,button=null,highlightMs=170,source='touch'){
    clearTimeout(button._keyGlowTimer);
    button._keyGlowTimer=setTimeout(()=>button.classList.remove('playing'),highlightMs);
  }
- if(source!=='midi'&&window.sfPlayMetalNote){
-   window.sfPlayMetalNote(midi).catch(err=>{statusEl.textContent='No se pudo iniciar MuseScore SF3: '+err.message;});
-   if(source==='touch')statusEl.textContent=`Nota: ${labelFor(midi,button?.dataset.acc==='1')}`;
+ if(source!=='midi'){
+   if(window.sfPlayMetalNote){
+     window.sfPlayMetalNote(midi).then(()=>{
+       if(source==='touch')statusEl.textContent=`Nota: ${labelFor(midi,button?.dataset.acc==='1')}`;
+     }).catch(err=>{statusEl.textContent='No se pudo iniciar MuseScore SF3: '+err.message;});
+   }else{
+     statusEl.textContent='Preparando el instrumento Glockenspiel...';
+     window.addEventListener('soundfont-module-ready',()=>{
+       window.sfPlayMetalNote?.(midi).catch(err=>{statusEl.textContent='No se pudo iniciar MuseScore SF3: '+err.message;});
+     },{once:true});
+   }
    return;
  }
  if(!initAudio()){statusEl.textContent='Este navegador no permite reproducir audio.';return}
