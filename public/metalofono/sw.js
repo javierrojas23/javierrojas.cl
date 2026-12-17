@@ -1,4 +1,4 @@
-const CACHE = 'metalofono-pwa-v30-v38-musicxml';
+const CACHE = 'metalofono-pwa-v31-v38-production';
 const FILES = [
   './',
   './index.html',
