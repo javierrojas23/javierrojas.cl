@@ -112,6 +112,7 @@ window.addEventListener('soundfont-error',e=>{
  loaderRetry.textContent='Reintentar carga';loaderStatus.textContent='No se pudo cargar el sintetizador: '+(e.detail?.message||'Error desconocido.');
  loaderValue.textContent='—';loaderBar.style.width='0%';statusEl.textContent='Error al preparar Glockenspiel.';
 });
+document.getElementById('soundfontModule').addEventListener('error',()=>window.dispatchEvent(new CustomEvent('soundfont-error',{detail:{message:'No se pudo cargar el módulo del sintetizador.'}})));
 loaderRetry.addEventListener('click',async()=>{
  loaderRetry.disabled=true;loaderRetry.textContent='Reintentando...';setSoundfontProgress({percent:0,message:'Reintentando la carga de MuseScore General SF3...'});
  try{await window.midiSoundfontInit();}catch(error){/* El evento soundfont-error informa el fallo en pantalla. */}
@@ -343,4 +344,4 @@ document.getElementById('enharmonicButton').addEventListener('click',()=>{accide
 const dlg=document.getElementById('settings');document.getElementById('settingsButton').addEventListener('click',()=>dlg.showModal());document.getElementById('closeSettings').addEventListener('click',()=>dlg.close());dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});document.getElementById('palette').addEventListener('change',e=>{palette=e.target.value;refreshAll()});
 const manualDialog=document.getElementById('manualDialog');document.getElementById('manualButton').addEventListener('click',()=>manualDialog.showModal());document.getElementById('closeManual').addEventListener('click',()=>manualDialog.close());manualDialog.addEventListener('click',e=>{if(e.target===manualDialog)manualDialog.close();});
 refreshAll();if('serviceWorker'in navigator&&location.protocol!=='file:')addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').then(()=>statusEl.textContent='Listo para tocar.').catch(()=>{}));
-</script><script type="module" src="./midi-soundfont.js"></script></body></html>
+</script><script type="module" id="soundfontModule" src="./midi-soundfont.js"></script></body></html>
