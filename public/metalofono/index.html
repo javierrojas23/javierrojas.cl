@@ -182,6 +182,35 @@ body.mobile-device.portrait-mode #instrumentApp{visibility:hidden}
 #soundfontRetry[hidden]{display:none}
 @keyframes loaderPulse{from{opacity:.45}to{opacity:1}}
 .key:disabled{cursor:wait;opacity:.72;filter:saturate(.65)}
+
+/* Diseño móvil compacto: láminas naturales y alteradas alineadas arriba,
+   con alteradas más cortas, como en la referencia del usuario. */
+@media(pointer:coarse) and (max-width:1366px){
+ .board{height:280px!important}
+ .natural-row,.accidental-row{
+  top:0!important;bottom:0!important;
+  grid-template-columns:repeat(15,68px)!important;
+  gap:4px!important;align-items:start!important;
+ }
+ .key.natural{
+  height:var(--natural-height)!important;
+  transform:none!important;transform-origin:top!important;
+ }
+ .key.acc{
+  height:var(--acc-height)!important;
+  width:48px!important;align-self:start!important;
+  transform:none!important;transform-origin:top!important;
+  padding-bottom:5px;
+ }
+ .key.natural:active,.key.natural.playing,.key.natural.midi-playing,
+ .key.acc:active,.key.acc.playing,.key.acc.midi-playing{
+  transform:translateY(4px)!important;
+ }
+}
+@media(pointer:coarse) and (orientation:landscape) and (max-width:1366px){
+ .board{height:245px!important}
+}
+
 </style><script type="importmap">
 {"imports":{"spessasynth_lib":"./vendor/spessasynth_lib/dist/index.js","spessasynth_core":"./vendor/spessasynth_core/dist/index.js","fflate":"./vendor/fflate/esm/browser.js","stb-vorbis":"./vendor/stb-vorbis/dist/index.js"}}
 </script>
