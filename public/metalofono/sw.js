@@ -1,4 +1,4 @@
-const CACHE = 'metalofono-pwa-v29-glockenspiel-preload';
+const CACHE = 'metalofono-pwa-v30-experimental-sf3-loader';
 const FILES = [
   './',
   './index.html',
