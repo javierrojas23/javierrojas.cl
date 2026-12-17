@@ -1,8 +1,6 @@
 (() => {
   const app=document.getElementById('instrumentApp');
   const panel=document.getElementById('notationPanel');
-  const fileInput=document.getElementById('musicXmlFile');
-  const loadButton=document.getElementById('loadMusicXml');
   const toggleButton=document.getElementById('notationToggle');
   const viewport=document.getElementById('notationViewport');
   const scoreHost=document.getElementById('notationScore');
@@ -25,6 +23,89 @@
     }
   }
   let scorePlaybackEvents=[];
+  let musicXmlPlaybackEvents=[];
+  function parseMusicXmlPlayback(xml){
+    const doc=new DOMParser().parseFromString(xml,'application/xml');
+    if(doc.querySelector('parsererror'))throw new Error('MusicXML no válido para extraer los canales MIDI.');
+    const metadata=new Map();
+    doc.querySelectorAll('part-list > score-part').forEach((part,index)=>{
+      const id=part.getAttribute('id'),midi=part.querySelector('midi-instrument');
+      const channel=Number(midi?.querySelector('midi-channel')?.textContent||index+1)-1;
+      const program=Number(midi?.querySelector('midi-program')?.textContent||1)-1;
+      const transpose=part.querySelector('transpose');
+      const semitones=Number(transpose?.querySelector('chromatic')?.textContent||0)+12*Number(transpose?.querySelector('octave-change')?.textContent||0);
+      metadata.set(id,{channel:Math.max(0,Math.min(15,channel)),program:Math.max(0,Math.min(127,program)),semitones});
+    });
+    const all=[];
+    [...doc.documentElement.children].filter(el=>el.localName==='part').forEach((part,index)=>{
+      const meta=metadata.get(part.getAttribute('id'))||{channel:index%16,program:0,semitones:0};
+      let divisions=1,measureStart=0;
+      const raw=[],tempos=[{beat:0,bpm:80}];
+      [...part.children].filter(el=>el.localName==='measure').forEach(measure=>{
+        let cursor=0,maxCursor=0,previousNoteStart=0;
+        for(const child of [...measure.children]){
+          const tag=child.localName;
+          if(tag==='attributes'){
+            const d=Number(child.querySelector('divisions')?.textContent);if(d>0)divisions=d;
+            const tr=child.querySelector('transpose');
+            if(tr)meta.semitones=Number(tr.querySelector('chromatic')?.textContent||0)+12*Number(tr.querySelector('octave-change')?.textContent||0);
+          }else if(tag==='backup'||tag==='forward'){
+            cursor+=(tag==='backup'?-1:1)*Number(child.querySelector('duration')?.textContent||0)/divisions;
+            maxCursor=Math.max(maxCursor,cursor);
+          }else if(tag==='direction'||tag==='sound'){
+            const bpm=Number(child.getAttribute('tempo')||child.querySelector('sound')?.getAttribute('tempo')||child.querySelector('per-minute')?.textContent||0);
+            if(bpm>0)tempos.push({beat:measureStart+cursor,bpm});
+          }else if(tag==='note'){
+            const duration=Number(child.querySelector('duration')?.textContent||0)/divisions;
+            const chord=!!child.querySelector('chord'),start=chord?previousNoteStart:cursor;
+            if(!chord)previousNoteStart=cursor;
+            const pitch=child.querySelector('pitch');
+            if(pitch){
+              const step=pitch.querySelector('step')?.textContent,octave=Number(pitch.querySelector('octave')?.textContent),alter=Number(pitch.querySelector('alter')?.textContent||0);
+              const pcs={C:0,D:2,E:4,F:5,G:7,A:9,B:11};
+              if(pcs[step]!==undefined&&Number.isFinite(octave)){
+                const tieTypes=[...child.querySelectorAll('tie,notations tied')].map(t=>t.getAttribute('type'));
+                raw.push({
+                  channel:meta.channel,program:meta.program,
+                  note:(octave+1)*12+pcs[step]+alter+meta.semitones,
+                  velocity:100,startBeat:measureStart+start,
+                  durationBeats:Math.max(.03,duration),
+                  voice:child.querySelector('voice')?.textContent||'1',
+                  staff:child.querySelector('staff')?.textContent||'1',
+                  tieStart:tieTypes.includes('start'),tieStop:tieTypes.includes('stop')
+                });
+              }
+            }
+            if(!chord)cursor+=duration;maxCursor=Math.max(maxCursor,cursor);
+          }
+        }
+        measureStart+=maxCursor;
+      });
+      // Unir las notas ligadas: una ligadura de prolongación no debe
+      // volver a atacar el sonido al cruzar una barra de compás.
+      raw.sort((a,b)=>a.startBeat-b.startBeat);
+      const merged=[],pendingTies=new Map();
+      for(const ev of raw){
+        const key=[ev.channel,ev.program,ev.note,ev.voice,ev.staff].join(':');
+        const previous=pendingTies.get(key);
+        if(ev.tieStop&&previous&&Math.abs(previous.startBeat+previous.durationBeats-ev.startBeat)<0.001){
+          previous.durationBeats+=ev.durationBeats;
+          previous.tieStart=ev.tieStart;
+          if(!ev.tieStart)pendingTies.delete(key);
+          continue;
+        }
+        const clean={...ev};
+        delete clean.tieStart;delete clean.tieStop;
+        merged.push(clean);
+        if(ev.tieStart)pendingTies.set(key,clean);
+        else pendingTies.delete(key);
+      }
+      tempos.sort((a,b)=>a.beat-b.beat);
+      const secondsAt=beat=>{let seconds=0,last=0,bpm=80;for(const t of tempos){if(t.beat>beat)break;seconds+=(t.beat-last)*60/bpm;last=t.beat;bpm=t.bpm;}return seconds+Math.max(0,beat-last)*60/bpm;};
+      merged.forEach(ev=>all.push({...ev,start:secondsAt(ev.startBeat),duration:Math.max(.045,secondsAt(ev.startBeat+ev.durationBeats)-secondsAt(ev.startBeat))}));
+    });
+    return all.sort((a,b)=>a.start-b.start);
+  }
   function buildScoreSteps(){
     scoreSteps=[];scorePlaybackEvents=[];cursorIndex=0;
     const c=osmd.cursor;c.reset();c.show();
@@ -36,7 +117,7 @@
       if(guard>1)elapsed+=Math.max(0,beat-previousBeat)*60/previousBpm;
       const notes=c.NotesUnderCursor();
       const pitches=notes.filter(n=>n&&!n.isRest()).map(n=>notePitchToMidi(n.Pitch?.ToStringShort?.(3))).filter(Number.isFinite);
-      scoreSteps.push({beat,pitches});
+      scoreSteps.push({beat,pitches,time:elapsed});
       for(const note of notes){
         if(!note||note.isRest())continue;
         const pitch=notePitchToMidi(note.Pitch?.ToStringShort?.(3));
@@ -49,6 +130,7 @@
     }
     c.reset();c.show();c.hide();
     window.getMusicXmlPlaybackEvents=()=>scorePlaybackEvents.slice();
+    window.getMusicXmlScoreTimeline=()=>scoreSteps.map((step,index)=>({index,time:step.time}));
   }
   function advanceToMidiEvent(ev){
     if(!osmd?.cursor||!scoreSteps.length)return;
@@ -74,8 +156,38 @@
     }
     scrollCursorIntoView();
   }
+  function advanceToScoreIndex(index){
+    if(!osmd?.cursor||!scoreSteps.length)return;
+    const target=Math.max(0,Math.min(scoreSteps.length-1,Number(index)||0));
+    const cursor=osmd.cursor;
+    if(cursorIndex>target){cursor.reset();cursorIndex=0;}
+    cursor.show();
+    while(cursorIndex<target&&!cursor.Iterator.EndReached){cursor.next();cursorIndex++;}
+    lastHighlightedNotes.forEach(el=>el.classList.remove('musicxml-current-note'));
+    lastHighlightedNotes=[];
+    if(typeof cursor.GNotesUnderCursor==='function'){
+      lastHighlightedNotes=cursor.GNotesUnderCursor().map(note=>note.getSVGGElement?.()).filter(Boolean);
+      lastHighlightedNotes.forEach(el=>el.classList.add('musicxml-current-note'));
+    }
+    scrollCursorIntoView();
+  }
   function refreshChannel(){selectedChannel=Number(channelSelect.value);channelLabel.textContent='Canal '+(selectedChannel+1);}
   channelSelect.addEventListener('change',()=>{refreshChannel();window.dispatchEvent(new CustomEvent('metalofono:channel',{detail:{channel:selectedChannel}}));});
+  async function readMusicXmlFile(file){
+    const extension=(file.name.split('.').pop()||'').toLowerCase();
+    if(extension!=='mxl') return await file.text();
+    const {unzipSync,strFromU8}=await import('./vendor/fflate/esm/browser.js');
+    const archive=unzipSync(new Uint8Array(await file.arrayBuffer()));
+    const containerBytes=archive['META-INF/container.xml'];
+    let xmlPath='';
+    if(containerBytes){
+      const container=new DOMParser().parseFromString(strFromU8(containerBytes),'application/xml');
+      xmlPath=container.querySelector('rootfile')?.getAttribute('full-path')||'';
+    }
+    const xmlBytes=(xmlPath&&archive[xmlPath])||Object.entries(archive).find(([path])=>/\.xml$/i.test(path)&&!path.startsWith('META-INF/'))?.[1];
+    if(!xmlBytes) throw new Error('El archivo MXL no contiene una partitura MusicXML reconocible.');
+    return strFromU8(xmlBytes);
+  }
   async function loadScore(file){
     if(!file)return;
     try{
@@ -89,6 +201,7 @@
           cursorsOptions:[{type:0,color:'#e6ad35',alpha:.38,follow:false}]
         });
         osmd.OnXMLRead=(xml)=>{
+          musicXmlPlaybackEvents=parseMusicXmlPlayback(xml);
           const doc=new DOMParser().parseFromString(xml,'application/xml');
           if(doc.querySelector('parsererror'))return xml;
           const hasWrittenTransposition=doc.querySelector('transpose');
@@ -101,24 +214,29 @@
           return new XMLSerializer().serializeToString(doc);
         };
       }
-      await osmd.load(file);
+      const xml=await readMusicXmlFile(file);
+      if(!xml||!xml.trim())throw new Error('El archivo está vacío o no se pudo leer desde Archivos. Descárgalo primero en el iPhone e inténtalo nuevamente.');
+      await osmd.load(xml);
       osmd.render();
       buildScoreSteps();
-      scoreReady=true;panel.classList.add('ready');app.classList.add('split-mode');
+      viewport.scrollTop=0;viewport.scrollLeft=0;
+      scoreReady=true;panel.classList.add('ready');panel.classList.remove('collapsed');app.classList.add('split-mode');
       toggleButton.hidden=false;toggleButton.textContent='Ocultar partitura';
       toggleButton.setAttribute('aria-pressed','true');
       status.textContent='Partitura cargada. '+scoreSteps.length+' posiciones musicales. Canal '+(selectedChannel+1)+'.';
       window.dispatchEvent(new CustomEvent('metalofono:score-ready',{detail:{events:scorePlaybackEvents.length}}));
+      scorePlaybackEvents=musicXmlPlaybackEvents.slice();
+      window.dispatchEvent(new CustomEvent('metalofono:musicxml-loaded',{detail:{events:scorePlaybackEvents.slice(),positions:scoreSteps.length}}));
     }catch(err){
       scoreReady=false;panel.classList.remove('ready');app.classList.remove('split-mode');
       status.textContent='No se pudo abrir el MusicXML: '+(err?.message||err);
     }
   }
-  loadButton.addEventListener('click',()=>fileInput.click());
-  fileInput.addEventListener('change',()=>{const file=fileInput.files?.[0];fileInput.value='';loadScore(file);});
+  window.openMusicXmlFile=loadScore;
+  window.hideMusicXmlScore=()=>{scoreReady=false;panel.classList.remove('ready','collapsed');app.classList.remove('split-mode');toggleButton.hidden=true;toggleButton.textContent='Ver partitura';toggleButton.setAttribute('aria-pressed','false');scoreSteps=[];scorePlaybackEvents=[];cursorIndex=0;scoreHost.innerHTML='';if(osmd){osmd=null;}status.textContent='Archivo MIDI cargado. La partitura no se muestra para este formato.';};
   toggleButton.addEventListener('click',()=>{
     if(!scoreReady)return;
-    const visible=panel.classList.toggle('ready');
+    const visible=panel.classList.toggle('collapsed')===false;
     app.classList.toggle('split-mode',visible);
     toggleButton.textContent=visible?'Ocultar partitura':'Ver partitura';
     toggleButton.setAttribute('aria-pressed',String(visible));
@@ -133,8 +251,9 @@
     advanceToMidiEvent(ev);
   });
   window.addEventListener('metalofono:channel',refreshChannel);
+  window.addEventListener('metalofono:score-position',e=>advanceToScoreIndex(e.detail?.index));
   window.addEventListener('metalofono:score-ready',()=>{if(osmd?.cursor){osmd.cursor.reset();osmd.cursor.hide();cursorIndex=0;}});
   window.addEventListener('metalofono:play-start',()=>{lastHighlightedNotes.forEach(el=>el.classList.remove('musicxml-current-note'));lastHighlightedNotes=[];if(osmd?.cursor){osmd.cursor.reset();osmd.cursor.show();cursorIndex=0;viewport.scrollLeft=0;}});
-  window.addEventListener('pageshow',()=>{fileInput.value='';midiInput.value='';panel.classList.remove('ready');app.classList.remove('split-mode');toggleButton.hidden=true;toggleButton.textContent='Ver partitura';toggleButton.setAttribute('aria-pressed','false');scoreReady=false;hasMidi=false;scoreSteps=[];cursorIndex=0;scoreHost.innerHTML='';if(osmd){osmd=null;}if(midiName)midiName.textContent='Sin archivo MIDI';});
+  window.addEventListener('pageshow',()=>{midiInput.value='';panel.classList.remove('ready','collapsed');app.classList.remove('split-mode');toggleButton.hidden=true;toggleButton.textContent='Ver partitura';toggleButton.setAttribute('aria-pressed','false');scoreReady=false;hasMidi=false;scoreSteps=[];cursorIndex=0;scoreHost.innerHTML='';if(osmd){osmd=null;}if(midiName)midiName.textContent='Sin archivo cargado';});
   refreshChannel();
 })();
