@@ -535,6 +535,8 @@ const pauseMidiButton=document.getElementById('pauseMidi');
 function schedulePlaybackFrom(position){
  clearPlaybackTimers();
  const metalChannel=Number(midiChannel.value);
+ const audioLeadTime=0.12;
+ const audioStartTime=window.sfGetCurrentTime()+audioLeadTime;
  const timeline=window.getMusicXmlScoreTimeline?.()||[];
  if(timeline.length){
    let current=timeline[0];
@@ -551,8 +553,6 @@ function schedulePlaybackFrom(position){
      midiTimers.push(timer);
    });
  }
- const audioLeadTime=0.12;
- const audioStartTime=window.sfGetCurrentTime()+audioLeadTime;
  const scheduled=[];
  midiEvents.forEach((ev,index)=>{
    const end=ev.start+Math.max(.025,ev.duration);
@@ -606,7 +606,7 @@ async function resumeMidiPlayback(){
  if(!midiPaused)return;
  try{
    await window.midiSoundfontInit();
-   midiPaused=false;midiPlaying=true;playbackStartedAt=performance.now();
+   midiPaused=false;midiPlaying=true;playbackStartedAt=performance.now()-120;
    pauseMidiButton.textContent='Ⅱ Pausar';pauseMidiButton.disabled=false;
    midiStop.disabled=false;midiPlay.disabled=true;updateTempo();
    schedulePlaybackFrom(playbackElapsed);
