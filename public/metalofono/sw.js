@@ -1,4 +1,4 @@
-const CACHE = 'metalofono-pwa-v33-nuevo-icono';
+const CACHE = 'metalofono-pwa-v34-geometria-filas';
 const FILES = [
   './',
   './index.html',
