@@ -1,4 +1,4 @@
-const CACHE = 'metalofono-pwa-v36-padding-centrado';
+const CACHE = 'metalofono-pwa-v37-padding-equilibrado';
 const FILES = [
   './',
   './index.html',
