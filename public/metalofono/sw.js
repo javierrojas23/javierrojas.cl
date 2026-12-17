@@ -1,12 +1,11 @@
-const CACHE = 'metalofono-pwa-v32-v38-manual';
+const CACHE = 'metalofono-pwa-v33-nuevo-icono';
 const FILES = [
   './',
   './index.html',
   './manual-pagina-1.webp',
   './manual-pagina-2.webp',
   './manifest.webmanifest',
-  './icons/icon-192.png',
-  './icons/icon-512.png',
+  './icons/icon.svg',
   './midi-soundfont.js',
   './score-viewer.js',
   './vendor/spessasynth_lib/dist/index.js',
