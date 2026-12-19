@@ -14,6 +14,7 @@ const CORE_ASSETS = [
   './sw.js',
   './tutorial-computador.png',
   './tutorial-movil.jpeg',
+  './lapiz-acompanante.png',
   './icons/icon-192.png',
   './icons/icon-512.png',
   './caracol-oton-al.png',
