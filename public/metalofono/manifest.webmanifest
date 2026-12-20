@@ -2,7 +2,7 @@
   "id": "/metalofono/",
   "name": "Metalófono LDM",
   "short_name": "Metalófono",
-  "description": "Metalófono cromático virtual de 25 láminas con visor de partituras MusicXML y reproducción de archivos MIDI.",
+  "description": "Instrumento musical virtual de 25 láminas cromáticas con reproducción MIDI, visor de partituras MusicXML y modo Tocar libremente.",
   "lang": "es-CL",
   "start_url": "/metalofono/",
   "scope": "/metalofono/",

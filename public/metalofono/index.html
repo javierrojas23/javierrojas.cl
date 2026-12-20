@@ -182,12 +182,41 @@ body.mobile-device.portrait-mode #instrumentApp{visibility:hidden}
 #soundfontRetry[hidden]{display:none}
 @keyframes loaderPulse{from{opacity:.45}to{opacity:1}}
 .key:disabled{cursor:wait;opacity:.72;filter:saturate(.65)}
+
+/* Diseño móvil compacto: láminas naturales y alteradas alineadas arriba,
+   con alteradas más cortas, como en la referencia del usuario. */
+@media(pointer:coarse) and (max-width:1366px){
+ .board{height:280px!important}
+ .natural-row,.accidental-row{
+  top:0!important;bottom:0!important;
+  grid-template-columns:repeat(15,68px)!important;
+  gap:4px!important;align-items:start!important;
+ }
+ .key.natural{
+  height:var(--natural-height)!important;
+  transform:none!important;transform-origin:top!important;
+ }
+ .key.acc{
+  height:var(--acc-height)!important;
+  width:48px!important;align-self:start!important;
+  transform:none!important;transform-origin:top!important;
+  padding-bottom:5px;
+ }
+ .key.natural:active,.key.natural.playing,.key.natural.midi-playing,
+ .key.acc:active,.key.acc.playing,.key.acc.midi-playing{
+  transform:translateY(4px)!important;
+ }
+}
+@media(pointer:coarse) and (orientation:landscape) and (max-width:1366px){
+ .board{height:245px!important}
+}
+
 </style><script type="importmap">
 {"imports":{"spessasynth_lib":"./vendor/spessasynth_lib/dist/index.js","spessasynth_core":"./vendor/spessasynth_core/dist/index.js","fflate":"./vendor/fflate/esm/browser.js","stb-vorbis":"./vendor/stb-vorbis/dist/index.js"}}
 </script>
 <style>
 .key.midi-playing,.key.playing{animation:midiDimmer var(--midi-duration,500ms) linear forwards;filter:brightness(1.55) saturate(1.25);box-shadow:inset 0 0 0 3px #fff9,0 0 24px #fff9,0 6px 8px #0007}
-#manualDialog{width:min(96vw,1200px);max-width:1200px;max-height:94vh;padding:12px;border:1px solid #7897a7;border-radius:18px;background:#102533;color:#fff;box-shadow:0 24px 80px #000b}#manualDialog::backdrop{background:rgba(3,12,20,.76);backdrop-filter:blur(7px)}#manualDialog .manualHead{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:2px 2px 10px}#manualDialog .manualNav{display:flex;align-items:center;gap:8px;flex-wrap:wrap}#manualDialog .manualClose,#manualDialog .manualNav button{border:1px solid #829aa8;border-radius:10px;padding:9px 14px;background:#284557;color:#fff;font-weight:700;cursor:pointer}#manualDialog .manualNav button:disabled{opacity:.38;cursor:not-allowed}#manualDialog .manualPage{display:block;width:100%;height:auto;max-height:calc(94vh - 130px);object-fit:contain;border-radius:10px}#manualDialog .manualPageCount{color:#d5e0e6;font-size:13px;font-weight:700;white-space:nowrap}@keyframes midiDimmer{0%{filter:brightness(1.7) saturate(1.35);box-shadow:inset 0 0 0 3px #fff,0 0 30px #fff; }100%{filter:brightness(1.08) saturate(1.05);box-shadow:inset 0 0 0 1px #ffffff66,0 0 5px #ffffff44,0 6px 8px #0007}}
+#manualDialog{width:min(96vw,1200px);max-width:1200px;height:min(94dvh,900px);max-height:none;padding:12px;border:1px solid #7897a7;border-radius:18px;background:#102533;color:#fff;box-shadow:0 24px 80px #000b;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;box-sizing:border-box}#manualDialog[open]{display:flex;flex-direction:column}#manualDialog::backdrop{background:rgba(3,12,20,.76);backdrop-filter:blur(7px)}#manualDialog .manualHead{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:2px 2px 10px}#manualDialog .manualNav{display:flex;align-items:center;gap:8px;flex-wrap:wrap}#manualDialog .manualClose,#manualDialog .manualNav button{border:1px solid #829aa8;border-radius:10px;padding:9px 14px;background:#284557;color:#fff;font-weight:700;cursor:pointer}#manualDialog .manualNav button:disabled{opacity:.38;cursor:not-allowed}#manualDialog .manualPage{display:block;flex:0 0 auto;width:100%;height:auto;max-height:none;max-width:none;object-fit:initial;image-rendering:auto;border-radius:0;filter:none;transform:none;margin:0 auto}#manualDialog .manualPageCount{color:#d5e0e6;font-size:13px;font-weight:700;white-space:nowrap}@keyframes midiDimmer{0%{filter:brightness(1.7) saturate(1.35);box-shadow:inset 0 0 0 3px #fff,0 0 30px #fff; }100%{filter:brightness(1.08) saturate(1.05);box-shadow:inset 0 0 0 1px #ffffff66,0 0 5px #ffffff44,0 6px 8px #0007}}
 
 /* Centra el conjunto del metalófono entre los bordes del contenedor */
 @media(min-width:1367px){
@@ -196,6 +225,86 @@ body.mobile-device.portrait-mode #instrumentApp{visibility:hidden}
 @media(pointer:coarse) and (max-width:1366px){
  .instrument{margin-top:0;padding-top:14px;padding-bottom:14px}
 }
+</style>
+
+<style id="manual-viewer-natural-scale-v103">
+#manualDialog[open] .manualHead{flex:0 0 auto}
+@media(pointer:coarse) and (max-width:1366px){#manualDialog{width:98vw;height:94dvh;padding:8px}#manualDialog .manualPage{width:100%;height:auto;max-height:none}}
+</style>
+<style id="mobile-v41-adjustments">
+/* V41: área de partitura e instrumento equilibradas; láminas a media longitud. */
+@media(pointer:coarse) and (max-width:1366px){
+ #notationViewport{height:clamp(135px,38vh,230px)!important;min-height:135px!important;}
+ .instrument{padding:5px!important;}
+ .keys-viewport{padding:2px 1px 5px!important;overflow-x:auto!important;overflow-y:hidden!important;}
+ .board{height:170px!important;width:max(100%,1080px)!important;margin:0!important;}
+ .natural-row,.accidental-row{top:0!important;bottom:0!important;grid-template-columns:repeat(15,68px)!important;gap:4px!important;align-items:start!important;}
+ .natural-row{z-index:1!important;}
+ .accidental-row{z-index:3!important;pointer-events:none!important;}
+ .key.natural{height:calc(var(--natural-height)*.5)!important;transform:none!important;align-self:start!important;}
+ .key.acc{height:calc(var(--acc-height)*.5)!important;width:48px!important;align-self:start!important;justify-self:center!important;transform:none!important;top:auto!important;}
+ .key.natural:active,.key.natural.playing,.key.natural.midi-playing,.key.acc:active,.key.acc.playing,.key.acc.midi-playing{transform:translateY(3px)!important;}
+ .key .note{font-size:10px!important}.key .oct{font-size:8px!important;margin-top:1px!important;}
+}
+@media(pointer:coarse) and (orientation:landscape) and (max-width:1366px){
+ #notationViewport{height:36vh!important;min-height:110px!important;}
+ .board{height:150px!important;}
+}
+</style>
+
+<style id="mobile-v42-piano-layout">
+/* V42: geometría tipo piano. Teclas naturales uniformes y cromáticas uniformes superpuestas. */
+@media(pointer:coarse) and (max-width:1366px){
+ .keys-viewport{overflow-x:auto!important;overflow-y:hidden!important;}
+ .board{height:176px!important;width:max(100%,1080px)!important;margin:0!important;}
+ .natural-row,.accidental-row{top:0!important;bottom:0!important;left:0!important;right:auto!important;grid-template-columns:repeat(15,68px)!important;gap:0!important;align-items:start!important;}
+ .natural-row{z-index:1!important;}
+ .accidental-row{z-index:3!important;pointer-events:none!important;}
+ .key.natural{height:164px!important;width:68px!important;min-height:164px!important;max-height:164px!important;align-self:start!important;transform:none!important;border-radius:9px 9px 12px 12px!important;}
+ .key.acc{height:88px!important;min-height:88px!important;max-height:88px!important;width:46px!important;align-self:start!important;justify-self:center!important;transform:none!important;top:0!important;position:relative!important;border-radius:0 0 9px 9px!important;z-index:4!important;}
+ .key.natural:active,.key.natural.playing,.key.natural.midi-playing,.key.acc:active,.key.acc.playing,.key.acc.midi-playing{transform:translateY(3px)!important;}
+ .key .note{font-size:11px!important}.key .oct{font-size:9px!important;margin-top:2px!important;}
+}
+@media(pointer:coarse) and (orientation:landscape) and (max-width:1366px){
+ .board{height:156px!important;}
+ .key.natural{height:146px!important;min-height:146px!important;max-height:146px!important;}
+ .key.acc{height:78px!important;min-height:78px!important;max-height:78px!important;}
+}
+</style>
+
+<style id="solo-play-view-styles">
+.solo-play-view[hidden]{display:none!important}
+.solo-play-view{position:fixed;inset:0;z-index:9000;display:flex;align-items:center;justify-content:center;padding:10px 0 max(66px,calc(env(safe-area-inset-bottom) + 66px));background:radial-gradient(ellipse at 50% -10%,#294658 0%,#101e29 70%);overflow:hidden}
+body.solo-play-active #instrumentApp{display:none!important}
+body.solo-play-active #soloPlayView{display:flex!important}
+.solo-back-button{position:fixed!important;top:auto!important;left:auto!important;right:max(14px,env(safe-area-inset-right))!important;bottom:max(14px,env(safe-area-inset-bottom))!important;z-index:9100;border:1px solid #829aa8;border-radius:14px;padding:12px 18px;background:#203746ed;color:#f4f7f8;font:650 15px system-ui;box-shadow:0 5px 18px #0007}
+.solo-zoom-controls{position:fixed;left:auto;right:calc(max(14px,env(safe-area-inset-right)) + 116px);bottom:max(14px,env(safe-area-inset-bottom));z-index:9100;display:flex;gap:8px}
+.solo-zoom-controls button{width:48px;height:48px;border:1px solid #829aa8;border-radius:14px;background:#203746ed;color:#f4f7f8;font:600 28px/1 system-ui;box-shadow:0 5px 18px #0007;touch-action:manipulation}
+.solo-zoom-controls button:disabled{opacity:.38}
+.solo-instrument{width:100%;padding:12px 0;background:linear-gradient(180deg,#233b4b,#172936);border-block:1px solid #496171;box-shadow:0 18px 45px #0006}
+.solo-wood{height:14px;margin:0 0 8px;border-radius:8px;background:linear-gradient(180deg,#d0a06d,#c18c58 28%,#68452e 82%,#39291f);box-shadow:inset 0 2px 3px #ffffff35,0 4px 8px #0007}
+.solo-viewport{width:100%;overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;padding:6px 12px 16px;scrollbar-width:thin;scrollbar-color:#607887 #1a2d3b}
+.solo-board{--solo-scale:1;position:relative;width:max(100%,calc(1160px * var(--solo-scale)));height:calc(440px * var(--solo-scale));margin:0 auto}
+#soloBoard .natural-row{position:absolute!important;top:43%!important;bottom:0!important;left:0!important;right:0!important;width:100%!important;display:grid!important;grid-template-columns:repeat(15,minmax(0,1fr))!important;gap:clamp(5px,.6vw,10px)!important;align-items:start!important;z-index:1!important;pointer-events:auto!important}
+#soloBoard .accidental-row{position:absolute!important;top:0!important;bottom:62%!important;left:0!important;right:0!important;width:100%!important;display:grid!important;grid-template-columns:repeat(15,minmax(0,1fr))!important;gap:clamp(5px,.6vw,10px)!important;align-items:end!important;z-index:3!important;pointer-events:none!important}
+#soloBoard .key.natural{position:relative!important;width:100%!important;height:calc(var(--natural-height) * var(--solo-scale))!important;min-height:0!important;max-height:none!important;align-self:start!important;z-index:1!important;border-radius:7px 7px 12px 12px!important}
+#soloBoard .key.acc{position:relative!important;top:auto!important;left:auto!important;width:35%!important;height:calc(var(--acc-height) * var(--solo-scale))!important;min-height:0!important;max-height:none!important;grid-row:1!important;align-self:end!important;justify-self:center!important;z-index:4!important;border-radius:7px 7px 10px 10px!important;padding-bottom:9px!important;pointer-events:auto!important}
+#soloBoard .key .note{font-size:clamp(10px,1.05vw,14px)!important}
+#soloBoard .key .oct{font-size:10px!important}
+@media(max-height:520px) and (orientation:landscape){
+ .solo-board{height:390px}
+ .solo-play-view{padding-bottom:max(62px,calc(env(safe-area-inset-bottom) + 62px))}
+}
+</style>
+<style id="about-dialog-styles">
+#aboutDialog{width:min(94vw,760px);max-height:88dvh;overflow:hidden}
+#aboutDialog .about-copy{padding:4px 20px 20px;max-height:calc(88dvh - 76px);overflow:auto;color:#34434b;font-size:14px;line-height:1.55}
+#aboutDialog .about-copy h3{margin:18px 0 6px;color:#203b4d;font-size:15px}
+#aboutDialog .about-copy p{margin:10px 0}
+#aboutDialog .about-copy ul{padding-left:22px;margin:8px 0}
+#aboutDialog .about-copy li{margin:5px 0}
+#aboutDialog .about-links{padding-top:10px;border-top:1px solid #dce3e7}
+#aboutDialog .about-links a{color:#17628a;font-weight:650}
 </style>
 </head><body><div id="orientationGate" role="dialog" aria-modal="true" aria-labelledby="orientationTitle">
   <div class="orientation-card">
@@ -236,7 +345,7 @@ body.mobile-device.portrait-mode #instrumentApp{visibility:hidden}
 </div>
 <section class="controls"><div class="control"><span aria-hidden="true">🔊</span><label for="volume">Volumen</label><input id="volume" type="range" min="0" max="100" value="72"><output id="volumeValue">72%</output></div>
 <div class="control"><button id="octaveDown" aria-label="Bajar una octava">−</button><span id="octaveLabel">Octava 0</span><button id="octaveUp" aria-label="Subir una octava">+</button></div>
-<button class="action" id="enharmonicButton" type="button">♯ Sostenidos</button><button class="action" id="settingsButton" type="button">⚙ Colores</button><button class="action" id="keyboardToggle" type="button" aria-pressed="false">⌨ Teclado QWERTY</button><button class="action" id="manualButton" type="button">📖 Manual de instrucciones</button></section>
+<button class="action" id="enharmonicButton" type="button">♯ Sostenidos</button><button class="action" id="settingsButton" type="button">⚙ Colores</button><button class="action" id="keyboardToggle" type="button" aria-pressed="false">⌨ Teclado QWERTY</button><button class="action" id="manualButton" type="button">📖 Manual de instrucciones</button><button class="action" id="aboutButton" type="button">ⓘ Acerca de…</button><button class="action" id="soloModeButton" type="button">♫ Tocar libremente</button></section>
 <section class="midi-controls" aria-label="Reproducción MIDI">
   <input id="midiFile" type="file" accept=".mid,.midi,.musicxml,.xml,.mxl,*/*" hidden>
   <button class="action" id="loadMidi" type="button">♫ Cargar archivo</button>
@@ -247,11 +356,48 @@ body.mobile-device.portrait-mode #instrumentApp{visibility:hidden}
   <span id="midiName" class="midi-name">Sin archivo cargado</span>
 </section>
 <div class="status" id="status" aria-live="polite">Toca una lámina para escuchar su nota.</div><footer>Metalófono · Recurso musical educativo</footer></div>
-<dialog id="manualDialog" aria-label="Manual de instrucciones"><div class="manualHead"><div class="manualNav"><button id="manualPrev" type="button" disabled>← Anterior</button><span class="manualPageCount" id="manualPageCount" aria-live="polite">Página 1 de 2</span><button id="manualNext" type="button">Siguiente →</button></div><button class="manualClose" id="closeManual" type="button">✕ Volver al instrumento</button></div><img class="manualPage" id="manualPageImage" src="./manual-pagina-1.webp" alt="Manual de instrucciones del Metalófono LDM, página 1 de 2."></dialog>
+<section id="soloPlayView" class="solo-play-view" hidden aria-label="Metalófono para tocar libremente">
+ <div class="solo-zoom-controls" role="group" aria-label="Tamaño del metalófono">
+  <button id="soloZoomOut" type="button" aria-label="Achicar metalófono" title="Achicar">−</button>
+  <button id="soloZoomIn" type="button" aria-label="Agrandar metalófono" title="Agrandar">+</button>
+ </div>
+ <button id="soloBackButton" class="solo-back-button" type="button" aria-label="Volver a la pantalla principal">← Volver</button>
+ <div class="solo-instrument">
+  <div class="solo-wood"></div>
+  <div class="solo-viewport" id="soloViewport">
+   <div class="solo-board" id="soloBoard"><div class="natural-row" id="soloNaturals"></div><div class="accidental-row" id="soloAccidentals"></div></div>
+  </div>
+  <div class="solo-wood"></div>
+ </div>
+</section>
+<dialog id="manualDialog" aria-label="Manual de instrucciones"><div class="manualHead"><div class="manualNav"><button id="manualPrev" type="button" disabled>← Anterior</button><span class="manualPageCount" id="manualPageCount" aria-live="polite">Página 1 de 3</span><button id="manualNext" type="button">Siguiente →</button></div><button class="manualClose" id="closeManual" type="button">✕ Volver al instrumento</button></div><img class="manualPage" id="manualPageImage" src="./manual-pagina-1.svg" alt="Manual de instrucciones del Metalófono LDM, página 1 de 3."></dialog>
 <dialog id="settings"><div class="modal-head"><span>Configuración</span><button class="close" id="closeSettings" aria-label="Cerrar">×</button></div>
 <div class="setting"><div><strong>Sistema de colores</strong><small>Selecciona la correspondencia cromática.</small></div><select id="palette"><option value="ldm">Boomwhackers (LDM)</option><option value="musicacolores">Música en Colores (Estela Cabezas)</option><option value="chroma">Boomwhackers (Chroma-Notes)</option><option value="mono">Monocromático</option></select></div>
 <div class="setting"><div><strong>Vista de teclado</strong><small>Mostrar las teclas QWERTY sobre las láminas (computador).</small></div><span id="keyboardSettingState">Táctil</span></div>
 <div class="modal-note">Los colores de Boomwhackers (LDM) reproducen la codificación de los metalófonos del Liceo de Música.</div></dialog>
+<dialog id="aboutDialog" aria-label="Acerca de Metalófono LDM">
+ <div class="modal-head"><span>Acerca de Metalófono LDM</span><button class="close" id="closeAbout" aria-label="Cerrar">×</button></div>
+ <div class="about-copy">
+  <p><strong>Metalófono LDM</strong> es un instrumento musical virtual y recurso educativo digital desarrollado por <strong>Javier Andrés Rojas Rojas</strong>.</p>
+  <p>La aplicación reproduce un metalófono cromático virtual de 25 láminas, organizado en una extensión de SOL5 a SOL7. Está diseñada para apoyar la exploración sonora, la práctica musical y el trabajo pedagógico con partituras digitales.</p>
+  <h3>Funciones principales</h3>
+  <ul>
+   <li>Interpretación táctil o mediante teclado QWERTY en computadores.</li>
+   <li>Distribución compacta de las láminas para dispositivos móviles y modo independiente «Tocar libremente», con controles de ampliación y reducción.</li>
+   <li>Selección de distintos sistemas de colores para las láminas.</li>
+   <li>Carga y reproducción de archivos MIDI y MusicXML, con visualización de partituras.</li>
+   <li>Reproducción por canales MIDI, selección del canal asociado al metalófono y tratamiento del canal 10 como percusión General MIDI.</li>
+   <li>Controles de volumen, octava y tempo, además de funciones de reproducción, pausa y detención.</li>
+   <li>Instalación como aplicación web progresiva (PWA) en dispositivos compatibles.</li>
+  </ul>
+  <h3>Autoría y condiciones de uso</h3>
+  <p>© 2026 Javier Andrés Rojas Rojas. Todos los derechos reservados.</p>
+  <p>Se autoriza el acceso y uso gratuito de la aplicación exclusivamente mediante su ejecución en el sitio web oficial del autor. No se autoriza copiar, descargar, modificar, redistribuir ni alojar la aplicación o su código en sitios de terceros sin autorización previa y por escrito.</p>
+  <p>Los componentes de terceros conservan sus respectivas licencias. Sus avisos se identifican en el documento de licencias y en los directorios correspondientes.</p>
+  <p><strong>Inscripción en el Departamento de Derechos Intelectuales (DDI):</strong> número pendiente de asignación.</p>
+  <p class="about-links"><a href="./LEEME.md" target="_blank" rel="noopener">Documento LEEME</a> · <a href="./LICENSE" target="_blank" rel="noopener">Licencia de uso</a> · <a href="./THIRD-PARTY-LICENSES.txt" target="_blank" rel="noopener">Licencias de terceros</a></p>
+ </div>
+</dialog>
 <script>
 // En móviles y tablets, la interfaz solo se habilita en orientación horizontal.
 const mobileDeviceQuery=window.matchMedia('(pointer: coarse) and (max-width: 1366px)');
@@ -320,11 +466,42 @@ function pitchName(midi,acc){const pc=midi%12;return acc?(accidentalMode==='shar
 function labelFor(midi,acc){return `${pitchName(midi,acc)} ${Math.floor(midi/12)-1}`}
 function colorFor(midi,acc){const pc=midi%12;if(palette==='mono')return '#9aaab2';if(palette==='ldm')return acc?ldmAccidental:naturalColors[pc];const map=palette==='musicacolores'?musicColors:chromaColors;if(!acc)return map[pc];const lower=(pc+11)%12,upper=(pc+1)%12;return mix(map[lower]||'#888888',map[upper]||'#888888',.5)}
 function refreshKey(b){const m=Number(b.dataset.midi),acc=b.dataset.acc==='1',sounding=m+octaveShift*12,c=colorFor(m,acc);b.querySelector('.note').textContent=pitchName(sounding,acc);b.querySelector('.oct').textContent=Math.floor(sounding/12)-1;b.setAttribute('aria-label',labelFor(sounding,acc));b.style.background=`linear-gradient(145deg,${mix(c,'#ffffff',.22)},${c} 55%,${mix(c,'#000000',.2)})`;b.querySelector('.kbd').textContent=b.dataset.kbd}
-function addKey(m,acc,parent,i){const b=document.createElement('button');b.type='button';b.disabled=!soundfontReady;b.className='key '+(acc?'acc':'natural');b.dataset.midi=m;b.dataset.acc=acc?'1':'0';b.dataset.kbd=(acc?accidentalKeys:naturalKeys)[i];if(acc){const after=accidentalAfter[i];b.style.gridColumn=`${after+1} / span 2`;b.style.setProperty('--acc-height',`${Math.round(151-i*2.7)}px`)}else{const h=244-i*5.2;b.style.setProperty('--natural-height',`${h}px`)}b.innerHTML='<span class="shine"></span><span class="kbd"></span><span class="note"></span><span class="oct"></span>';let pointerStart=null;b.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse'&&e.button!==0)return;pointerStart={id:e.pointerId,x:e.clientX,y:e.clientY}});b.addEventListener('pointerup',e=>{if(!pointerStart||pointerStart.id!==e.pointerId)return;const moved=Math.hypot(e.clientX-pointerStart.x,e.clientY-pointerStart.y);pointerStart=null;if(moved<9)playNote(m,b)});b.addEventListener('pointercancel',()=>{pointerStart=null});b.addEventListener('keydown',e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();playNote(m,b)}});parent.appendChild(b);refreshKey(b)}
+function addKey(m,acc,parent,i){const b=document.createElement('button');b.type='button';b.disabled=!soundfontReady;b.className='key '+(acc?'acc':'natural');b.dataset.midi=m;b.dataset.acc=acc?'1':'0';b.dataset.kbd=(acc?accidentalKeys:naturalKeys)[i];if(acc){const after=accidentalAfter[i];b.style.gridColumn=`${after+1} / span 2`;b.style.setProperty('--acc-height',`${Math.round(151-i*2.7)}px`)}else{const h=244-i*5.2;b.style.setProperty('--natural-height',`${h}px`)}b.innerHTML='<span class="shine"></span><span class="kbd"></span><span class="note"></span><span class="oct"></span>';let pointerStart=null;b.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse'&&e.button!==0)return;e.preventDefault();pointerStart={id:e.pointerId,x:e.clientX,y:e.clientY};playNote(m,b)});b.addEventListener('pointerup',e=>{if(!pointerStart||pointerStart.id!==e.pointerId)return;pointerStart=null});b.addEventListener('pointercancel',()=>{pointerStart=null});b.addEventListener('keydown',e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();playNote(m,b)}});parent.appendChild(b);refreshKey(b)}
 naturalMidis.forEach((m,i)=>addKey(m,false,naturalsEl,i));accidentalMidis.forEach((m,i)=>addKey(m,true,accidentalsEl,i));
+const soloNaturalsEl=document.getElementById('soloNaturals'),soloAccidentalsEl=document.getElementById('soloAccidentals');
+naturalMidis.forEach((m,i)=>addKey(m,false,soloNaturalsEl,i));
+accidentalMidis.forEach((m,i)=>addKey(m,true,soloAccidentalsEl,i));
+const soloPlayView=document.getElementById('soloPlayView');
+const soloBoard=document.getElementById('soloBoard'),soloViewport=document.getElementById('soloViewport');
+const soloZoomOut=document.getElementById('soloZoomOut'),soloZoomIn=document.getElementById('soloZoomIn');
+let soloScale=1;
+function setSoloScale(next){
+ const oldMax=Math.max(0,soloViewport.scrollWidth-soloViewport.clientWidth);
+ const scrollRatio=oldMax?soloViewport.scrollLeft/oldMax:0;
+ soloScale=Math.max(.7,Math.min(1.5,Math.round(next*10)/10));
+ soloBoard.style.setProperty('--solo-scale',String(soloScale));
+ soloZoomOut.disabled=soloScale<=.7;
+ soloZoomIn.disabled=soloScale>=1.5;
+ requestAnimationFrame(()=>{
+  const newMax=Math.max(0,soloViewport.scrollWidth-soloViewport.clientWidth);
+  soloViewport.scrollLeft=newMax*scrollRatio;
+ });
+}
+soloZoomOut.addEventListener('click',()=>setSoloScale(soloScale-.1));
+soloZoomIn.addEventListener('click',()=>setSoloScale(soloScale+.1));
+document.getElementById('soloModeButton').addEventListener('click',()=>{
+ soloPlayView.hidden=false;document.body.classList.add('solo-play-active');
+ soloViewport.scrollLeft=0;setSoloScale(soloScale);
+});
+document.getElementById('soloBackButton').addEventListener('click',()=>{
+ document.body.classList.remove('solo-play-active');soloPlayView.hidden=true;
+});
+
 // Control de desplazamiento: solo aparece cuando el ancho real del teclado excede el viewport.
 const instrumentViewport=document.getElementById('viewport'),instrumentNavigation=document.getElementById('instrumentNavigation'),instrumentScroll=document.getElementById('instrumentScroll'),instrumentLock=document.getElementById('instrumentLock');
 let instrumentScrollLocked=false;
+let lockedInstrumentScrollLeft=0;
+let instrumentTouchStart=null;
 function updateInstrumentNavigation(){
  const max=Math.max(0,instrumentViewport.scrollWidth-instrumentViewport.clientWidth);
  const needed=max>2;
@@ -334,9 +511,11 @@ function updateInstrumentNavigation(){
  if(!needed&&instrumentScrollLocked)setInstrumentScrollLocked(false);
 }
 function setInstrumentScrollLocked(locked){
+ if(locked)lockedInstrumentScrollLeft=instrumentViewport.scrollLeft;
  instrumentScrollLocked=locked;
  instrumentViewport.classList.toggle('scroll-locked',locked);
  instrumentScroll.disabled=locked;
+ if(locked)instrumentViewport.scrollLeft=lockedInstrumentScrollLeft;
  instrumentLock.setAttribute('aria-pressed',String(locked));
  instrumentLock.textContent=locked?'🔒':'🔓';
  instrumentLock.setAttribute('aria-label',locked?'Desbloquear posición del instrumento':'Bloquear posición del instrumento');
@@ -346,8 +525,31 @@ instrumentScroll.addEventListener('input',()=>{
  if(!instrumentScrollLocked)instrumentViewport.scrollLeft=Number(instrumentScroll.value);
 });
 instrumentViewport.addEventListener('scroll',()=>{
- if(!instrumentScrollLocked)instrumentScroll.value=String(Math.round(instrumentViewport.scrollLeft));
+ if(instrumentScrollLocked){
+  if(Math.abs(instrumentViewport.scrollLeft-lockedInstrumentScrollLeft)>0.5)
+   instrumentViewport.scrollLeft=lockedInstrumentScrollLeft;
+  return;
+ }
+ instrumentScroll.value=String(Math.round(instrumentViewport.scrollLeft));
 },{passive:true});
+// En iOS, overflow-x:hidden por sí solo no siempre cancela el gesto horizontal
+// iniciado sobre espacios entre láminas. Bloquear el desplazamiento táctil
+// horizontal sin impedir el desplazamiento vertical de la página.
+instrumentViewport.addEventListener('touchstart',e=>{
+ if(!instrumentScrollLocked||e.touches.length!==1)return;
+ instrumentTouchStart={x:e.touches[0].clientX,y:e.touches[0].clientY};
+},{passive:true});
+instrumentViewport.addEventListener('touchmove',e=>{
+ if(!instrumentScrollLocked||!instrumentTouchStart||e.touches.length!==1)return;
+ const dx=e.touches[0].clientX-instrumentTouchStart.x;
+ const dy=e.touches[0].clientY-instrumentTouchStart.y;
+ if(Math.abs(dx)>Math.abs(dy)+2){
+  e.preventDefault();
+  instrumentViewport.scrollLeft=lockedInstrumentScrollLeft;
+ }
+},{passive:false});
+instrumentViewport.addEventListener('touchend',()=>{instrumentTouchStart=null;},{passive:true});
+instrumentViewport.addEventListener('touchcancel',()=>{instrumentTouchStart=null;},{passive:true});
 instrumentLock.addEventListener('click',()=>setInstrumentScrollLocked(!instrumentScrollLocked));
 if('ResizeObserver'in window){
  const instrumentResizeObserver=new ResizeObserver(updateInstrumentNavigation);
@@ -366,6 +568,8 @@ function triggerTone(midi,button=null,highlightMs=170,source='touch'){
    clearTimeout(button._keyGlowTimer);button._keyGlowTimer=setTimeout(()=>button.classList.remove('playing'),highlightMs);
  }
  if(source!=='midi'){
+   // Recupera el mismo motor SpessaSynth de la versión main: respuesta táctil
+   // inmediata y mismo volumen que el instrumento durante la reproducción.
    window.sfPlayMetalNote(midi).then(()=>{if(source==='touch')statusEl.textContent='Nota: '+labelFor(midi,button?.dataset.acc==='1');})
    .catch(err=>{statusEl.textContent='No se pudo reproducir Glockenspiel: '+err.message;});
    return;
@@ -379,18 +583,29 @@ function triggerTone(midi,button=null,highlightMs=170,source='touch'){
  if(source==='touch')statusEl.textContent='Nota: '+labelFor(midi,button?.dataset.acc==='1');
 }
 function playNote(m,b){if(!soundfontReady)return;triggerTone(m+octaveShift*12,b,170,'touch')}
-const byKeyboard=new Map();document.querySelectorAll('.key').forEach(b=>byKeyboard.set(b.dataset.kbd.toLocaleLowerCase('es-CL'),b));
+const byKeyboard=new Map();document.querySelectorAll('#naturals .key,#accidentals .key').forEach(b=>byKeyboard.set(b.dataset.kbd.toLocaleLowerCase('es-CL'),b));
 window.addEventListener('keydown',e=>{if(!soundfontReady||!keyboardMode||e.repeat||/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName))return;const key=e.key.toLocaleLowerCase('es-CL'),b=byKeyboard.get(key);if(b){e.preventDefault();if(!pressed.has(key)){pressed.add(key);playNote(Number(b.dataset.midi),b)}}});window.addEventListener('keyup',e=>pressed.delete(e.key.toLocaleLowerCase('es-CL')));window.addEventListener('blur',()=>pressed.clear());
 
 // MIDI Standard File reader. Only MIDI channel 1 (status low nibble 0) is played.
 const midiInput=document.getElementById('midiFile'),midiLoad=document.getElementById('loadMidi'),midiPlay=document.getElementById('playMidi'),midiStop=document.getElementById('stopMidi'),midiName=document.getElementById('midiName'),midiChannel=document.getElementById('midiChannel');
-let midiEvents=[],midiTimers=[],midiPlaying=false,midiPaused=false,midiEndTimer=null,midiVisualTokens=new Map(),playbackElapsed=0,playbackStartedAt=0;
+let midiEvents=[],midiTimers=[],midiPlaying=false,midiPaused=false,midiEndTimer=null,midiVisualTokens=new Map(),playbackElapsed=0,playbackStartedAt=0,midiSequenceBuffer=null,midiVisualFrame=0,midiVisualCursor=0,midiVisualQueue=[];
 let muteGlockenspielPlayback=false;
+let mutedPlaybackChannel=Number(midiChannel.value);
 const muteGlockenspielButton=document.getElementById('muteGlockenspiel');
-muteGlockenspielButton.addEventListener('click',()=>{if(midiPlaying)return;muteGlockenspielPlayback=!muteGlockenspielPlayback;muteGlockenspielButton.setAttribute('aria-pressed',String(muteGlockenspielPlayback));muteGlockenspielButton.textContent=muteGlockenspielPlayback?'🔇 Metalófono silenciado':'🔊 Silenciar metalófono';statusEl.textContent=muteGlockenspielPlayback?'Metalófono silenciado en la reproducción. Las láminas siguen sonando al tocarlas.':'Sonido del metalófono activado para la reproducción.';});
+muteGlockenspielButton.addEventListener('click',()=>{
+ muteGlockenspielPlayback=!muteGlockenspielPlayback;
+ mutedPlaybackChannel=Number(midiChannel.value);
+ muteGlockenspielButton.setAttribute('aria-pressed',String(muteGlockenspielPlayback));
+ muteGlockenspielButton.textContent=muteGlockenspielPlayback?'🔇 Metalófono silenciado':'🔊 Silenciar metalófono';
+ // Al cambiar el modo de silencio, reafirmar el Glockenspiel del canal manual
+ // independiente. No se silencia ni se reasigna el canal de las láminas.
+ window.sfResetManualInstrument?.();
+ statusEl.textContent=muteGlockenspielPlayback?'Canal '+(mutedPlaybackChannel+1)+' silenciado durante la reproducción. Las láminas siguen sonando al tocarlas.':'Sonido del canal '+(mutedPlaybackChannel+1)+' activado.';
+});
 let tempoRate=1;
+window.metalofonoTempoRate=tempoRate;
 const tempoDown=document.getElementById('tempoDown'),tempoUp=document.getElementById('tempoUp'),tempoValue=document.getElementById('tempoValue');
-function updateTempo(){tempoValue.textContent=Math.round(tempoRate*100)+'%';tempoDown.disabled=midiPlaying||midiPaused||tempoRate<=.5;tempoUp.disabled=midiPlaying||midiPaused||tempoRate>=2;muteGlockenspielButton.disabled=midiPlaying||midiPaused;}
+function updateTempo(){window.metalofonoTempoRate=tempoRate;tempoValue.textContent=Math.round(tempoRate*100)+'%';tempoDown.disabled=midiPlaying||midiPaused||tempoRate<=.5;tempoUp.disabled=midiPlaying||midiPaused||tempoRate>=2;muteGlockenspielButton.disabled=false;}
 tempoDown.addEventListener('click',()=>{if(!midiPlaying){tempoRate=Math.max(.5,Math.round((tempoRate-.1)*100)/100);updateTempo();}});
 tempoUp.addEventListener('click',()=>{if(!midiPlaying){tempoRate=Math.min(2,Math.round((tempoRate+.1)*100)/100);updateTempo();}});
 updateTempo();
@@ -456,6 +671,101 @@ function parseMidi(buffer){
  events.sort((a,b)=>a.start-b.start);
  return events;
 }
+
+function encodeMidiVLQ(value){
+ let buffer=value&127;while((value>>=7)){buffer<<=8;buffer|=((value&127)|128);}
+ const out=[];while(true){out.push(buffer&255);if(buffer&128)buffer>>=8;else break;}return out;
+}
+function eventsToMidiBuffer(events){
+ const ppq=480, raw=[{tick:0,order:0,data:[0xFF,0x51,0x03,0x07,0xA1,0x20]}];
+ const channelPrograms=new Map();
+ const ordered=[...events].sort((a,b)=>a.start-b.start);
+ ordered.forEach(ev=>{
+  const ch=Math.max(0,Math.min(15,Number(ev.channel)||0));
+  const start=Math.max(0,Math.round(ev.start*960));
+  const end=Math.max(start+1,Math.round((ev.start+Math.max(.025,ev.duration))*960));
+  const program=ch===Number(midiChannel.value)?9:Math.max(0,Math.min(127,Number(ev.program)||0));
+  const note=Math.max(0,Math.min(127,Number(ev.note)||0));
+  const velocity=Math.max(1,Math.min(127,Number(ev.velocity)||100));
+  // Emitir Program Change solo cuando el programa del canal realmente cambia.
+  // Evita cientos o miles de mensajes redundantes en partituras extensas.
+  if(channelPrograms.get(ch)!==program){
+   raw.push({tick:start,order:1,data:[0xC0|ch,program]});
+   channelPrograms.set(ch,program);
+  }
+  raw.push({tick:start,order:2,data:[0x90|ch,note,velocity]},{tick:end,order:0,data:[0x80|ch,note,0]});
+ });
+ raw.sort((a,b)=>a.tick-b.tick||a.order-b.order);
+ const track=[];let last=0;for(const e of raw){track.push(...encodeMidiVLQ(e.tick-last),...e.data);last=e.tick;}track.push(0,0xFF,0x2F,0);
+ const bytes=[0x4D,0x54,0x68,0x64,0,0,0,6,0,0,0,1,(ppq>>8)&255,ppq&255,0x4D,0x54,0x72,0x6B,(track.length>>>24)&255,(track.length>>>16)&255,(track.length>>>8)&255,track.length&255,...track];
+ return new Uint8Array(bytes).buffer;
+}
+function startSequencerVisuals(position=0){
+ if(midiVisualFrame)cancelAnimationFrame(midiVisualFrame);
+ const metalChannel=Number(midiChannel.value),timeline=window.getMusicXmlScoreTimeline?.()||[];
+ midiVisualQueue=[];
+ midiEvents.forEach((ev,index)=>{
+  const end=ev.start+Math.max(.025,ev.duration);if(end<=position)return;
+  const token='seq-'+index+'-'+ev.channel+'-'+ev.note;
+  const isMetal=ev.channel!==9&&ev.channel===metalChannel;
+  const button=isMetal?matchingKey(ev.note):null;
+  midiVisualQueue.push({at:Math.max(0,ev.start-position),type:'on',ev,index,token,button,remaining:end-Math.max(position,ev.start)});
+  midiVisualQueue.push({at:Math.max(0,end-position),type:'off',ev,index,token,button});
+ });
+ midiVisualQueue.sort((a,b)=>a.at-b.at||(a.type==='on'?1:-1)||a.index-b.index);
+ midiVisualCursor=0;
+ const updateScore=()=>{
+  if(!timeline.length)return;
+  const now=window.sfSequenceTime();
+  let lo=0,hi=timeline.length-1,best=0;
+  while(lo<=hi){const mid=(lo+hi)>>1;if(timeline[mid].time<=now){best=mid;lo=mid+1;}else hi=mid-1;}
+  window.dispatchEvent(new CustomEvent('metalofono:score-position',{detail:{index:timeline[best].index}}));
+ };
+ const frame=()=>{
+  if(!midiPlaying)return;
+  const now=window.sfSequenceTime();
+  while(midiVisualCursor<midiVisualQueue.length&&midiVisualQueue[midiVisualCursor].at+position<=now){
+   const item=midiVisualQueue[midiVisualCursor++],{ev,token,button}=item;
+   if(item.type==='off'){if(button)setMidiVisual(button,token,false);continue;}
+   if(window.midiVisualEventsEnabled!==false&&ev.channel===metalChannel){
+    setMidiVisual(button,token,true,item.remaining*1000);
+    statusEl.textContent='Metalófono · Canal '+(ev.channel+1)+' · Nota '+ev.note;
+   }
+  }
+  updateScore();
+  if(window.sfSequenceFinished?.()){stopSequencerPlayback();return;}
+  midiVisualFrame=requestAnimationFrame(frame);
+ };
+ frame();
+}
+function stopSequencerPlayback(){
+ if(midiVisualFrame)cancelAnimationFrame(midiVisualFrame);midiVisualFrame=0;
+ midiPlaying=false;midiPaused=false;playbackElapsed=0;
+ midiStop.disabled=true;midiPlay.disabled=!midiEvents.length;midiPlay.textContent='▶ Reproducir';
+ pauseMidiButton.disabled=true;pauseMidiButton.textContent='Ⅱ Pausar';updateTempo();
+ clearMidiVisuals();window.dispatchEvent(new CustomEvent('metalofono:play-stop'));
+}
+async function playWithSequencer(){
+ const audioUnlock=window.midiSoundfontResume?.();
+ await window.midiSoundfontInit();if(audioUnlock)await audioUnlock;await window.midiSoundfontResume?.();
+ const selectedChannel=Number(midiChannel.value);
+ // El mute se aplica únicamente al MIDI de la secuencia, nunca al canal
+ // global del sintetizador. Las notas táctiles siguen usando SpessaSynth.
+ const sequenceEvents=muteGlockenspielPlayback
+   ?midiEvents.filter(ev=>ev.channel!==selectedChannel)
+   :null;
+ // Siempre reconstruimos el MIDI desde los eventos analizados.
+ // No reutilizamos midiSequenceBuffer: conserva los Program Change originales
+ // (por ejemplo Piano) y puede reemplazar el Glockenspiel configurado aquí.
+ const buffer=eventsToMidiBuffer(sequenceEvents||midiEvents);
+ await window.sfLoadSequence(buffer);
+ // Restaurar el instrumento manual después del reset global que realiza el secuenciador al cargar.
+ window.sfResetManualInstrument?.();
+ window.sfPlaySequence();midiPlaying=true;midiPaused=false;playbackElapsed=0;
+ midiPlay.disabled=true;midiStop.disabled=false;pauseMidiButton.disabled=false;midiPlay.textContent='♫ Reproduciendo';
+ startSequencerVisuals(0);
+}
+
 function matchingKey(note){return [...document.querySelectorAll('.key')].find(b=>Number(b.dataset.midi)+octaveShift*12===note)||null;}
 function gmTone(note,velocity,program,channel){
  if(channel===9){gmDrum(note,velocity);return;}
@@ -518,17 +828,23 @@ function setMidiVisual(button,token,on,durationMs=500){
    if(!tokens.size){button.classList.remove('midi-playing');button.style.removeProperty('--midi-duration');midiVisualTokens.delete(button);}
  }
 }
+let midiAudioScheduler=null;
 function clearPlaybackTimers(){
- midiTimers.forEach(clearTimeout);midiTimers=[];if(midiEndTimer){clearTimeout(midiEndTimer);midiEndTimer=null;}
+ midiTimers.forEach(clearTimeout);midiTimers=[];
+ if(midiAudioScheduler!==null){clearInterval(midiAudioScheduler);midiAudioScheduler=null;}
+ if(midiEndTimer){clearTimeout(midiEndTimer);midiEndTimer=null;}
 }
 function clearMidiVisuals(){
  midiVisualTokens.forEach((tokens,button)=>button.classList.remove('midi-playing'));midiVisualTokens.clear();
 }
 function stopMidiPlayback(){
- clearPlaybackTimers();midiPlaying=false;midiPaused=false;playbackElapsed=0;
+ clearPlaybackTimers();
+ if(midiVisualFrame)cancelAnimationFrame(midiVisualFrame);midiVisualFrame=0;
+ midiPlaying=false;midiPaused=false;playbackElapsed=0;
  midiStop.disabled=true;midiPlay.disabled=!midiEvents.length;midiPlay.textContent='▶ Reproducir';
  pauseMidiButton.disabled=true;pauseMidiButton.textContent='Ⅱ Pausar';updateTempo();
- clearMidiVisuals();if(window.sfStopAll)window.sfStopAll();
+ clearMidiVisuals();
+ if(window.sfStopSequence)window.sfStopSequence();else if(window.sfStopAll)window.sfStopAll();
  window.dispatchEvent(new CustomEvent('metalofono:play-stop'));
 }
 const pauseMidiButton=document.getElementById('pauseMidi');
@@ -540,18 +856,13 @@ function schedulePlaybackFrom(position){
    let current=timeline[0];
    for(const step of timeline){if(step.time<=position)current=step;else break;}
    window.dispatchEvent(new CustomEvent('metalofono:score-position',{detail:{index:current.index}}));
-   // Programar cada posición posterior por índice, no solo por tiempo.
-   // Así no se omiten posiciones consecutivas de silencios que compartan
-   // una marca temporal, y la secuencia continúa correctamente al reanudar.
    timeline.filter(step=>step.index>current.index).forEach(step=>{
      const delay=Math.max(0,(step.time-position)/tempoRate*1000);
-     const timer=setTimeout(()=>{
-       if(midiPlaying)window.dispatchEvent(new CustomEvent('metalofono:score-position',{detail:{index:step.index}}));
-     },delay);
+     const timer=setTimeout(()=>{if(midiPlaying)window.dispatchEvent(new CustomEvent('metalofono:score-position',{detail:{index:step.index}}));},delay);
      midiTimers.push(timer);
    });
  }
- const scheduled=[];
+ const audioQueue=[],visualQueue=[];
  midiEvents.forEach((ev,index)=>{
    const end=ev.start+Math.max(.025,ev.duration);
    if(end<=position)return;
@@ -559,52 +870,73 @@ function schedulePlaybackFrom(position){
    const isDrums=ev.channel===9,isMetal=!isDrums&&ev.channel===metalChannel;
    const button=isMetal?matchingKey(ev.note):null;
    const beginsNow=ev.start<=position;
-   scheduled.push({time:Math.max(0,ev.start-position)/tempoRate,priority:1,type:'on',ev,index,token,button,remaining:(end-Math.max(position,ev.start)),resumed:ev.start<=position});
-   scheduled.push({time:(end-position)/tempoRate,priority:0,type:'off',ev,index,token,button});
+   const onAt=Math.max(0,ev.start-position),offAt=Math.max(0,end-position);
+   audioQueue.push({at:onAt,type:'on',ev,index,program:isMetal?9:ev.program});
+   audioQueue.push({at:offAt,type:'off',ev,index});
+   visualQueue.push({at:onAt,type:'on',ev,index,token,button,remaining:end-Math.max(position,ev.start),resumed:beginsNow});
+   visualQueue.push({at:offAt,type:'off',ev,index,token,button});
  });
- scheduled.sort((a,b)=>a.time-b.time||a.priority-b.priority||a.index-b.index);
- scheduled.forEach(item=>{
+ audioQueue.sort((a,b)=>a.at-b.at||(a.type==='on'?1:-1)||a.index-b.index);
+ visualQueue.sort((a,b)=>a.at-b.at||(a.type==='on'?1:-1)||a.index-b.index);
+ const audioLead=.18,audioStart=window.sfGetCurrentTime()+audioLead;
+ let audioIndex=0;
+ const pumpAudio=()=>{
+   if(!midiPlaying)return;
+   const horizon=(window.sfGetCurrentTime()-audioStart)+audioLead+.22;
+   try{
+     while(audioIndex<audioQueue.length&&audioQueue[audioIndex].at/tempoRate<=horizon){
+       const item=audioQueue[audioIndex++],at=audioStart+item.at/tempoRate;
+       if(item.type==='off'){
+         if(!(muteGlockenspielPlayback&&item.ev.channel===0))window.sfScheduleNoteOff(item.ev.channel,item.ev.note,at);
+       }else if(!(muteGlockenspielPlayback&&item.ev.channel===0)){
+         window.sfScheduleNoteOn(item.ev.channel,item.ev.note,item.ev.velocity,item.program,at);
+       }
+     }
+   }catch(error){
+     if(midiAudioScheduler!==null){clearInterval(midiAudioScheduler);midiAudioScheduler=null;}
+     statusEl.textContent='Error al programar el audio MIDI: '+(error?.message||error);
+     console.error('MIDI audio scheduler:',error);
+     return;
+   }
+   if(audioIndex>=audioQueue.length&&midiAudioScheduler!==null){clearInterval(midiAudioScheduler);midiAudioScheduler=null;}
+ };
+ pumpAudio();
+ if(audioIndex<audioQueue.length)midiAudioScheduler=setInterval(pumpAudio,20);
+ visualQueue.forEach(item=>{
    const timer=setTimeout(()=>{
      if(!midiPlaying)return;
      const {ev,token,button}=item;
-     if(item.type==='off'){
-       if(!(muteGlockenspielPlayback&&ev.channel===0))window.sfNoteOff(ev.channel,ev.note);
-       if(button)setMidiVisual(button,token,false);
-       return;
-     }
-     const isDrums=ev.channel===9,isMetal=!isDrums&&ev.channel===metalChannel;
-     const program=isMetal?9:ev.program;
-     if(!(muteGlockenspielPlayback&&ev.channel===0))window.sfNoteOn(ev.channel,ev.note,ev.velocity,program).catch(()=>{});
+     if(item.type==='off'){if(button)setMidiVisual(button,token,false);return;}
      if(!item.resumed)window.dispatchEvent(new CustomEvent('metalofono:note',{detail:{event:ev}}));
-     if(isDrums)statusEl.textContent='Percusión General MIDI · Canal 10 · Nota '+ev.note;
-     else if(isMetal){setMidiVisual(button,token,true,item.remaining/tempoRate*1000);statusEl.textContent='Metalófono · Canal '+(ev.channel+1)+' · Nota '+ev.note;}
+     if(ev.channel===9)statusEl.textContent='Percusión General MIDI · Canal 10 · Nota '+ev.note;
+     else if(ev.channel===metalChannel){setMidiVisual(button,token,true,item.remaining/tempoRate*1000);statusEl.textContent='Metalófono · Canal '+(ev.channel+1)+' · Nota '+ev.note;}
      else statusEl.textContent='General MIDI · Canal '+(ev.channel+1)+' · Programa '+(ev.program+1);
-   },item.time*1000);
+   },item.at/tempoRate*1000);
    midiTimers.push(timer);
  });
  const scoreLast=timeline.length?timeline[timeline.length-1].time:0;
  const last=Math.max(scoreLast,...midiEvents.map(e=>e.start+e.duration));
- midiEndTimer=setTimeout(()=>{stopMidiPlayback();statusEl.textContent='Reproducción finalizada.';},Math.max(0,last-position)/tempoRate*1000+220);
+ midiEndTimer=setTimeout(()=>{stopMidiPlayback();statusEl.textContent='Reproducción finalizada.';},Math.max(0,last-position)/tempoRate*1000+260);
 }
 function pauseMidiPlayback(){
  if(!midiPlaying)return;
- playbackElapsed+=(performance.now()-playbackStartedAt)/1000*tempoRate;
- midiPlaying=false;midiPaused=true;clearPlaybackTimers();
- if(window.sfStopAll)window.sfStopAll();clearMidiVisuals();
+ playbackElapsed=window.sfSequenceTime?.()||0;
+ window.sfPauseSequence?.();
+ midiPlaying=false;midiPaused=true;if(midiVisualFrame)cancelAnimationFrame(midiVisualFrame);midiVisualFrame=0;clearMidiVisuals();
  pauseMidiButton.textContent='▶ Continuar';pauseMidiButton.disabled=false;
- midiStop.disabled=false;midiPlay.disabled=true;updateTempo();
- statusEl.textContent='Reproducción en pausa.';
+ midiStop.disabled=false;midiPlay.disabled=true;updateTempo();statusEl.textContent='Reproducción en pausa.';
 }
 async function resumeMidiPlayback(){
  if(!midiPaused)return;
  try{
-   await window.midiSoundfontInit();
-   midiPaused=false;midiPlaying=true;playbackStartedAt=performance.now();
-   pauseMidiButton.textContent='Ⅱ Pausar';pauseMidiButton.disabled=false;
-   midiStop.disabled=false;midiPlay.disabled=true;updateTempo();
-   schedulePlaybackFrom(playbackElapsed);
-   statusEl.textContent='Reproducción continuada.';
- }catch(err){stopMidiPlayback();statusEl.textContent='No se pudo continuar la reproducción: '+(err?.message||err);}
+  const unlock=window.midiSoundfontResume?.();if(unlock)await unlock;
+  window.sfSeekSequence?.(playbackElapsed);
+  // El posicionamiento reinicia el motor: reafirmar el instrumento manual antes de continuar.
+  window.sfResetManualInstrument?.();
+  window.sfPlaySequence?.();
+  midiPaused=false;midiPlaying=true;startSequencerVisuals(playbackElapsed);
+  pauseMidiButton.textContent='Ⅱ Pausar';pauseMidiButton.disabled=false;midiStop.disabled=false;midiPlay.disabled=true;updateTempo();statusEl.textContent='Reproducción continuada.';
+ }catch(err){stopSequencerPlayback();statusEl.textContent='No se pudo continuar la reproducción: '+(err?.message||err);}
 }
 midiLoad.addEventListener('click',()=>{midiInput.value='';midiInput.click();});
 midiInput.addEventListener('change',async()=>{
@@ -612,7 +944,7 @@ midiInput.addEventListener('change',async()=>{
  const extension=(file.name.split('.').pop()||'').toLowerCase();
  const isMusicXml=['xml','musicxml','mxl'].includes(extension)||/xml/.test(file.type);
  const isMidi=['mid','midi'].includes(extension)||/midi/.test(file.type);
- midiPlay.disabled=true;midiStop.disabled=true;midiEvents=[];
+ midiPlay.disabled=true;midiStop.disabled=true;midiEvents=[];midiSequenceBuffer=null;
  midiName.textContent=file.name;midiName.title=file.name;
  if(isMusicXml){
   if(typeof window.openMusicXmlFile!=='function'){
@@ -632,7 +964,7 @@ midiInput.addEventListener('change',async()=>{
  }
  window.hideMusicXmlScore?.();
  try{
-  midiEvents=parseMidi(await file.arrayBuffer());midiPlay.disabled=!midiEvents.length;midiStop.disabled=true;
+  midiSequenceBuffer=await file.arrayBuffer();midiEvents=parseMidi(midiSequenceBuffer);midiPlay.disabled=!midiEvents.length;midiStop.disabled=true;
   const channelCounts=[...new Set(midiEvents.map(e=>e.channel+1))].sort((a,b)=>a-b).join(', ');
   statusEl.textContent=`MIDI cargado: ${midiEvents.length} notas · Canales presentes: ${channelCounts||'ninguno'}. Metalófono: canal ${Number(midiChannel.value)+1}. La reproducción iluminará las láminas sin mostrar partitura.`;
  }catch(err){midiEvents=[];midiPlay.disabled=true;midiName.textContent='MIDI no válido';statusEl.textContent=err.message;}
@@ -640,26 +972,23 @@ midiInput.addEventListener('change',async()=>{
 });
 window.addEventListener('metalofono:musicxml-loaded',e=>{
  const sourceEvents=e.detail?.events||[];
- midiEvents=sourceEvents.map(ev=>({...ev,velocity:ev.velocity||100}));
+ midiEvents=sourceEvents.map(ev=>({...ev,velocity:ev.velocity||100}));midiSequenceBuffer=eventsToMidiBuffer(midiEvents);
  midiPlay.disabled=!midiEvents.length;midiStop.disabled=true;
  midiName.textContent='MusicXML: '+(midiName.title||'partitura cargada');
  const channels=[...new Set(midiEvents.map(ev=>ev.channel+1))].sort((a,b)=>a-b).join(', ');
  statusEl.textContent='Partitura cargada: '+midiEvents.length+' notas · Canales MIDI: '+channels+'. Se respetan los instrumentos y programas del archivo.';
 });
-midiChannel.addEventListener('change',()=>{statusEl.textContent=Number(midiChannel.value)===9?'El canal 10 está reservado para percusión General MIDI.':'Canal '+(Number(midiChannel.value)+1)+' seleccionado para el metalófono.';});
+midiChannel.addEventListener('change',()=>{
+ const nextChannel=Number(midiChannel.value);
+ if(muteGlockenspielPlayback)mutedPlaybackChannel=nextChannel;
+ statusEl.textContent=nextChannel===9?'El canal 10 está reservado para percusión General MIDI.':'Canal '+(nextChannel+1)+' seleccionado para el metalófono.';
+});
 midiPlay.addEventListener('click',async()=>{
  if(!midiEvents.length)return;
  stopMidiPlayback();window.dispatchEvent(new CustomEvent('metalofono:play-start'));
- midiPlaying=true;playbackElapsed=0;playbackStartedAt=performance.now();
- updateTempo();midiPlay.disabled=true;midiStop.disabled=false;pauseMidiButton.disabled=false;midiPlay.textContent='♫ Preparando audio';
- try{
-   await window.midiSoundfontInit();
-   if(!midiPlaying)return;
-   midiPlay.textContent='♫ Reproduciendo';
-   schedulePlaybackFrom(0);
- }catch(err){
-   stopMidiPlayback();statusEl.textContent='No se pudo iniciar el motor SoundFont: '+(err?.message||err);
- }
+ updateTempo();midiPlay.disabled=true;midiStop.disabled=false;pauseMidiButton.disabled=false;midiPlay.textContent='♫ Preparando secuenciador';
+ try{await playWithSequencer();}
+ catch(err){stopMidiPlayback();statusEl.textContent='No se pudo iniciar el secuenciador MIDI: '+(err?.message||err);console.error(err);}
 });
 pauseMidiButton.addEventListener('click',()=>{if(midiPlaying)pauseMidiPlayback();else if(midiPaused)resumeMidiPlayback();});
 midiStop.addEventListener('click',()=>{stopMidiPlayback();statusEl.textContent='Reproducción detenida.';});
@@ -667,10 +996,18 @@ document.getElementById('volume').addEventListener('input',e=>{volume=Number(e.t
 document.getElementById('octaveDown').addEventListener('click',()=>{octaveShift=Math.max(-2,octaveShift-1);refreshAll()});document.getElementById('octaveUp').addEventListener('click',()=>{octaveShift=Math.min(2,octaveShift+1);refreshAll()});
 document.getElementById('enharmonicButton').addEventListener('click',()=>{accidentalMode=accidentalMode==='sharp'?'flat':'sharp';refreshAll()});document.getElementById('keyboardToggle').addEventListener('click',()=>{keyboardMode=!keyboardMode;refreshAll()});
 const dlg=document.getElementById('settings');document.getElementById('settingsButton').addEventListener('click',()=>dlg.showModal());document.getElementById('closeSettings').addEventListener('click',()=>dlg.close());dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});document.getElementById('palette').addEventListener('change',e=>{palette=e.target.value;refreshAll()});
-const manualDialog=document.getElementById('manualDialog'),manualPageImage=document.getElementById('manualPageImage'),manualPageCount=document.getElementById('manualPageCount'),manualPrev=document.getElementById('manualPrev'),manualNext=document.getElementById('manualNext');let manualPage=1;function showManualPage(page){manualPage=Math.max(1,Math.min(2,page));manualPageImage.src=manualPage===1?'./manual-pagina-1.webp':'./manual-pagina-2.webp';manualPageImage.alt='Manual de instrucciones del Metalófono LDM, página '+manualPage+' de 2.';manualPageCount.textContent='Página '+manualPage+' de 2';manualPrev.disabled=manualPage===1;manualNext.disabled=manualPage===2;manualNext.textContent=manualPage===2?'Última página':'Siguiente →';}document.getElementById('manualButton').addEventListener('click',()=>{showManualPage(1);manualDialog.showModal();});manualPrev.addEventListener('click',()=>showManualPage(manualPage-1));manualNext.addEventListener('click',()=>showManualPage(manualPage+1));document.getElementById('closeManual').addEventListener('click',()=>manualDialog.close());manualDialog.addEventListener('click',e=>{if(e.target===manualDialog)manualDialog.close();});manualDialog.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')showManualPage(manualPage-1);if(e.key==='ArrowRight')showManualPage(manualPage+1);});
+const aboutDialog=document.getElementById('aboutDialog');document.getElementById('aboutButton').addEventListener('click',()=>aboutDialog.showModal());document.getElementById('closeAbout').addEventListener('click',()=>aboutDialog.close());aboutDialog.addEventListener('click',e=>{if(e.target===aboutDialog)aboutDialog.close()});
+const manualDialog=document.getElementById('manualDialog'),manualPageImage=document.getElementById('manualPageImage'),manualPageCount=document.getElementById('manualPageCount'),manualPrev=document.getElementById('manualPrev'),manualNext=document.getElementById('manualNext');let manualPage=1;const manualPages=['','./manual-pagina-1.svg','./manual-pagina-2-aprobada.svg','./manual-pagina-3.svg'];function showManualPage(page){manualPage=Math.max(1,Math.min(3,page));manualPageImage.src=manualPages[manualPage];manualPageImage.alt='Manual de instrucciones del Metalófono LDM, página '+manualPage+' de 3.';manualPageCount.textContent='Página '+manualPage+' de 3';manualPrev.disabled=manualPage===1;manualNext.disabled=manualPage===3;manualNext.textContent=manualPage===3?'Última página':'Siguiente →';}document.getElementById('manualButton').addEventListener('click',()=>{showManualPage(1);manualDialog.showModal();});manualPrev.addEventListener('click',()=>showManualPage(manualPage-1));manualNext.addEventListener('click',()=>showManualPage(manualPage+1));document.getElementById('closeManual').addEventListener('click',()=>manualDialog.close());manualDialog.addEventListener('click',e=>{if(e.target===manualDialog)manualDialog.close();});manualDialog.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')showManualPage(manualPage-1);if(e.key==='ArrowRight')showManualPage(manualPage+1);});
 refreshAll();if('serviceWorker'in navigator&&location.protocol!=='file:')addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').then(()=>statusEl.textContent='Listo para tocar.').catch(()=>{}));
 </script>
-<script type="module" id="soundfontModule" src="./midi-soundfont.js"></script>
+<script type="module" id="soundfontModule" src="./midi-soundfont.js?v=67"></script>
 <script src="https://cdn.jsdelivr.net/npm/opensheetmusicdisplay@3.0.0/build/opensheetmusicdisplay.min.js"></script>
 <script src="./score-viewer.js"></script>
 </body></html>
+
+<style id="mobile-v43-key-spacing">
+/* V43: separación ligeramente mayor entre láminas, solo en dispositivos táctiles. */
+@media(pointer:coarse) and (max-width:1366px){
+ .natural-row,.accidental-row{column-gap:4px!important;}
+}
+</style>

@@ -1,12 +1,21 @@
-const CACHE = 'metalofono-pwa-v38-etiquetas-completas';
+const CACHE = 'metalofono-v15-definitive-legal-20261220';
+// Service Worker de la versión definitiva de Metalófono LDM.
 const FILES = [
   './',
   './index.html',
-  './manual-pagina-1.webp',
-  './manual-pagina-2.webp',
+  './LEEME.md',
+  './LICENSE',
+  './README.md',
+  './THIRD-PARTY-LICENSES.txt',
+  './LICENSE-MUSESCORE-GENERAL.txt',
+  './LICENSE-OPENSHEETMUSICDISPLAY.txt',
+  './manual-pagina-1.svg',
+  './manual-pagina-2-aprobada.svg',
+  './manual-pagina-3.svg',
   './manifest.webmanifest',
-  './icons/icon.svg',
-  './midi-soundfont.js',
+  './icons/icon-192.png',
+  './icons/icon-512.png',
+  './midi-soundfont.js?v=67',
   './score-viewer.js',
   './vendor/spessasynth_lib/dist/index.js',
   './vendor/spessasynth_lib/dist/spessasynth_processor.min.js',
@@ -28,7 +37,7 @@ self.addEventListener('activate', event => {
   event.waitUntil(
     caches.keys()
       .then(keys => Promise.all(keys
-        .filter(key => key.startsWith('metalofono-pwa-') && key !== CACHE)
+        .filter(key => key.startsWith('metalofono-') && key !== CACHE)
         .map(key => caches.delete(key))))
       .then(() => self.clients.claim())
   );
