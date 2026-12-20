@@ -1,4 +1,4 @@
-const CACHE = 'metalofono-v15-definitive-legal-20261220';
+const CACHE = 'metalofono-v16-dual-synth-experiment';
 // Service Worker de la versión definitiva de Metalófono LDM.
 const FILES = [
   './',
@@ -15,7 +15,7 @@ const FILES = [
   './manifest.webmanifest',
   './icons/icon-192.png',
   './icons/icon-512.png',
-  './midi-soundfont.js?v=67',
+  './midi-soundfont-dual.js?v=1',
   './score-viewer.js',
   './vendor/spessasynth_lib/dist/index.js',
   './vendor/spessasynth_lib/dist/spessasynth_processor.min.js',
