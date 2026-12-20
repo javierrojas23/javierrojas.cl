@@ -1,0 +1,33 @@
+name: Validar Metalófono doble sintetizador experimental
+
+on:
+  push:
+    branches:
+      - metalofono-doble-sintetizador-experimental
+    paths:
+      - 'public/metalofono/**'
+      - 'scripts/copy-osmd.mjs'
+      - 'package.json'
+      - '.github/workflows/metalofono-doble-sintetizador-experimental.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Install dependencies
+        run: npm install
+      - name: Build Astro site
+        run: npm run build
+      - name: Verify experimental audio module
+        run: test -s dist/metalofono/midi-soundfont-dual.js
+      - name: Verify experimental module reference
+        run: grep -q 'midi-soundfont-dual.js?v=1' dist/metalofono/index.html
