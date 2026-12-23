@@ -194,11 +194,33 @@ window.sfSequenceFinished=()=>!!midiSequencer?.isFinished;
 // Compatibilidad con la interfaz existente. El motor manual no recibe MIDI,
 // por lo que el programa Glockenspiel no se ve afectado por la secuencia.
 window.sfResetManualInstrument=()=>!!(manualSynth&&manualProgramReady);
-window.sfPlayMetalNote=async note=>{
-  await window.midiSoundfontResume();
-  if(!manualSynth||!manualProgramReady)throw new Error("El sintetizador manual Glockenspiel no está preparado.");
-  manualSynth.noteOn(MANUAL_CHANNEL,note,112);
-  window.setTimeout(()=>manualSynth?.noteOff(MANUAL_CHANNEL,note),1100);
+// Ruta de baja latencia para las pulsaciones manuales. Si el AudioContext
+// ya está activo (caso normal durante la reproducción), enviar Note On sin
+// esperar una Promise ni volver a ejecutar la rutina de reanudación.
+const manualNoteOffTimers=new Map();
+window.sfPlayMetalNote=note=>{
+  if(!manualSynth||!manualProgramReady||!context||context.state==="closed"){
+    return Promise.reject(new Error("El sintetizador manual Glockenspiel no está preparado."));
+  }
+  const play=()=>{
+    if(!manualSynth||!manualProgramReady||!context||context.state==="closed"){
+      throw new Error("El sintetizador manual Glockenspiel no está disponible.");
+    }
+    const previousTimer=manualNoteOffTimers.get(note);
+    if(previousTimer)clearTimeout(previousTimer);
+    manualSynth.noteOn(MANUAL_CHANNEL,note,112);
+    const timer=window.setTimeout(()=>{
+      manualSynth?.noteOff(MANUAL_CHANNEL,note);
+      manualNoteOffTimers.delete(note);
+    },1100);
+    manualNoteOffTimers.set(note,timer);
+  };
+  if(context.state==="running"){
+    try{play();return Promise.resolve();}
+    catch(error){return Promise.reject(error);}
+  }
+  // Solo se toma la ruta asíncrona cuando el navegador suspendió el contexto.
+  return context.resume().then(play);
 };
 window.sfStopAll=stopAll;
 window.sfSetVolume=setVolume;
