@@ -129,6 +129,20 @@ export async function noteOff(channel,note,scheduledTime){
   if(!fileSynth)return;
   fileSynth.noteOff(channel,note,Number.isFinite(scheduledTime)?{time:scheduledTime}:undefined);
 }
+// Prueba diagnóstica: cerrar únicamente el motor de archivos y conservar intacto
+// el sintetizador manual. Es una operación de una sola vía; recargar la PWA
+// restaura ambos motores y permite volver a reproducir archivos.
+window.sfReleaseFileEngineForTest=async()=>{
+  if(midiSequencer){try{midiSequencer.pause();}catch(_){}}
+  fileSynth?.stopAll(true);
+  const context=fileContext;
+  midiSequencer=null;fileSynth=null;fileContext=null;fileOutput=null;
+  filePrograms.clear();
+  if(context&&context.state!=="closed"){
+    try{await context.close();}catch(error){console.warn("No se pudo cerrar el contexto de archivos:",error);}
+  }
+  return {manualContextState:manualContext?.state||"unavailable",fileEngineClosed:!fileContext};
+};
 export async function stopAll(){fileSynth?.stopAll(true);manualSynth?.stopAll(true);}
 export async function setVolume(value){
   const v=Math.max(0,Math.min(1,value));
