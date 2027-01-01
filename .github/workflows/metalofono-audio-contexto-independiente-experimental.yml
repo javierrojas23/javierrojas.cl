@@ -3,12 +3,12 @@ name: Validar Metalófono con AudioContext independiente
 on:
   push:
     branches:
-      - metalofono-audio-contexto-independiente-experimental
+      - metalofono-prueba-aislamiento-motor-archivos
     paths:
       - 'public/metalofono/**'
       - 'scripts/copy-osmd.mjs'
       - 'package.json'
-      - '.github/workflows/metalofono-audio-contexto-independiente-experimental.yml'
+      - '.github/workflows/metalofono-prueba-aislamiento-motor-archivos.yml'
 
 permissions:
   contents: read
@@ -33,3 +33,8 @@ jobs:
         run: |
           grep -q 'new AudioContextClass({latencyHint:"interactive"})' public/metalofono/midi-soundfont-dual.js
           grep -q 'midi-soundfont-dual.js?v=2' dist/metalofono/index.html
+
+      - name: Verify diagnostic isolation control
+        run: |
+          grep -q 'sfReleaseFileEngineForTest' public/metalofono/midi-soundfont-dual.js
+          grep -q 'isolateFileAudio' public/metalofono/index.html
