@@ -1,14 +1,14 @@
 import { WorkletSynthesizer, Sequencer } from "spessasynth_lib";
 
-// Experimento: separar también los AudioContext. El motor de archivos y el
-// motor manual tienen Worklet, grafo de audio, reloj y salida Gain propios.
-let fileContext=null, manualContext=null;
-let fileSynth=null, manualSynth=null, midiSequencer=null;
-let fileOutput=null, manualOutput=null, initPromise=null;
+// Experimento: un solo AudioContext y una sola instancia de SpessaSynth.
+// El canal elegido para el metalófono se reserva para la ejecución manual
+// cuando el usuario activa "Silenciar metalófono" durante la reproducción.
+let audioContext=null, synth=null, midiSequencer=null;
+let outputGain=null, initPromise=null;
 const SOUNDFONT_URL="https://recursos.javierrojas.cl/metalofono/MuseScore_General.sf3";
-const filePrograms=new Map();
-const MANUAL_CHANNEL=0, MANUAL_PROGRAM=9;
-let manualProgramReady=false;
+const channelPrograms=new Map();
+const MANUAL_PROGRAM=9;
+let manualChannel=0, manualProgramReady=false;
 
 function reportProgress(percent,message){
   window.dispatchEvent(new CustomEvent("soundfont-progress",{detail:{percent,message}}));
@@ -18,7 +18,7 @@ async function readSoundFont(response){
   if(!response.body?.getReader){
     reportProgress(total?8:null,"Descargando MuseScore General SF3...");
     const buffer=await response.arrayBuffer();
-    reportProgress(76,"Descarga completa. Preparando motores de audio...");
+    reportProgress(76,"Descarga completa. Preparando el motor de audio...");
     return buffer;
   }
   const reader=response.body.getReader(),chunks=[];
@@ -33,53 +33,40 @@ async function readSoundFont(response){
   }
   const bytes=new Uint8Array(loaded);let offset=0;
   for(const chunk of chunks){bytes.set(chunk,offset);offset+=chunk.byteLength;}
-  reportProgress(76,"Descarga completa. Preparando motores de audio...");
+  reportProgress(76,"Descarga completa. Preparando el motor de audio...");
   return bytes.buffer;
 }
-function connectOutput(synth,audioContext,volume){
-  const gain=audioContext.createGain();gain.gain.value=volume;
-  synth.connect(gain);gain.connect(audioContext.destination);return gain;
+function selectedManualChannel(){
+  const value=Number(document.getElementById("midiChannel")?.value??0);
+  return Number.isInteger(value)&&value>=0&&value<=15?value:0;
 }
-async function closeContexts(){
-  const contexts=[fileContext,manualContext].filter(Boolean);
-  fileContext=null;manualContext=null;
-  await Promise.all(contexts.map(async ctx=>{
-    if(ctx.state!=="closed"){try{await ctx.close();}catch(_){}}
-  }));
+function configureManualChannel(channel=selectedManualChannel()){
+  if(!synth)return false;
+  manualChannel=channel;
+  synth.programChange(manualChannel,MANUAL_PROGRAM);
+  channelPrograms.set(manualChannel,MANUAL_PROGRAM);
+  manualProgramReady=true;
+  return true;
 }
-
 export async function initSoundFont(){
-  if(fileSynth&&manualSynth)return {fileSynth,manualSynth};
+  if(synth&&audioContext)return {synth};
   if(initPromise)return initPromise;
   initPromise=(async()=>{
-    reportProgress(1,"Iniciando dos sistemas de audio aislados...");
-    await closeContexts();
-    fileSynth=null;manualSynth=null;midiSequencer=null;
-    fileOutput=null;manualOutput=null;filePrograms.clear();manualProgramReady=false;
+    reportProgress(1,"Iniciando un único motor de audio...");
     const AudioContextClass=window.AudioContext||window.webkitAudioContext;
     if(!AudioContextClass)throw new Error("Este navegador no admite Web Audio.");
-    fileContext=new AudioContextClass({latencyHint:"interactive"});
-    manualContext=new AudioContextClass({latencyHint:"interactive"});
-    // Safari puede mantenerlos suspendidos hasta el gesto explícito del usuario.
-    const initialResume=Promise.all([
-      fileContext.resume().catch(()=>{}),
-      manualContext.resume().catch(()=>{})
-    ]);
-    reportProgress(3,"Preparando motores de audio independientes...");
-    const workletPath="./vendor/spessasynth_lib/dist/spessasynth_processor.min.js";
-    await Promise.all([
-      fileContext.audioWorklet.addModule(workletPath),
-      manualContext.audioWorklet.addModule(workletPath)
-    ]);
-    fileSynth=new WorkletSynthesizer(fileContext);
-    manualSynth=new WorkletSynthesizer(manualContext);
-    midiSequencer=new Sequencer(fileSynth,{skipToFirstNoteOn:false});
-    reportProgress(6,"Esperando que ambos motores estén listos...");
+    audioContext=new AudioContextClass({latencyHint:"interactive"});
+    const initialResume=audioContext.resume().catch(()=>{});
+    reportProgress(3,"Preparando AudioWorklet...");
+    await audioContext.audioWorklet.addModule("./vendor/spessasynth_lib/dist/spessasynth_processor.min.js");
+    synth=new WorkletSynthesizer(audioContext);
+    midiSequencer=new Sequencer(synth,{skipToFirstNoteOn:false});
+    reportProgress(6,"Esperando que SpessaSynth esté listo...");
     let readyTimer;
     try{
       await Promise.race([
-        Promise.all([fileSynth.isReady,manualSynth.isReady]),
-        new Promise((_,reject)=>{readyTimer=setTimeout(()=>reject(new Error("Los dos sintetizadores no respondieron a tiempo.")),30000);})
+        synth.isReady,
+        new Promise((_,reject)=>{readyTimer=setTimeout(()=>reject(new Error("El sintetizador no respondió a tiempo.")),30000);})
       ]);
     }finally{clearTimeout(readyTimer);}
     reportProgress(8,"Descargando MuseScore General SF3...");
@@ -87,67 +74,56 @@ export async function initSoundFont(){
     if(!response.ok)throw new Error("No se pudo cargar MuseScore General SF3 desde R2 (HTTP "+response.status+").");
     if(response.type==="opaque")throw new Error("R2 no permite leer el SoundFont por CORS.");
     const soundFont=await readSoundFont(response);
-    reportProgress(78,"Cargando el banco para la reproducción de archivos...");
-    await fileSynth.soundBankManager.addSoundBank(soundFont.slice(0),"musescore-files");
-    reportProgress(89,"Cargando el banco exclusivo del instrumento manual...");
-    await manualSynth.soundBankManager.addSoundBank(soundFont.slice(0),"musescore-manual");
-    reportProgress(96,"Configurando Glockenspiel manual...");
-    manualSynth.programChange(MANUAL_CHANNEL,MANUAL_PROGRAM);
-    manualProgramReady=true;
-    const volume=Number(document.getElementById("volume")?.value||72)/100;
-    fileOutput=connectOutput(fileSynth,fileContext,volume);
-    manualOutput=connectOutput(manualSynth,manualContext,volume);
+    reportProgress(80,"Cargando MuseScore General SF3 en el motor...");
+    await synth.soundBankManager.addSoundBank(soundFont,"musescore-main");
+    reportProgress(95,"Configurando Glockenspiel manual...");
+    configureManualChannel();
+    const gain=audioContext.createGain();
+    gain.gain.value=Number(document.getElementById("volume")?.value||72)/100;
+    synth.connect(gain);gain.connect(audioContext.destination);outputGain=gain;
     await new Promise(resolve=>setTimeout(resolve,0));
-    if(!fileSynth||!manualSynth||fileContext?.state==="closed"||manualContext?.state==="closed"){
-      throw new Error("Uno de los sistemas de audio se cerró durante la preparación.");
-    }
+    if(!synth||audioContext?.state==="closed")throw new Error("El sistema de audio se cerró durante la preparación.");
     initialResume.catch(()=>{});
-    reportProgress(100,"¡Los dos sistemas de audio están listos!");
+    reportProgress(100,"¡El motor de audio está listo!");
     window.dispatchEvent(new CustomEvent("soundfont-ready"));
-    return {fileSynth,manualSynth};
+    return {synth};
   })().catch(async error=>{
-    initPromise=null;fileSynth=null;manualSynth=null;midiSequencer=null;
-    fileOutput=null;manualOutput=null;manualProgramReady=false;
-    await closeContexts();
+    initPromise=null;
+    try{synth?.destroy();}catch(_){}
+    synth=null;midiSequencer=null;outputGain=null;manualProgramReady=false;
+    const context=audioContext;audioContext=null;
+    if(context&&context.state!=="closed"){try{await context.close();}catch(_){}}
     window.dispatchEvent(new CustomEvent("soundfont-error",{detail:{message:error?.message||String(error)}}));
     throw error;
   });
   return initPromise;
 }
-
 export async function noteOn(channel,note,velocity,program=0,scheduledTime,forceProgramChange=false){
   await initSoundFont();
-  if(fileContext.state==="suspended")await fileContext.resume();
+  if(audioContext.state==="suspended")await audioContext.resume();
   const opts=Number.isFinite(scheduledTime)?{time:scheduledTime}:undefined;
   if(channel!==9){
-    const previous=filePrograms.get(channel);
-    if(forceProgramChange||previous!==program){fileSynth.programChange(channel,program,opts);filePrograms.set(channel,program);}
+    const previous=channelPrograms.get(channel);
+    if(forceProgramChange||previous!==program){synth.programChange(channel,program,opts);channelPrograms.set(channel,program);}
   }
-  fileSynth.noteOn(channel,note,Math.max(1,Math.min(127,velocity)),opts);
+  synth.noteOn(channel,note,Math.max(1,Math.min(127,velocity)),opts);
 }
 export async function noteOff(channel,note,scheduledTime){
-  if(!fileSynth)return;
-  fileSynth.noteOff(channel,note,Number.isFinite(scheduledTime)?{time:scheduledTime}:undefined);
+  if(!synth)return;
+  synth.noteOff(channel,note,Number.isFinite(scheduledTime)?{time:scheduledTime}:undefined);
 }
-export async function stopAll(){fileSynth?.stopAll(true);manualSynth?.stopAll(true);}
+export async function stopAll(){synth?.stopAll(true);}
 export async function setVolume(value){
   const v=Math.max(0,Math.min(1,value));
-  if(fileOutput&&fileContext)fileOutput.gain.setTargetAtTime(v,fileContext.currentTime,.02);
-  if(manualOutput&&manualContext)manualOutput.gain.setTargetAtTime(v,manualContext.currentTime,.02);
+  if(outputGain&&audioContext)outputGain.gain.setTargetAtTime(v,audioContext.currentTime,.02);
 }
 
 window.midiSoundfontInit=initSoundFont;
 window.midiSoundfontResume=async()=>{
-  if(!fileSynth||!manualSynth||!fileContext||!manualContext||
-     fileContext.state==="closed"||manualContext.state==="closed")await initSoundFont();
-  await Promise.all([
-    fileContext.state!=="running"?fileContext.resume():Promise.resolve(),
-    manualContext.state!=="running"?manualContext.resume():Promise.resolve()
-  ]);
-  if(fileContext.state!=="running"||manualContext.state!=="running"){
-    throw new Error("Safari no pudo activar ambos sistemas de audio. Toca nuevamente Reproducir.");
-  }
-  if(!manualProgramReady&&manualSynth){manualSynth.programChange(MANUAL_CHANNEL,MANUAL_PROGRAM);manualProgramReady=true;}
+  if(!synth||!audioContext||audioContext.state==="closed")await initSoundFont();
+  if(audioContext.state!=="running")await audioContext.resume();
+  if(audioContext.state!=="running")throw new Error("Safari no pudo activar el sistema de audio. Toca nuevamente Reproducir.");
+  if(!manualProgramReady||manualChannel!==selectedManualChannel())configureManualChannel();
 };
 window.sfNoteOn=(ch,note,vel,program,time)=>noteOn(ch,note,vel,program,time).catch(error=>{
   console.error("SoundFont Note On:",error);
@@ -156,20 +132,19 @@ window.sfNoteOn=(ch,note,vel,program,time)=>noteOn(ch,note,vel,program,time).cat
 });
 window.sfNoteOff=(ch,note,time)=>noteOff(ch,note,time);
 window.sfScheduleNoteOn=(ch,note,vel,program=0,time)=>{
-  if(!fileSynth||!fileContext||fileContext.state!=="running")throw new Error("El sintetizador de archivos no está activo.");
+  if(!synth||!audioContext||audioContext.state!=="running")throw new Error("El sintetizador no está activo.");
   const opts=Number.isFinite(time)?{time}:undefined;
-  if(ch!==9&&filePrograms.get(ch)!==program){fileSynth.programChange(ch,program,opts);filePrograms.set(ch,program);}
-  fileSynth.noteOn(ch,note,Math.max(1,Math.min(127,vel)),opts);
+  if(ch!==9&&channelPrograms.get(ch)!==program){synth.programChange(ch,program,opts);channelPrograms.set(ch,program);}
+  synth.noteOn(ch,note,Math.max(1,Math.min(127,vel)),opts);
 };
 window.sfScheduleNoteOff=(ch,note,time)=>{
-  if(!fileSynth)return;
-  fileSynth.noteOff(ch,note,Number.isFinite(time)?{time}:undefined);
+  if(!synth)return;
+  synth.noteOff(ch,note,Number.isFinite(time)?{time}:undefined);
 };
-window.sfGetCurrentTime=()=>fileSynth?.currentTime??fileContext?.currentTime??0;
-
+window.sfGetCurrentTime=()=>synth?.currentTime??audioContext?.currentTime??0;
 window.sfLoadSequence=async buffer=>{
   await initSoundFont();
-  if(!midiSequencer)midiSequencer=new Sequencer(fileSynth,{skipToFirstNoteOn:false});
+  if(!midiSequencer)midiSequencer=new Sequencer(synth,{skipToFirstNoteOn:false});
   return new Promise((resolve,reject)=>{
     const id="metalofono-load-"+Date.now();let timeout;
     const cleanup=()=>{clearTimeout(timeout);midiSequencer.eventHandler.removeEvent("songChange",id);midiSequencer.eventHandler.removeEvent("midiError",id);};
@@ -202,45 +177,40 @@ window.sfPlaySequence=()=>{
 window.sfPauseSequence=()=>midiSequencer?.pause();
 window.sfStopSequence=()=>{
   if(midiSequencer){midiSequencer.pause();try{midiSequencer.currentTime=0;}catch(_){}}
-  fileSynth?.stopAll(true);filePrograms.clear();
+  synth?.stopAll(true);channelPrograms.clear();manualProgramReady=false;
 };
 window.sfMuteChannel=(channel,muted)=>{
-  if(!fileSynth)return;
-  const midiChannel=fileSynth.midiChannels?.[Number(channel)];
+  if(!synth)return;
+  const midiChannel=synth.midiChannels?.[Number(channel)];
   if(!midiChannel||typeof midiChannel.setSystemParameter!=="function")throw new Error("SpessaSynth no expone el canal MIDI "+(Number(channel)+1)+" para silenciarlo.");
   midiChannel.setSystemParameter("isMuted",Boolean(muted));
 };
 window.sfSeekSequence=time=>{if(midiSequencer)midiSequencer.currentTime=time;};
 window.sfSequenceTime=()=>midiSequencer?.currentHighResolutionTime??midiSequencer?.currentTime??0;
 window.sfSequenceFinished=()=>!!midiSequencer?.isFinished;
-
-window.sfResetManualInstrument=()=>!!(manualSynth&&manualProgramReady);
+window.sfResetManualInstrument=()=>configureManualChannel();
 const manualNoteOffTimers=new Map();
-window.sfPlayMetalNote=note=>{
-  if(!manualSynth||!manualProgramReady||!manualContext||manualContext.state==="closed"){
-    return Promise.reject(new Error("El sintetizador manual Glockenspiel no está preparado."));
-  }
+window.sfPlayMetalNote=(note,channel=selectedManualChannel())=>{
+  if(!synth||!audioContext||audioContext.state==="closed")return Promise.reject(new Error("El sintetizador Glockenspiel no está preparado."));
   const play=()=>{
-    if(!manualSynth||!manualProgramReady||!manualContext||manualContext.state==="closed"){
-      throw new Error("El sintetizador manual Glockenspiel no está disponible.");
-    }
+    if(!synth||!audioContext||audioContext.state==="closed")throw new Error("El sintetizador Glockenspiel no está disponible.");
+    if(channel!==manualChannel||!manualProgramReady)configureManualChannel(channel);
     const previousTimer=manualNoteOffTimers.get(note);
     if(previousTimer)clearTimeout(previousTimer);
-    manualSynth.noteOn(MANUAL_CHANNEL,note,112);
+    synth.noteOn(channel,note,112);
     const timer=window.setTimeout(()=>{
-      manualSynth?.noteOff(MANUAL_CHANNEL,note);
+      synth?.noteOff(channel,note);
       manualNoteOffTimers.delete(note);
     },1100);
     manualNoteOffTimers.set(note,timer);
   };
-  if(manualContext.state==="running"){
+  if(audioContext.state==="running"){
     try{play();return Promise.resolve();}
     catch(error){return Promise.reject(error);}
   }
-  return manualContext.resume().then(play);
+  return audioContext.resume().then(play);
 };
 window.sfStopAll=stopAll;
 window.sfSetVolume=setVolume;
-
 window.dispatchEvent(new Event("soundfont-module-ready"));
-initSoundFont().catch(error=>console.error("No se pudieron preparar los dos sistemas de audio:",error));
+initSoundFont().catch(error=>console.error("No se pudo preparar SpessaSynth:",error));
