@@ -190,14 +190,41 @@ window.sfSequenceTime=()=>midiSequencer?.currentHighResolutionTime??midiSequence
 window.sfSequenceFinished=()=>!!midiSequencer?.isFinished;
 window.sfResetManualInstrument=()=>configureManualChannel();
 const manualNoteOffTimers=new Map();
+// Diagnóstico temporal: registra la ruta táctil sin alterar la programación de audio.
+window.__metalLatency=window.__metalLatency||{samples:[],lastPointerAt:0};
+window.sfGetLatencyDiagnostics=()=>({
+  samples:window.__metalLatency.samples.slice(-30),
+  contextState:audioContext?.state||"unavailable",
+  sampleRate:audioContext?.sampleRate||null,
+  baseLatency:audioContext?.baseLatency??null,
+  outputLatency:audioContext?.outputLatency??null,
+  currentTime:audioContext?.currentTime??null
+});
 window.sfPlayMetalNote=(note,channel=selectedManualChannel())=>{
+  const calledAt=performance.now();
   if(!synth||!audioContext||audioContext.state==="closed")return Promise.reject(new Error("El sintetizador Glockenspiel no está preparado."));
   const play=()=>{
+    const beforeNoteOn=performance.now();
     if(!synth||!audioContext||audioContext.state==="closed")throw new Error("El sintetizador Glockenspiel no está disponible.");
     if(channel!==manualChannel||!manualProgramReady)configureManualChannel(channel);
     const previousTimer=manualNoteOffTimers.get(note);
     if(previousTimer)clearTimeout(previousTimer);
     synth.noteOn(channel,note,112);
+    const afterNoteOn=performance.now();
+    const diag=window.__metalLatency;
+    if(diag){
+      diag.samples.push({
+        pointerToPlayMs:diag.lastPointerAt?+(calledAt-diag.lastPointerAt).toFixed(2):null,
+        playToNoteOnMs:+(beforeNoteOn-calledAt).toFixed(2),
+        noteOnCallMs:+(afterNoteOn-beforeNoteOn).toFixed(2),
+        contextState:audioContext.state,
+        baseLatency:audioContext.baseLatency??null,
+        outputLatency:audioContext.outputLatency??null,
+        sampleRate:audioContext.sampleRate,
+        at:new Date().toISOString()
+      });
+      if(diag.samples.length>60)diag.samples.shift();
+    }
     const timer=window.setTimeout(()=>{
       synth?.noteOff(channel,note);
       manualNoteOffTimers.delete(note);
